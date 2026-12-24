@@ -1,0 +1,22 @@
+<h2 class="sh">テスト予定カレンダー</h2>
+<section class="calw">
+<div class="inst" id="inst"><button type="button" class="cb pri" id="instBtn" hidden>📱 アプリとして入れる</button><span id="instHint" hidden>iPhone：画面下の「共有」→「ホーム画面に追加」で、アプリとして入れられます。</span></div>
+<div id="cal">
+ <div class="cal-top"><button class="cb" id="prev" aria-label="前の月">◀</button><h3 id="ttl"></h3><button class="cb" id="next" aria-label="次の月">▶</button><button class="cb" id="tod">今日</button><button class="cb pri" id="add">＋ 予定を入れる</button></div>
+ <div class="cal-layout"><div><div class="grid" id="grid"></div><div class="legend" id="legend"></div></div>
+ <div class="side"><h4>これからの予定</h4><ul class="up" id="up"></ul><div class="empty" id="upE" hidden>これからの予定はまだありません。「＋ 予定を入れる」から追加できます。</div></div></div>
+ <p class="note">予定は、ログインしているIDに保存されます（スマホとパソコンで同じ予定が出ます）。</p>
+</div>
+<dialog id="dlg"><div class="dh"><span id="dT">予定を入れる</span><button type="button" id="dX" aria-label="閉じる">×</button></div>
+<form class="fm" id="fm">
+ <label>種類<div class="types" id="types"></div></label>
+ <label>タイトル<input id="fT" required maxlength="30" placeholder="例：数学II 定期試験"></label>
+ <label>日付<input id="fD" type="date" required></label>
+ <div id="rgW"><b style="font-size:13px" id="rgT">範囲（単元を選ぶ・いくつでも）</b><div id="rgBox" style="margin-top:4px"></div></div>
+ <label id="tgW">目標点数 <span class="hint">空なら、前回の同じ分野の点数＋10点（90点より上は100点）</span><input id="fTg" type="number" min="1" step="1" inputmode="numeric" placeholder="空なら自動"><small id="tgHint" style="color:#1f7a3f;font-weight:700"></small></label>
+ <label>メモ<textarea id="fM" rows="2" maxlength="120" placeholder="例：ワークp.30まで"></textarea></label>
+ <div class="acts"><button type="button" class="cb del" id="fDel" hidden>削除</button><button type="button" class="cb" id="fC">やめる</button><button class="cb pri">保存</button></div>
+</form></dialog>
+</section>
+<div id="recBox"></div>
+<p style="margin:10px 0"><a class="btn" href="scores.html" style="display:inline-block">📈 テスト結果の記録・点数の推移を見る</a></p>

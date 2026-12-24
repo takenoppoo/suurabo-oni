@@ -215,7 +215,8 @@ def _tm(s):
     return "".join(parts)
 def tidy_math(h):
     """数式中の見苦しい表記（+-、係数1、1乗、分母1）を整える"""
-    return _SEG.sub(lambda m:_tm(m.group(0)),h)
+    from mathfix import fixmath
+    return fixmath(_SEG.sub(lambda m:_tm(m.group(0)),h))
 
 def sp3(name,vecs=(),pts=(),segs=(),polys=(),spheres=(),circles=(),arcs=(),guides=(),w=54,size=(4.6,3.8),axlen=None):
     """空間図（斜投影）。vecs=[(始点,終点,ラベル,色)]、pts=[(点,ラベル,(dx,dy))]、segs=[(P,Q,'-'|'--',色)]、

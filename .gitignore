@@ -1,0 +1,5 @@
+/docs/audio/*.tmp
+/docs/audio_mochiko/*.tmp
+/docs/voice_log_*.txt
+r2_key.txt
+__pycache__/

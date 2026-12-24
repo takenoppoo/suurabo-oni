@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>プライバシーポリシー | 数ラボ鬼</title>
 <link rel="icon" href="favicon.ico?v=1" sizes="any">
@@ -22,10 +23,16 @@
 <h1>プライバシーポリシー</h1>
 <section class="bar navy"><h2>広告の配信について</h2><p>第三者配信の広告サービス（Google AdSense）を利用することがあります。広告配信事業者は、興味に応じた広告を表示するためにCookieを使用することがあります。詳細は<a href="https://policies.google.com/technologies/ads?hl=ja" rel="noopener">Googleのポリシーと規約</a>をご確認ください。</p></section>
 <section class="bar navy"><h2>アクセス解析について</h2><p>アクセス状況を把握するためにアクセス解析ツールを利用することがあります。Cookieを使って情報を収集しますが、個人を特定するものではありません。</p></section>
+<!--lab--><section class="bar navy"><h2>ログイン機能と利用記録について</h2>
+<p>当サイトは、数ラボと同じログイン（同じID・パスワード）を使います。問題ページを見るためにログイン（名前とパスワードの登録）が必要です。登録した名前は運営者が確認できます。パスワードは暗号化して保存し、運営者にも元のパスワードは分かりません。</p>
+<p>学習の状況を把握し、サービスを改善するために、次の内容を記録します。①見たページと日時 ②「正解できた」ボタンを押した記録 ③AIへの質問内容とその返事。これらは運営者のみが確認でき、広告配信など学習の確認以外の目的では使いません。</p>
+<p>AIへの質問には、名前・学校名・連絡先などの個人情報を書かないでください。質問内容は、返事を作るために外部のAIサービス（Google Gemini）に送信されます。</p>
+<p>記録の削除を希望する場合は、<a href="contact.html">お問い合わせ</a>からご連絡ください。</p></section><!--/lab-->
 <section class="bar navy"><h2>個人情報の取り扱い</h2><p>お問い合わせでいただいた情報は、ご返信の目的以外には使用しません。法令に基づく場合を除き、第三者に提供しません。</p></section>
 <section class="bar navy"><h2>免責事項</h2><p>内容の正確さに努めていますが、完全性を保証するものではありません。利用により生じた損害について、責任を負いかねます。</p></section>
 </main>
 <footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
 <p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
 <p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
 </div></footer>
@@ -39,5 +46,6 @@ function fitAll(){fitMath();fitInline();}
 fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
 </script>
 <script src="oni-bg.js"></script>
+<!--lab--><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
 </body>
 </html>

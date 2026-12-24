@@ -5,7 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib import *
 from curriculum import SUBJECTS
-SITE_URL="https://example.github.io/suu-lab-oni"
+SITE_URL="https://takenoppoo.github.io/suurabo-oni"
 EMAIL="suugakuworakuni@gmail.com"
 OWNER_TEXT="数学教師を目指して勉強している大学生が運営しています。"
 AD_TOP="<!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る -->"
@@ -144,3 +144,5 @@ for f,h in pages.items(): open(os.path.join(OUT,f),"w",encoding="utf-8").write(t
 open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE_URL}/{f}</loc></url>\n" for f in pages if not f.startswith(("a-","ca-","subject-")) or True)+"</urlset>\n")
 print(len(pages),"pages;",len(UNITS),"units")
+# 数ラボと同じ仕組み（ログイン・星・カレンダー・テスト表・AI質問・音声）を全ページに組み込む
+import integrate; integrate.run()
