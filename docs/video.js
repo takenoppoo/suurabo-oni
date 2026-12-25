@@ -5,7 +5,7 @@ var m=location.pathname.match(oni?/\/e-([^\/]+?)(?:\.html)?$/i:/^\/([^\/]+?)(?:\
 var at=document.querySelector(oni?'.lesson .qbox':'main .qbox'); if(!m||!at)return;
 var id=decodeURIComponent(m[1]).toLowerCase(); if(!oni&&/^kaito-/.test(id))return;   /* 本編の別冊（解答）には出さない */
 function parse(u,base){
-  if(/^(oni|main)\/[\w-]+\.mp4$/.test(u))return base?{f:base+u}:null;
+  if(/^(oni|main)\/[\w-]+\.mp4(?:\?v=\w+)?$/.test(u))return base?{f:base+u}:null;
   if(/^https:\/\/[^\s?#]+\.mp4$/.test(u))return {f:u};
   var f=u.match(/^(?:https:\/\/takenoppoo\.github\.io)?(\/[\w-]+\/[\w-]+\.mp4)$/); if(f)return {f:f[1]};
   var v=(u.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})(?![\w-])/)||[])[1]; if(!v)return null;
