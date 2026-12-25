@@ -1,10 +1,12 @@
-/* 数ラボ・数ラボ鬼 共通：解説動画。videos.txt に動画の場所がある例題にだけ、問題文のすぐ下に再生画面を出す（動画の本体は suurabo-oni-video1・2 などの別サイトに置く。YouTubeのURLも使える） */
+/* 数ラボ・数ラボ鬼 共通：解説動画。videos.txt に動画の場所がある例題にだけ、問題文のすぐ下に再生画面を出す（動画の本体は Cloudflare R2 に置く。置き場所のアドレスは、videos.txt の「置き場所｜」の行だけを直せば変えられる。YouTubeのURLも使える） */
 (function(){
 var oni=/^\/suurabo-oni\//.test(location.pathname);
 var m=location.pathname.match(oni?/\/e-([^\/]+?)(?:\.html)?$/i:/^\/([^\/]+?)(?:\.html)?$/i);
 var at=document.querySelector(oni?'.lesson .qbox':'main .qbox'); if(!m||!at)return;
 var id=decodeURIComponent(m[1]).toLowerCase(); if(!oni&&/^kaito-/.test(id))return;   /* 本編の別冊（解答）には出さない */
-function parse(u){
+function parse(u,base){
+  if(/^(oni|main)\/[\w-]+\.mp4$/.test(u))return base?{f:base+u}:null;
+  if(/^https:\/\/[^\s?#]+\.mp4$/.test(u))return {f:u};
   var f=u.match(/^(?:https:\/\/takenoppoo\.github\.io)?(\/[\w-]+\/[\w-]+\.mp4)$/); if(f)return {f:f[1]};
   var v=(u.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})(?![\w-])/)||[])[1]; if(!v)return null;
   var t=(u.match(/[?&#](?:t|start)=(\w+)/)||[])[1]||'', s=0, h=t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
@@ -44,10 +46,10 @@ document.addEventListener('click',function(e){
   if(e.isTrusted&&e.target.closest&&e.target.closest('.vbtn,#vbar button'))document.querySelectorAll('.vidf video').forEach(function(v){v.pause()});
 },true);
 fetch('videos.txt',{cache:'no-cache'}).then(function(r){return r.ok?r.text():''}).then(function(t){
-  var L=[];
+  var L=[], base=(t.match(/^\uFEFF?置き場所[｜|]\s*(https:\/\/[^\s｜|]+)/m)||[])[1]||''; if(base)base=base.replace(/\/*$/,'/');
   t.replace(/^\uFEFF/,'').split(/\r?\n/).forEach(function(l){
     if(/^\s*#/.test(l)||l.split(/[｜|\s]/)[0].toLowerCase()!==id)return;
-    (l.split(/[｜|]/).slice(1).join(' ').match(/https?:\/\/\S+|(?:^|\s)\/[\w-]+\/[\w-]+\.mp4(?=\s|$)/g)||[]).map(function(u){return u.trim()}).forEach(function(u){var p=parse(u);if(p)L.push(p)});
+    l.split(/[｜|]/).slice(1).join(' ').split(/\s+/).forEach(function(u){var p=parse(u,base);if(p)L.push(p)});
   });
   if(!L.length||!at.isConnected||at.parentNode.querySelector('.vid'))return;   /* 読みこみ中に別のページへ移ったときは出さない */
   css();

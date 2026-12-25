@@ -26,17 +26,5 @@
   4. GitHubのページで Settings → Pages を開き、Deploy from a branch、main、/(root) を選んで Save。
   名前がちがうと、サイトから音声が見つからない。
 
-■ 解説動画をサイトの中に載せる
-  動画は1GBをこえないように小さくして、2つのサイトに分けて置く。
-    suurabo-oni-video1   数学I・B・C     約0.65GB
-    suurabo-oni-video2   数学A・II・III   約0.6GB
-  1. oni_site_video.zip を展開して、make_site_video.bat を動かす。
-     パソコンの中から動画をさがして小さくし、suurabo-oni の隣に2つのフォルダを作る。
-     サイトの videos.txt も自動で書きかわる。もとの動画は変わらない。
-  2. 音声のときと同じやり方で、suurabo-oni-video1 と suurabo-oni-video2 を公開する。
-     （Add local repository → create a repository → Publish。private のチェックは外す。
-       そのあと Settings → Pages で Deploy from a branch、main、/(root) を選んで Save）
-  3. 最後に suurabo-oni をコミットして、プッシュする。例題のすぐ下に「解説動画」が出る。
-  動画がまだない例題には何も出ない。動画が増えたら、1をもう一度動かして、3つともプッシュする。
-  YouTubeのURLを videos.txt に貼っても使えるが、1を動かすと、その例題はサイトの中の動画に変わる。
-
+■ 解説動画を載せる
+  oni_r2_video.zip の make_r2_video.bat を使う（中の 使い方.txt を見る）。動画は Cloudflare R2 に置き、GitHubには入れない。

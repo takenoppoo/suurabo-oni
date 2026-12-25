@@ -103,9 +103,9 @@ def frame(h,voice=None,stars=False,extra='',side=False):
     s+=f'<script src="ask-ai.js?v={V}" defer></script>'
     return h.replace('</body>','<!--lab-->'+s+'<!--/lab-->\n</body>',1)
 VHEAD="""# 解説動画の一覧
-# 動画のある例題は、行のいちばん右の｜のうしろに、動画の場所が入る（make_site_video.bat が書きこむ）。
-# 場所がない例題には、何も出ない。YouTubeのURLを貼っても使える。
-# 例： 1-1-1-1｜式の展開 例題1 …｜/suurabo-oni-video1/1-1-1-1.mp4
+# 動画のある例題は、行のいちばん右の｜のうしろに、動画の名前が入る（make_r2_video.bat が書きこむ）。
+# 名前がない例題には、何も出ない。YouTubeのURLを貼っても使える。
+# 動画の置き場所を変えるときは、「置き場所｜」のうしろのアドレスだけを直す。
 """
 def video_list(MAN):
     """例題の一覧を videos.txt に書く。すでに貼ってあるURLは残す"""
