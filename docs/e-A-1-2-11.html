@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 トレミーの定理の証明（教員採用試験型）（円の性質） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="円の性質の難問 例題11：トレミーの定理の証明（教員採用試験型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-A.html">数学A</a> ＞ <a href="u-A-1-2.html">円の性質</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">図形の性質　トレミーの定理の証明（教員採用試験型）</span></h1><div class="qbox" data-v="q"><p>円に内接する四角形 \(ABCD\) について、\(AB\cdot CD+BC\cdot DA=AC\cdot BD\) が成り立つことを証明せよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>積の和を1つの積にまとめたい。対角線 \(BD\) を2つに分け、<b>\(BE\cdot AC\) と \(ED\cdot AC\)</b> をそれぞれ別の積にする。</p><div class="kotsu"><b>コツ</b>積の形は相似から出てくる。同じ角をわざと1つつくり、相似を2組用意する。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 点 \(E\) をとる</div><div class="sb"><p>対角線 \(BD\) 上に、\(\angle BAE=\angle CAD\) となる点 \(E\) をとる。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 1組目の相似</div><div class="sb"><p>弧 \(AD\) に対する円周角より \(\angle ABE=\angle ACD\) である。よって三角形 \(ABE\) と三角形 \(ACD\) は相似である。</p>\[AB:AC=BE:CD\iff AB\cdot CD=AC\cdot BE\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 2組目の相似</div><div class="sb"><p>\(\angle BAE=\angle CAD\) の両方に \(\angle EAC\) を加えると \(\angle BAC=\angle EAD\) となる。</p><p>弧 \(AB\) に対する円周角より \(\angle ACB=\angle ADE\) なので、三角形 \(ABC\) と三角形 \(AED\) は相似である。</p>\[BC:ED=AC:AD\iff BC\cdot DA=AC\cdot ED\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 2式をたす</div><div class="sb">\[\begin{aligned}&AB\cdot CD+BC\cdot DA=AC(BE+ED)\\[3pt]&=AC\cdot BD\end{aligned}\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[AB\cdot CD+BC\cdot DA=AC\cdot BD\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">トレミーの定理を使って、1辺の長さが \(1\) の正五角形の対角線の長さ \(d\) を求めよ。</li></ol></div><div class="nav2"><a href="a-A-1-2-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-A-1-2-10.html">← 例題10</a><a class="g" href="e-A-1-2-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nトレミーのテイリのショーメイ（キョーインサイヨーシケンガタ）\nエンにナイセツするシカッケイ、エービーシーディーについて、エービーかけるシーディーたすビーシーかけるディーエー、イコール、エーシーかけるビーディーがナリタツことをショーメイせよ。", "h": "82bcdc190f"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nセキのワを1つのセキにまとめたい。タイカクセン、ビーディーを2つにワケ、ビーイーかけるエーシーと、イーディーかけるエーシーをそれぞれベツのセキにする。\nコツ。\nセキのカタチはソージからデてくる。オナジカクをわざと1つつくり、ソージをフタクミヨーイする。", "h": "890aed65ea"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nテン、イーをとる。\nタイカクセン、ビーディー、ウエに、カク、ビーエーイー、イコール、カク、シーエーディーとなるテン、イーをとる。", "h": "2c21963932"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nヒトクミメのソージ。\nコ、エーディーにタイスルエンシューカクより、カク、エービーイー、イコール、カク、エーシーディーである。よってサンカッケイ、エービーイーとサンカッケイ、エーシーディーはソージである。\nエービータイエーシー、イコール、ビーイータイシーディー、どうち、エービーかけるシーディー、イコール、エーシーかけるビーイー", "h": "7764cfde37"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nフタクミメのソージ。\nカク、ビーエーイー、イコール、カク、シーエーディーのリョーホーに、カク、イーエーシーをクワエルと、カク、ビーエーシー、イコール、カク、イーエーディーとなる。\nコ、エービーにタイスルエンシューカクより、カク、エーシービー、イコール、カク、エーディーイー、なので、サンカッケイ、エービーシーとサンカッケイ、エーイーディーはソージである。\nビーシータイイーディー、イコール、エーシータイエーディー、どうち、ビーシーかけるディーエー、イコール、エーシーかけるイーディー", "h": "a52f6775e3"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\n2シキをたす。\nエービーかけるシーディーたすビーシーかけるディーエー、イコール、エーシーかっこ、ビーイーたすイーディー、イコール、エーシーかけるビーディー", "h": "c84df1fdc6"}, {"id": "a", "label": "答案", "text": "トウアンは、エービーかけるシーディーたすビーシーかけるディーエーは、エーシーかけるビーディーになります", "h": "d90621adac"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nトレミーのテイリをツカッて、イッペンのナガサが、1のセイゴカッケイのタイカクセンのナガサ、ディーをモトメヨ。", "h": "35c73806e0"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

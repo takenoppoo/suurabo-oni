@@ -30,6 +30,12 @@ def geo(name,circles=(),segs=(),pts=(),polys=(),texts=(),w=44,size=(3.6,3.2),lim
             ax.text(x+dx,y+dy,lab,fontsize=12,ha="center",va="center")
         for x,y,t,col in texts: ax.text(x,y,t,fontsize=11,color=col,ha="center")
         ax.set_aspect("equal"); ax.axis("off")
-        if lim: ax.set_xlim(lim[0],lim[1]); ax.set_ylim(lim[2],lim[3])
+        if lim:
+            # 図形が枠からはみ出して切れないように、必要なだけ枠を広げる
+            xs=[p[0] for pl,_ in polys for p in pl]+[v for s in segs for v in (s[0],s[2])]+[v for c in circles for v in (c[0]-c[2],c[0]+c[2])]
+            ys=[p[1] for pl,_ in polys for p in pl]+[v for s in segs for v in (s[1],s[3])]+[v for c in circles for v in (c[1]-c[2],c[1]+c[2])]
+            m=0.03*(lim[1]-lim[0])
+            ax.set_xlim(min([lim[0]]+[v-m for v in xs]),max([lim[1]]+[v+m for v in xs]))
+            ax.set_ylim(min([lim[2]]+[v-m for v in ys]),max([lim[3]]+[v+m for v in ys]))
     make_fig(name,fn,size=size); return img(name,w)
 import numpy as np

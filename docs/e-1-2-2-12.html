@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 素数が無限にあることの証明の応用（教員採用試験型）（命題と条件・必要十分条件） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="命題と条件・必要十分条件の難問 例題12：素数が無限にあることの証明の応用（教員採用試験型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-2-2.html">命題と条件・必要十分条件</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">集合と命題　素数が無限にあることの証明の応用（教員採用試験型）</span></h1><div class="qbox" data-v="q"><p>\(4\) でわると \(3\) 余る素数は無限に多く存在することを証明せよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>有限個しかないと仮定する。<b>そのどれでもわり切れず、しかも \(4\) でわると \(3\) 余る数</b>をつくって矛盾を導く。</p><div class="kotsu"><b>コツ</b>\(4\) でわって \(1\) 余る数どうしの積は、また \(4\) でわると \(1\) 余る。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 有限個と仮定する</div><div class="sb"><p>\(4\) でわると \(3\) 余る素数が \(p_1,p_2,\cdots,p_n\) だけであると仮定する。</p>\[N=4p_1p_2\cdots p_n-1\]<p>とおくと、\(N\) は \(4\) でわると \(3\) 余る奇数で、\(1\) より大きい。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> \(N\) の素因数を調べる</div><div class="sb"><p>\(N\) は奇数なので、素因数はすべて奇数である。</p><p>もし素因数がすべて \(4\) でわると \(1\) 余る数なら、その積 \(N\) も \(4\) でわると \(1\) 余る。これは \(N\) が \(3\) 余ることに反する。</p><p>よって \(N\) は、\(4\) でわると \(3\) 余る素因数 \(q\) を少なくとも1つもつ。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 矛盾を述べる</div><div class="sb"><p>仮定より \(q\) は \(p_1,\cdots,p_n\) のどれかである。</p><p>すると \(q\) は \(4p_1p_2\cdots p_n\) と \(N\) の両方をわり切るので、差の \(1\) もわり切る。これは矛盾である。</p><p>よって、\(4\) でわると \(3\) 余る素数は無限に多く存在する。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&N=4p_1p_2\cdots p_n-1\ \text{を考えると矛盾が生じる。}\\[3pt]&\text{よって無限に存在する}\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">\(3\) でわると \(2\) 余る素数は無限に多く存在することを証明せよ。</li></ol></div><div class="nav2"><a href="a-1-2-2-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-2-2-11.html">← 例題11</a><a class="g" href="c-1-2-2.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\nソスーがムゲンにあることのショーメイのオーヨー（キョーインサイヨーシケンガタ）\n4でわると、3、アマルソスーはムゲンにオオクソンザイすることをショーメイせよ。", "h": "6f50fdb2d9"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nユーゲンコしかないとカテイする。そのどれでもわりキレず、しかも、4でわると、3、アマルカズをつくってムジュンをミチビク。\nコツ。\n4でわって、1、アマルスーどうしのセキは、また、4でわると、1、アマル。", "h": "8b131af53d"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nユーゲンコとカテイする。\n4でわると、3、アマルソスーが、ピー1、ピー2、イカクリカエシ、ピーエヌ、だけであるとカテイする。\nエヌ、イコール、4ピー1ピー2、イカクリカエシ、ピーエヌひく1\nとおくと、エヌは、4でわると、3、アマルキスーで、1、よりオオキイ。", "h": "b90aa859a9"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nエヌのソインスーをシラベル。\nエヌはキスーなので、ソインスーはすべてキスーである。\nもしソインスーがすべて、4でわると、1、アマルカズなら、そのセキ、エヌも、4でわると、1、アマル。これは、エヌが、3、アマルことにハンスル。\nよって、エヌは、4でわると、3、アマルソインスー、キューをスクナクとも1つもつ。", "h": "3bca958be7"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nムジュンをノベル。\nカテイより、キューは、ピー1、イカクリカエシ、ピーエヌのどれかである。\nすると、キューは、4ピー1ピー2、イカクリカエシ、ピーエヌと、エヌのリョーホーをわりキルので、サの、1もわりキル。これはムジュンである。\nよって、4でわると、3、アマルソスーはムゲンにオオクソンザイする。", "h": "1712375081"}, {"id": "a", "label": "答案", "text": "トウアンは、エヌは、4ピー1ピー2、イカクリカエシ、ピーエヌひく1、をカンガエルとムジュンがショウジル。\nよってムゲンにソンザイする", "h": "f976914094"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\n3でわると、2、アマルソスーはムゲンにオオクソンザイすることをショーメイせよ。", "h": "ae4f48041d"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

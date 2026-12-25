@@ -11,14 +11,17 @@ def b6(a2,b2,m):
     # x^2/a2 + y^2/b2 =1 ; tangent with slope m : y=mx±sqrt(a2 m^2 + b2)
     c2=a2*m*m+b2; c=sp.sqrt(c2)
     # verify tangency: substituting gives discriminant 0
-    X=sp.symbols("X"); f=sp.expand(X**2/a2+(m*X+c)**2/b2-1); assert sp.simplify(sp.discriminant(f,X))==0
+    X=sp.symbols("x"); f=sp.expand(X**2/a2+(m*X+c)**2/b2-1); assert sp.simplify(sp.discriminant(f,X))==0
     a_=math.sqrt(a2);b_=math.sqrt(b2); cf=float(c)
     def dr(ax):
         conic(ax,a_,b_); xs=np.linspace(-a_-1.5,a_+1.5,10)
         ax.plot(xs,m*xs+cf,color="#1f6fb8",lw=1.6); ax.plot(xs,m*xs-cf,color="#1f6fb8",lw=1.6)
     fg=gplane("xc21_6_%d_%d_%d"%(a2,b2,int(m*10)+30),(-a_-2,a_+2),(-b_-3.5,b_+3.5),dr,size=(4.4,3.2),w=54)
+    A2,B2=sp.Integer(b2)+a2*m*m,2*a2*m; dn=sp.denom(sp.nsimplify(A2))*1; A2,B2,C2=A2*dn,B2*dn,a2*dn   # A2 x^2 + B2 kx + C2 k^2 - C2 b2 = 0
+    kk=sp.Symbol("k"); assert sp.expand(A2*X**2+B2*kk*X+C2*kk**2-C2*b2-dn*sp.expand(X**2/a2+(m*X+kk)**2/b2-1)*a2*b2)==0
+    qk="%sx^2%s%skx+%sk^2-%s"%(L(A2),"+" if B2>0 else "-",L(abs(B2)),L(C2) if C2!=1 else "",L(C2*b2))
     st=[("直線を代入","<p>"+I("y=%sx+k"%L(m))+" を "+I(r"\dfrac{x^2}{%d}+\dfrac{y^2}{%d}=1"%(a2,b2))+" に代入して "+I("x")+" の2次方程式にする。</p>"),
-        ("重解の条件（判別式 = 0）","<p>"+D(r"(%d+%d%s)x^2+%dkx%s+%d(k^2-%d)=0"%(b2,a2,"m^2"if False else "\\cdot%s"%L(m*m),2*a2*m if False else 0,"",0,0)) if False else "<p>"+D(r"%s"%L(sp.expand(X**2/a2+(m*X+sp.Symbol("k"))**2/b2-1)*a2*b2)+"=0")+"</p><p>"+I("D=0")+" より："+D(r"k^2=%d\cdot%s+%d=%s"%(a2,L(m*m),b2,L(c2)))+fg),
+        ("重解の条件（判別式 = 0）","<p>"+D(r"(%d+%d%s)x^2+%dkx%s+%d(k^2-%d)=0"%(b2,a2,"m^2"if False else "\\cdot%s"%L(m*m),2*a2*m if False else 0,"",0,0)) if False else "<p>"+D("%s"%qk+"=0")+"</p><p>"+I("D=0")+" より："+D(r"k^2=%d\cdot%s+%d=%s"%(a2,L(m*m),b2,L(c2)))+fg),
         ("接線",D(r"y=%sx\pm%s"%(L(m),L(c))))]
     return r"楕円 $\dfrac{x^2}{%d}+\dfrac{y^2}{%d}=1$ の接線で、傾きが $%s$ であるものの方程式を求めよ。"%(a2,b2,L(m)),st,r"y=%sx\pm%s"%(L(m),L(c))
 o=[b6(*v) for v in [(9,4,1),(16,9,R(1,2)),(8,2,2) if False else (4,1,2),(25,9,1),(12,4,2) if False else (9,4,-1)]]
@@ -58,7 +61,7 @@ build(Z,CH,"双曲線の接線と漸近線で囲む三角形の面積",o,"<p>双
 # 9 放物線の焦点を通る弦
 def b9(p,m):
     # y^2=4px ; chord through focus (p,0) with slope m: length = 4p(1+m^2)/m^2
-    X=sp.symbols("X"); line=m*(X-p); 
+    X=sp.symbols("x"); line=m*(X-p); 
     f=sp.expand(line**2-4*p*X); rts=sp.solve(f,X)
     ys=[line.subs(X,r) for r in rts]; ch=sp.sqrt((rts[0]-rts[1])**2+(ys[0]-ys[1])**2)
     assert sp.simplify(ch-4*p*(1+m*m)/(m*m))==0

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 三重根号をはずす（難関大型）（実数（平方根・絶対値）） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="実数（平方根・絶対値）の難問 例題11：三重根号をはずす（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-1-3.html">実数（平方根・絶対値）</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">数と式　三重根号をはずす（難関大型）</span></h1><div class="qbox" data-v="q"><p>次の値を求めよ。\[x=\sqrt[3]{20+14\sqrt2}+\sqrt[3]{20-14\sqrt2}\]</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>根号を1つずつはずすのではなく、<b>\(x\) がみたす方程式</b>をつくる。\(x=A+B\) とおいて3乗する。</p><div class="kotsu"><b>コツ</b>\((A+B)^3=A^3+B^3+3AB(A+B)\) の最後の \(A+B\) が、また \(x\) になる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 2つの3乗根の積</div><div class="sb"><p>\(A=\sqrt[3]{20+14\sqrt2}\)、\(B=\sqrt[3]{20-14\sqrt2}\) とおく。</p>\[\begin{aligned}&AB=\sqrt[3]{20^2-(14\sqrt2)^2}\\[3pt]&=\sqrt[3]{400-392}=2\end{aligned}\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> \(x\) を3乗する</div><div class="sb">\[x^3=A^3+B^3+3AB(A+B)=40+6x\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 方程式を解く</div><div class="sb">\[x^3-6x-40=0\]\[(x-4)(x^2+4x+10)=0\]<p>\(x^2+4x+10=(x+2)^2+6>0\) なので、実数解は \(x=4\) だけである。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[x=4\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">\(\sqrt[3]{7+5\sqrt2}+\sqrt[3]{7-5\sqrt2}\) の値を求めよ。</li></ol></div><div class="nav2"><a href="a-1-1-3-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-1-3-10.html">← 例題10</a><a class="g" href="e-1-1-3-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nサンジューコンゴーをはずす（ナンカンオオガタ）\nツギのアタイをモトメヨ。\nエックス、イコール、サンジョウコン、20たす14ルート2、たすサンジョウコン、20ひく14ルート2", "h": "b51edadab5"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nコンゴーを1つずつはずすのではなく、エックスがみたすホーテイシキをつくる。エックス、イコール、エーたすビーとおいて3ジョウする。\nコツ。\nかっこ、エーたすビー、の、さんじょう、イコール、エーの、さんじょうたすビーの、さんじょうたす3エービーかっこ、エーたすビーのサイゴの、エーたすビーが、また、エックスになる。", "h": "1082a12bc1"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\n2つの3ジョーコンのセキ。\nエー、イコール、サンジョウコン、20たす14ルート2、ビー、イコール、サンジョウコン、20ひく14ルート2とおく。\nエービー、イコール、サンジョウコン、20の、にじょうひくかっこ、14ルート2、の、にじょう、イコール、サンジョウコン、400ひく392、イコール、2", "h": "6852ad24b7"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nエックスを3ジョウする。\nエックスの、さんじょう、イコール、エーの、さんじょうたすビーの、さんじょうたす3エービーかっこ、エーたすビー、イコール、40たす6エックス", "h": "25a88af46c"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nホーテイシキをトク。\nエックスの、さんじょうひく6エックスひく40、イコール、ゼロ\nかっこ、エックスひく4、かっこ、エックスの、にじょうたす4エックスたす10、イコール、ゼロ\nエックスの、にじょうたす4エックスたす10、イコール、かっこ、エックスたす2、の、にじょうたす6が、ゼロよりオオキイ、なので、ジッスーカイは、エックス、イコール、4、だけである。", "h": "654045a2af"}, {"id": "a", "label": "答案", "text": "トウアンは、エックスは、4になります", "h": "d0d918decd"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nサンジョウコン、7たす5ルート2、たすサンジョウコン、7ひく5ルート2のアタイをモトメヨ。", "h": "e31c369db4"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

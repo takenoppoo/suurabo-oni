@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 楕円の焦点から出た光の反射（教員採用試験型）（2次曲線） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="2次曲線の難問 例題12：楕円の焦点から出た光の反射（教員採用試験型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-C.html">数学C</a> ＞ <a href="u-C-2-1.html">2次曲線</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">平面上の曲線と複素数平面　楕円の焦点から出た光の反射（教員採用試験型）</span></h1><div class="qbox" data-v="q"><p>楕円 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)（\(a>b>0\)）の焦点を \(F(c,0)\)、\(F'(-c,0)\) とする。楕円上の点 \(P(x_1,y_1)\) での接線は、\(PF\)、\(PF'\) と等しい角をなすことを証明せよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>角を直接求めるのは大変である。焦点から接線にひいた垂線の長さを使い、<b>角のサインが等しい</b>ことを示す。</p><div class="kotsu"><b>コツ</b>\(PF\) と \(PF'\) は、\(x_1\) の1次式で表せる。これが垂線の長さの式とぴったり合う。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 焦点までの距離</div><div class="sb"><p>\(c^2=a^2-b^2\) と \(y_1^2=b^2-\frac{b^2}{a^2}x_1^2\) を使う。</p>\[PF^2=(x_1-c)^2+y_1^2=\left(a-\frac cax_1\right)^2\]<p>\(|x_1|\leqq a\)、\(c&lt;a\) なので \(PF=a-\frac cax_1\)、同じように \(PF'=a+\frac cax_1\) である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 垂線の長さ</div><div class="sb"><p>接線は \(\frac{x_1x}{a^2}+\frac{y_1y}{b^2}=1\) である。\(N=\sqrt{\frac{x_1^2}{a^4}+\frac{y_1^2}{b^4}}\) とし、\(F,F'\) から接線にひいた垂線の長さを \(d,d'\) とする。</p>\[\begin{aligned}&d=\frac1N\left(1-\frac{cx_1}{a^2}\right),\\[3pt]&d'=\frac1N\left(1+\frac{cx_1}{a^2}\right)\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 比をとる</div><div class="sb"><p>\(PF=a\left(1-\frac{cx_1}{a^2}\right)\) なので、次のようになる。</p>\[\frac d{PF}=\frac1{aN}=\frac{d'}{PF'}\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 結論</div><div class="sb"><p>\(\frac d{PF}\) と \(\frac{d'}{PF'}\) は、接線と \(PF\)、\(PF'\) がなす角（\(90^\circ\) 以下）のサインである。サインが等しいので、2つの角は等しい。</p><p>よって、1つの焦点から出た光は、楕円で反射してもう1つの焦点を通る。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&\frac d{PF}=\frac{d'}{PF'}\ \text{より}\\[3pt]&\text{2つの角は等しい}\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">楕円 \(\dfrac{x^2}{25}+\dfrac{y^2}9=1\) の任意の接線に、2つの焦点からひいた垂線の長さの積を求めよ。</li></ol></div><div class="nav2"><a href="a-C-2-1-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-C-2-1-11.html">← 例題11</a><a class="g" href="c-C-2-1.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\nダエンのショーテンからデたヒカリのハンシャ（キョーインサイヨーシケンガタ）\nダエン、エーの、にじょう、ブンの、エックスの、にじょう、たす、ビーの、にじょう、ブンの、ワイの、にじょう、イコール、1、（ビーが、ゼロよりオオキク、エーよりチイサイ）のショーテンを、エフかっこ、シー、ゼロ、エフダッシュかっこ、マイナスシー、ゼロとする。ダエンジョーのテン、ピーかっこ、エックス1、ワイ1でのセッセンは、ピーエフ、ピーエフダッシュとヒトシイカクをなすことをショーメイせよ。", "h": "c55111afa8"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nカクをチョクセツモトメルのはタイヘンである。ショーテンからセッセンにひいたスイセンのナガサをツカイ、カクのサインがヒトシイことをシメス。\nコツ。\nピーエフと、ピーエフダッシュは、エックス1の1ジシキでアラワセル。これがスイセンのナガサのシキとぴったりアウ。", "h": "31cc2b29f7"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nショーテンまでのキョリ。\nシーの、にじょう、イコール、エーの、にじょうひくビーの、にじょうと、ワイ1の、にじょう、イコール、ビーの、にじょうひく、エーの、にじょう、ブンの、ビーの、にじょう、エックス1の、にじょうをツカウ。\nピーエフの、にじょう、イコール、かっこ、エックス1ひくシー、の、にじょうたすワイ1の、にじょう、イコール、かっこ、エーひくエーブンのシーエックス1、の、にじょう\nぜったいち、エックス1、ぜったいちが、エーイカ、シーが、エーよりチイサイ、なので、ピーエフ、イコール、エーひくエーブンのシーエックス1、オナジように、ピーエフダッシュ、イコール、エーたすエーブンのシーエックス1である。", "h": "ac236f37b6"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nスイセンのナガサ。\nセッセンは、エーの、にじょう、ブンの、エックス1エックス、たす、ビーの、にじょう、ブンの、ワイ1ワイ、イコール、1である。エヌ、イコール、ルート、エーの、よんじょう、ブンの、エックス1の、にじょう、たす、ビーの、よんじょう、ブンの、ワイ1の、にじょうとし、エフ、エフダッシュ、からセッセンにひいたスイセンのナガサを、ディー、ディーダッシュとする。\nディー、イコール、エヌブンの1かっこ、1ひく、エーの、にじょう、ブンの、シーエックス1\nディーダッシュ、イコール、エヌブンの1かっこ、1たす、エーの、にじょう、ブンの、シーエックス1", "h": "0f373c0b65"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nヒをとる。\nピーエフ、イコール、エーかっこ、1ひく、エーの、にじょう、ブンの、シーエックス1、なので、ツギのようになる。\nピーエフブンのディー、イコール、エーエヌブンの1、イコール、ピーエフダッシュ、ブンの、ディーダッシュ", "h": "de579fee0c"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nケツロン。\nピーエフブンのディーと、ピーエフダッシュ、ブンの、ディーダッシュは、セッセンと、ピーエフ、ピーエフダッシュがなすカク（90ド、イカ）のサインである。サインがヒトシイので、2つのカクはヒトシイ。\nよって、1つのショーテンからデたヒカリは、ダエンでハンシャしてもう1つのショーテンをトオル。", "h": "0a13f5b83a"}, {"id": "a", "label": "答案", "text": "トウアンは、ピーエフブンのディーは、ピーエフダッシュ、ブンの、ディーダッシュ、より\n2つのカクはヒトシイになります", "h": "2d1f385aa9"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nダエン、25ブンの、エックスの、にじょう、たす9ブンの、ワイの、にじょう、イコール、1のニンイのセッセンに、2つのショーテンからひいたスイセンのナガサのセキをモトメヨ。", "h": "9266b70a70"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 平均値と中央値の最小性（教員採用試験型）（代表値・四分位数・箱ひげ図） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="代表値・四分位数・箱ひげ図の難問 例題11：平均値と中央値の最小性（教員採用試験型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-5-1.html">代表値・四分位数・箱ひげ図</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">データの分析　平均値と中央値の最小性（教員採用試験型）</span></h1><div class="qbox" data-v="q"><p>データ \(1,\ 3,\ 4,\ 8,\ 14\) と実数 \(t\) について、次の問いに答えよ。<br>(1) 各値と \(t\) との差の2乗の和が最小になる \(t\) と、その最小値を求めよ。<br>(2) 各値と \(t\) との差の絶対値の和が最小になる \(t\) と、その最小値を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>(1) は \(t\) の2次関数なので平方完成する。(2) は数直線の上の距離の和なので、<b>両はしから組</b>にする。</p><div class="kotsu"><b>コツ</b>2乗の和を最小にするのが平均値、絶対値の和を最小にするのが中央値である。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> (1) 2次関数に直す</div><div class="sb"><p>値の和は \(30\)、2乗の和は \(1+9+16+64+196=286\) である。</p>\[5t^2-60t+286=5(t-6)^2+106\]<p>\(t=6\) のとき最小値 \(106\) である。\(6\) はこのデータの平均値である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> (2) 組をつくる</div><div class="sb"><p>\(1\) と \(14\)、\(3\) と \(8\) を組にする。</p>\[\begin{aligned}&|t-1|+|t-14|\geqq13,\\[3pt]&|t-3|+|t-8|\geqq5,\\[3pt]&|t-4|\geqq0\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> (2) 等号の確認</div><div class="sb"><p>\(t=4\) のとき、3つの等号が同時に成り立つ。最小値は \(13+5+0=18\) である。</p><p>\(4\) はこのデータの中央値である。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&\text{(1) }t=6\ \text{のとき}\ 106\\[3pt]&\text{(2) }t=4\ \text{のとき}\ 18\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">データ \(2,5,6,9,10,16\) について、各値と \(t\) との差の絶対値の和の最小値と、それをとる \(t\) の範囲を求めよ。</li></ol></div><div class="nav2"><a href="a-1-5-1-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-5-1-10.html">← 例題10</a><a class="g" href="e-1-5-1-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nヘイキンチとチューオーチのサイショーセイ（キョーインサイヨーシケンガタ）\nデータ、1、3、4、8、14とジッスー、ティーについて、ツギのトイにコタエよ。\n1バン、カクチと、ティーとのサの2ジョウのワガサイショーになる、ティーと、そのサイショーチをモトメヨ。\n2バン、カクチと、ティーとのサのゼッタイチのワガサイショーになる、ティーと、そのサイショーチをモトメヨ。", "h": "5cacbe0d52"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\n1バン、は、ティーの2ジカンスーなのでヘイホーカンセイする。2バン、はスーチョクセンのウエのキョリのワなので、リョーハシからクミにする。\nコツ。\n2ジョウのワをサイショーにするのがヘイキンチ、ゼッタイチのワをサイショーにするのがチューオーチである。", "h": "1dd66ee668"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\n1バン、2ジカンスーにナオス。\nアタイのワは、30、2ジョウのワは、1たす9たす16たす64たす196、イコール、286である。\n5ティーの、にじょうひく60ティーたす286、イコール、5かっこ、ティーひく6、の、にじょうたす106\nティー、イコール、6のときサイショーチ、106である。6はこのデータのヘイキンチである。", "h": "3bb2ca662f"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\n2バン、クミをつくる。\n1と、14、3と、8をクミにする。\nぜったいち、ティーひく1、ぜったいちたすぜったいち、ティーひく14、ぜったいちが、13イジョー\nぜったいち、ティーひく3、ぜったいちたすぜったいち、ティーひく8、ぜったいちが、5イジョー\nぜったいち、ティーひく4、ぜったいちが、ゼロイジョー", "h": "baff4ff670"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\n2バン、トーゴーのカクニン。\nティー、イコール、4のとき、3つのトーゴーがドージにナリタツ。サイショーチは、13たす5たすゼロ、イコール、18である。\n4はこのデータのチューオーチである。", "h": "1fb3356d6c"}, {"id": "a", "label": "答案", "text": "トウアンは、1バン、ティーは、6、のとき、106\n2バン、ティーは、4、のとき、18になります", "h": "ef941aa90d"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nデータ、2、5、6、9、10、16について、カクチと、ティーとのサのゼッタイチのワのサイショーチと、それをとる、ティーのハンイをモトメヨ。", "h": "ad1da11064"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

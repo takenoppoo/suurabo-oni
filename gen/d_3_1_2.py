@@ -11,8 +11,8 @@ def b1(c,k):
     assert all(sum(R(c,i*(i+k)) for i in range(1,N+1))==S.subs(n,N) for N in (1,4,9))
     head=r"\left(\dfrac11-\dfrac1{%d}\right)+\left(\dfrac12-\dfrac1{%d}\right)+\cdots+\left(\dfrac1n-\dfrac1{n+%d}\right)"%(1+k,2+k,k)
     st=[("部分分数に分ける","<p>"+I(r"\dfrac1n-\dfrac1{n+%d}=\dfrac{(n+%d)-n}{n(n+%d)}=\dfrac{%d}{n(n+%d)}"%(k,k,k,k,k))+" だから、"+I(r"\dfrac1{n(n+%d)}=\dfrac1{%d}\left(\dfrac1n-\dfrac1{n+%d}\right)"%(k,k,k))+"。</p>"+D(r"\dfrac{%d}{n(n+%d)}=%s\left(\dfrac1n-\dfrac1{n+%d}\right)"%(c,k,co(R(c,k)),k))),
-        ("部分和 $S_n$ を求める","<p>初項から第 $n$ 項までの和は、途中の項が消えて</p>"+D(r"S_n=%s\left\{%s\right\}"%(co(R(c,k)),head))+D(r"S_n=%s\left\{\left(%s\right)-\left(%s\right)\right\}"%(co(R(c,k)),"+".join(r"\dfrac1{%d}"%j for j in range(1,k+1)),"-".join(["0"]) if False else "+".join(r"\dfrac1{n+%d}"%j for j in range(1,k+1))))),
-        ("$n\\to\\infty$","<p>"+I(r"n\to\infty")+" のとき "+I(r"\dfrac1{n+j}\to0")+"（"+I("j=1,\\dots,%d"%k)+"）。</p>"+D(r"\sum_{n=1}^{\infty}\dfrac{%d}{n(n+%d)}=\lim_{n\to\infty}S_n=%s\left(%s\right)=%s"%(c,k,co(R(c,k)),"+".join(r"\dfrac1{%d}"%j for j in range(1,k+1)),L(ans))))]
+        ("部分和 $S_n$ を求める","<p>初項から第 $n$ 項までの和は、途中の項が消えて</p>"+D((r"S_n=%s\left\{%s\right\}" if R(c,k)!=1 else "S_n=%s%s")%(co(R(c,k)),head))+D((r"S_n=%s\left\{\left(%s\right)-\left(%s\right)\right\}" if R(c,k)!=1 else r"S_n=%s\left(%s\right)-\left(%s\right)")%(co(R(c,k)),"+".join(r"\dfrac1{%d}"%j for j in range(1,k+1)),"-".join(["0"]) if False else "+".join(r"\dfrac1{n+%d}"%j for j in range(1,k+1))))),
+        ("$n\\to\\infty$","<p>"+I(r"n\to\infty")+" のとき "+I(r"\dfrac1{n+%s}\to0"%("j" if k>1 else "1"))+("（"+I("j=1,\\dots,%d"%k)+"）" if k>1 else "")+"。</p>"+D(r"\sum_{n=1}^{\infty}\dfrac{%d}{n(n+%d)}=\lim_{n\to\infty}S_n=%s"%(c,k,(co(R(c,k))+r"\left(%s\right)=%s"%("+".join(r"\dfrac1{%d}"%j for j in range(1,k+1)),L(ans))) if k>1 else L(ans))))]
     return r"無限級数 $\displaystyle\sum_{n=1}^{\infty}\dfrac{%d}{n(n+%d)}$ の和を求めよ。"%(c,k),st,L(ans)
 V=[(1,1),(2,2),(1,2),(3,3),(1,3)]
 o=[b1(*v) for v in V]
@@ -54,7 +54,7 @@ def b4(kind):
         prev=i
     segs.append((xs[start],xs[prev]))
     S=sp.simplify(r/(1-r))
-    ineq={0:(r"-2<x<3",r"-1<\dfrac{x-1}{2}<1\ \Rightarrow\ -2<x-1<2"),1:(r"-5<x<1",r"-1<\dfrac{x+2}{3}<1\ \Rightarrow\ -3<x+2<3"),2:(r"-\sqrt2<x<\sqrt2,\ x\neq0",r"-1<x^2-1<1\ \Rightarrow\ 0<x^2<2"),3:(r"-\sqrt3<x<-1,\ 1<x<\sqrt3",r"-1<x^2-2<1\ \Rightarrow\ 1<x^2<3"),4:(r"x>-\dfrac12",r"-1<\dfrac{x}{1+x}<1")}[kind]
+    ineq={0:(r"-1<x<3",r"-1<\dfrac{x-1}{2}<1\ \Rightarrow\ -2<x-1<2"),1:(r"-5<x<1",r"-1<\dfrac{x+2}{3}<1\ \Rightarrow\ -3<x+2<3"),2:(r"-\sqrt2<x<\sqrt2,\ x\neq0",r"-1<x^2-1<1\ \Rightarrow\ 0<x^2<2"),3:(r"-\sqrt3<x<-1,\ 1<x<\sqrt3",r"-1<x^2-2<1\ \Rightarrow\ 1<x^2<3"),4:(r"x>-\dfrac12",r"-1<\dfrac{x}{1+x}<1")}[kind]
     ans_rng,derive=ineq
     if kind==0: assert abs(segs[0][0]-(-1))<1e-3 and abs(segs[0][1]-3)<1e-3
     if kind==4: assert abs(segs[0][0]-(-0.5))<1e-3

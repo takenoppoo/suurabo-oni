@@ -3,6 +3,7 @@ from bh import *
 import math
 Z=U_(); CH=[]; R=sp.Rational; n=sp.symbols("n")
 # 6 等差数列 項の条件から
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def b6(a5,a9,S):
     d=R(a9-a5,4); a1=a5-4*d; an=a1+(n-1)*d
     Sn=sp.expand(n*(2*a1+(n-1)*d)/2)
@@ -22,7 +23,7 @@ def b7(a2,a5,m):
     a1=R(a2)/r; Sn=a1*(r**m-1)/(r-1)
     st=[("公比","<p>"+D(r"\dfrac{a_5}{a_2}=r^3=%s\ \Rightarrow\ r=%s"%(L(r3),L(r)))),
         ("初項","<p>"+D(r"a_1=\dfrac{a_2}{r}=\dfrac{%d}{%s}=%s"%(a2,L(r),L(a1)))),
-        ("和",D(r"S_{%d}=\dfrac{%s(%s^{%d}-1)}{%s-1}=%s"%(m,L(a1),L(r),m,L(r),L(Sn))))]
+        ("和",D(r"S_{%d}=\dfrac{%s(%s^{%d}-1)}{%s-1}=%s"%(m,L(a1),NP(r),m,L(r),L(Sn))))]
     return r"等比数列 $\{a_n\}$ について $a_2=%d,\ a_5=%d$（公比は実数）。初項から第 $%d$ 項までの和を求めよ。"%(a2,a5,m),st,L(Sn)
 o=[b7(*v) for v in [(6,162,6),(4,32,8),(12,96,7),(-3,81,5),(10,80,6)]]
 build(Z,CH,"等比数列の2項から公比・和",o,"<p>$\\dfrac{a_5}{a_2}=r^3$ で公比を求め、$a_1=a_2/r$。和は $\\dfrac{a_1(r^n-1)}{r-1}$。</p>","3歩進んだ分の倍率が、1歩の倍率の3乗になる。",7)

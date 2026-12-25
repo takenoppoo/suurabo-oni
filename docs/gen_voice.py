@@ -22,9 +22,23 @@ ONLY = arg("--only"); ONLY = ONLY.split(",") if ONLY else None
 ALL = "--all" in sys.argv
 FORCE = "--force" in sys.argv
 # 数ラボ鬼は、サイト全体を1GBに収めるため、例題だけを32kで作る（--all は付けない）
+#   python gen_voice.py --rest   … 例題以外（練習問題・章末・追加の難問）。suurabo-oni の隣の suurabo-oni-voice1〜3 に分けて作る
 BITRATE = arg("--bitrate", "32k")
 ffmpeg = shutil.which("ffmpeg")
-os.makedirs(AUD, exist_ok=True)
+REST = "--rest" in sys.argv
+SIDE = 3
+def part(h): return int(h[:4], 16) % SIDE        # どのリポジトリに置くか（voice.js の sideDir と同じ）
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(".")))   # suurabo-oni フォルダの1つ上
+SIDES = [os.path.join(BASE, "suurabo-oni-voice%d" % (i + 1)) for i in range(SIDE)]
+def adir(h): return SIDES[part(h)] + "/" + AUD if REST else AUD
+DIRS = [s + "/" + AUD for s in SIDES] if REST else [AUD]
+for d in DIRS: os.makedirs(d, exist_ok=True)
+if REST:
+    for s in SIDES:
+        open(s + "/.nojekyll", "a").close()
+        if not os.path.exists(s + "/index.html"):
+            open(s + "/index.html", "w", encoding="utf-8").write('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>数ラボ鬼 音声</title><p>数ラボ鬼の読み上げ音声の置き場です。音声：VOICEVOX:ずんだもん／VOICEVOX:もち子(cv 明日葉よもぎ)</p><p><a href="/suurabo-oni/">数ラボ鬼へ</a></p>')
+    print("例題以外の音声を、次のフォルダに分けて作ります:", " / ".join(SIDES))
 
 # ---------- エンジンの検出（50021〜50030 で動いているものを全部使う） ----------
 def alive(host):
@@ -63,7 +77,7 @@ def load_dict():
     try: return json.load(open("yomi_dict.json", encoding="utf-8"))
     except Exception: return {}
 YOMI = load_dict()
-SNAP = AUD + "/_dict_snapshot.json"
+SNAP = DIRS[0] + "/_dict_snapshot.json"
 # 記録がないときは、この辞書を作る前の語（旧23語）だけ登録済みだったものとして比べる
 V0 = {"底面積":"テイメンセキ","底面":"テイメン","底辺":"テイヘン","正四面体":"セイシメンタイ","正八面体":"セイハチメンタイ","正六面体":"セイロクメンタイ","正四角錐":"セイシカクスイ","正三角錐":"セイサンカクスイ","外心":"ガイシン","内心":"ナイシン","垂心":"スイシン","傍心":"ボウシン","重心":"ジュウシン","外接円":"ガイセツエン","内接円":"ナイセツエン","外接":"ガイセツ","内接":"ナイセツ","正三角形":"セイサンカッケイ","正六角形":"セイロッカッケイ","正八角形":"セイハッカッケイ","外れ値":"ハズレチ","真偽":"シンギ","偽":"ギ"}
 try: OLD = json.load(open(SNAP, encoding="utf-8"))
@@ -114,36 +128,58 @@ def speak(host, text):
         w.writeframes(b"\x00\x00" * int(wav.getframerate() * 0.4))   # 文のあいだの間（ま）
     w.close(); return out.getvalue()
 
+bad = {}      # エンジンごとの、続けて失敗した回数
+def pick(i):
+    """使うエンジンを選ぶ。5回続けて失敗したエンジンは、ほかが動いていれば休ませる"""
+    ok = [x for x in HOSTS if bad.get(x, 0) < 5] or HOSTS
+    return ok[i % len(ok)]
+
 def make(idx, h, text):
     fn = h + (".mp3" if ffmpeg else ".wav")
-    host = HOSTS[idx % len(HOSTS)]
-    wav = speak(host, text)
+    host = pick(idx)
+    try: wav = speak(host, text)
+    except Exception:
+        bad[host] = bad.get(host, 0) + 1
+        if bad[host] == 5 and len(HOSTS) > 1: print("%s は失敗が続くので休ませ、ほかのエンジンで作ります" % host, flush=True)
+        raise
+    bad[host] = 0
     if ffmpeg:
         wav = subprocess.run([ffmpeg, "-y", "-loglevel", "error", "-threads", "1", "-i", "-", "-ac", "1", "-b:a", BITRATE, "-f", "mp3", "-"], input=wav, capture_output=True, check=True).stdout
-    tmp = AUD + "/" + fn + ".tmp"
-    open(tmp, "wb").write(wav); os.replace(tmp, AUD + "/" + fn)   # 途中で止めても壊れたファイルを残さない
+    tmp = adir(h) + "/" + fn + ".tmp"
+    open(tmp, "wb").write(wav); os.replace(tmp, adir(h) + "/" + fn)   # 途中で止めても壊れたファイルを残さない
     return h, fn
 
 texts = json.load(open("voice_texts.json", encoding="utf-8"))
-want = {}
+want = {}; cores = set()
 for f in sorted(glob.glob("*.html")):
     if ONLY and not any(f.startswith(o) or f.startswith("kaito-" + o) for o in ONLY): continue
     m = re.search(r'id="voice-data">(.*?)</script>', open(f, encoding="utf-8").read(), re.S)
     if not m: continue
-    for p in json.loads(m.group(1).replace("<\\/", "</"))["parts"]:
-        core = p["id"] in ("q", "h", "a") or re.match(r"s\d+$", p["id"])
-        if ALL or (core and not f.startswith("kaito-")): want[p["h"]] = texts.get(p["h"]) or p["text"]
+    D = json.loads(m.group(1).replace("<\\/", "</"))     # side：あとから足した難問。音声は voice1〜3 に置く
+    for p in D["parts"]:
+        core = not D.get("side") and (p["id"] in ("q", "h", "a") or re.match(r"s\d+$", p["id"]))
+        if core and not f.startswith("kaito-"): cores.add(p["h"])
+        if ALL or REST or (core and not f.startswith("kaito-")): want[p["h"]] = texts.get(p["h"]) or p["text"]
+
+if REST:
+    want = {h: t for h, t in want.items() if h not in cores}
+    mv = 0                      # 前に docs の中に作ってあった分は、作り直さずに移す
+    for h in want:
+        for e in (".mp3", ".wav"):
+            a, b = "%s/%s%s" % (AUD, h, e), "%s/%s%s" % (adir(h), h, e)
+            if os.path.exists(a) and not os.path.exists(b): shutil.move(a, b); mv += 1
+    if mv: print("すでにあった %d 個を、作り直さずに移しました" % mv)
 
 # 辞書に足した・直した語を含む音声は、作ってあっても消して作り直す
 if CHANGED:
     redo = [h for h, t in want.items() if any(w in t for w in CHANGED)]
     for h in redo:
         for e in (".mp3", ".wav"):
-            try: os.remove("%s/%s%s" % (AUD, h, e))
+            try: os.remove("%s/%s%s" % (adir(h), h, e))
             except OSError: pass
     print("辞書の変更（%d 語）にともない %d 件をつくり直します" % (len(CHANGED), len(redo)))
 
-todo = [(h, t) for h, t in want.items() if FORCE or not (os.path.exists("%s/%s.mp3" % (AUD, h)) or os.path.exists("%s/%s.wav" % (AUD, h)))]
+todo = [(h, t) for h, t in want.items() if FORCE or not (os.path.exists("%s/%s.mp3" % (adir(h), h)) or os.path.exists("%s/%s.wav" % (adir(h), h)))]
 print("対象 %d 件のうち、これから作るのは %d 件" % (len(want), len(todo)))
 todo = todo[:LIMIT]
 done = 0; fail = 0
@@ -154,7 +190,7 @@ def safe(it):
     err = None
     for attempt in range(3):          # 時間切れなどは、少し待って3回までやり直す
         try:
-            make(i, h, t); err = None; break
+            make(i + attempt, h, t); err = None; break
         except Exception as e:
             err = e; time.sleep(3 * (attempt + 1))
     if err is not None:
@@ -168,9 +204,12 @@ def safe(it):
 with ThreadPoolExecutor(max_workers=JOBS) as ex:
     list(ex.map(safe, enumerate(todo)))
 if not fail: json.dump(YOMI, open(SNAP, "w", encoding="utf-8"), ensure_ascii=False)   # 全部できたら辞書の状態を記録
-man = {}
-for fn in os.listdir(AUD):
-    b, e = os.path.splitext(fn)
-    if e in (".mp3", ".wav") and (b not in man or e == ".mp3"): man[b] = fn
-json.dump(man, open(AUD + "/manifest.json", "w"), ensure_ascii=False)
-print("完了: 目録に %d ファイル（%d 秒）%s" % (len(man), int(time.time() - t0), "" if not fail else " ／ 失敗 %d 件（もう一度実行すると続きから作ります）" % fail))
+total = 0
+for d in (DIRS + [AUD] if REST else DIRS):      # 移したあとの docs 側の目録も直す
+    man = {}
+    for fn in (os.listdir(d) if os.path.isdir(d) else ()):
+        b, e = os.path.splitext(fn)
+        if e in (".mp3", ".wav") and (b not in man or e == ".mp3"): man[b] = fn
+    if man or d in DIRS: json.dump(man, open(d + "/manifest.json", "w"), ensure_ascii=False)
+    if d in DIRS: total += len(man)
+print("完了: 目録に %d ファイル（%d 秒）%s" % (total, int(time.time() - t0), "" if not fail else " ／ 失敗 %d 件（もう一度実行すると続きから作ります）" % fail))

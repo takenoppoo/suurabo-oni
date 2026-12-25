@@ -20,7 +20,7 @@ def b6(a,p):
         ("計算",D(r"%s\int_0^{%d}(x-%d)^2dx=%s\left[\dfrac{(x-%d)^3}{3}\right]_0^{%d}=%s"%(L(a),p,p,L(a),p,p,L(ar))))]
     return r"放物線 $y=%dx^2$ 上の点 $(%d,%d)$ における接線と、この放物線および $y$ 軸で囲まれた図形の面積を求めよ。"%(a,p,a*p*p),st,L(ar)
 o=[b6(*v) for v in [(1,2),(2,1),(1,3),(3,1),(2,2)]]
-build(Z,CH,"放物線・接線・y軸で囲まれた面積",o,"<p>接線の式を求め、<b>（上の式）$-$（下の式）</b>を積分。差が $a(x-p)^2$ の形になるので $\\dfrac a3(\\cdot)^3$ で計算できる。</p>","接する点では差が2乗でつぶれる。",6)
+build(Z,CH,"放物線・接線・y軸で囲まれた面積",o,"<p>接線の式を求め、<b>（上の式）$-$（下の式）</b>を積分。差が $a(x-p)^2$ の形になるので $\\dfrac a3\\times(\\text{区間の長さ})^3$ で計算できる。</p>","接する点では差が2乗でつぶれる。",6)
 # 7 3次関数と直線
 def b7(a,b):
     # y=x(x-a)(x-b)?? : cubic y = x^3 - ... use y=x^3-3x and line y=? choose y=x(x-a)(x+a)=x^3-a^2 x and y=0 : area = 2*(a^4/4)
@@ -33,7 +33,7 @@ def b7(a,b):
     fg=gplane("x252_7_%d_%d"%(a,b),(-s-.7,s+.7),(-(float(s)**3)-1,(float(s)**3)+1),dr,size=(4.4,3.2),w=54)
     st=[("交点","<p>"+D(r"x^3-%dx=%dx\ \Rightarrow\ x(x^2-%d)=0\ \Rightarrow\ x=0,\ \pm%s"%(a*a,b,a*a+b,L(s)))+fg),
         ("対称性","<p>原点対称なので "+I("x\\geqq0")+" の部分の2倍。区間 "+I("0\\leqq x\\leqq%s"%L(s))+" で直線が上。</p>"),
-        ("面積",D(r"2\int_0^{%s}\left(%s-%s\right)dx=2\left[%s\right]_0^{%s}=%s"%(L(s),L(g),L(f),L(sp.integrate(g-f,x)),L(s),L(area))))]
+        ("面積",D(r"2\int_0^{%s}\left\{%s-\left(%s\right)\right\}dx=2\left[%s\right]_0^{%s}=%s"%(L(s),L(g),L(f),L(sp.integrate(g-f,x)),L(s),L(area))))]
     return r"曲線 $y=x^3-%dx$ と直線 $y=%dx$ で囲まれた2つの部分の面積の合計を求めよ。"%(a*a,b),st,L(area)
 o=[b7(*v) for v in [(1,3),(2,0) if False else (2,5),(1,8),(3,7),(2,12)]]
 build(Z,CH,"3次関数と直線で囲まれた面積",o,"<p>交点を求めて区間を分け、<b>上下関係を確認</b>して積分。原点対称なら片側を2倍。</p>","上の関数から下の関数を引いて、区間ごとに足す。",7)

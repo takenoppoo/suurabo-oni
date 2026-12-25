@@ -11,7 +11,7 @@ function sm(){}
 // ===== サーバーに保存して、端末どうしでそろえる =====
 var DK='suulab_cal_del';
 function tok(){return window.suulabToken&&window.suulabToken()}
-function api(path,body){return fetch(window.suulabAPI+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'err');return j})})}
+function api(path,body){return fetch(window.suulabAPI+path,{method:'POST',keepalive:path==='/events/save'||path==='/events/delete',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok()},body:JSON.stringify(body||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'err');return j})})}
 function can(){return !!(tok()&&window.suulabAPI)}
 function pay(e){return{cid:e.id,type:e.type,title:e.title,date:e.date,memo:e.memo||'',rng:e.rng||[],tg:e.tg||0}}
 function dels(){try{return JSON.parse(localStorage.getItem(DK)||'[]')||[]}catch(x){return[]}}
@@ -21,6 +21,7 @@ function delEv(sid){if(!sid||!can())return;api('/events/delete',{id:sid}).then(f
 function syncEv(){if(!can())return;var dd=dels();
  Promise.all(dd.map(function(s){return api('/events/delete',{id:s}).then(function(){setDels(dels().filter(function(x){return x!==s}))}).catch(function(){})})).then(function(){return api('/events/list')}).then(function(j){
   var rows=(j.rows||[]).filter(function(r){return dd.indexOf(r.id)<0}),bySid={};rows.forEach(function(r){bySid[r.id]=r});
+  ev.forEach(function(e){if(!e.sid)rows.some(function(r){if(r.data&&r.data.cid===e.id&&!ev.some(function(x){return x.sid===r.id})){e.sid=r.id;return true}return false})});
   var out=[],seen={};
   rows.forEach(function(r){var d=r.data,loc=ev.filter(function(e){return e.sid===r.id})[0];
    if(loc&&loc.dirty){out.push(loc)}else{out.push({id:d.cid||r.id,sid:r.id,type:d.type,title:d.title,date:d.date,memo:d.memo||'',rng:d.rng||[],tg:d.tg||0})}seen[r.id]=1});
@@ -73,6 +74,10 @@ document.getElementById('next').onclick=function(){cur=new Date(cur.getFullYear(
 document.getElementById('tod').onclick=function(){cur=new Date(today.getFullYear(),today.getMonth(),1);render()};
 document.getElementById('add').onclick=function(){openD(null)};
 load();render();syncEv();cacheScores();
+var lastSync=Date.now();
+function back(){if(!document.body.contains(grid)){document.removeEventListener('visibilitychange',back);window.removeEventListener('focus',back);return}
+ if(document.hidden||dlg.open||Date.now()-lastSync<3000)return;lastSync=Date.now();load();render();syncEv();cacheScores()}
+document.addEventListener('visibilitychange',back);window.addEventListener('focus',back);
 })();
 // ===== アプリとして入れる =====
 (function(){var box=document.getElementById('inst');if(!box)return;var dp=null,btn=document.getElementById('instBtn'),hint=document.getElementById('instHint');

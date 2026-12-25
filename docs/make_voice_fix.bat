@@ -41,9 +41,11 @@ echo.
 for /l %%i in (1,1,5) do (
   echo.
   echo ===== Round %%i of 5 : Zundamon =====
-  %PY% gen_voice.py --fromjson --voice=zunda
+  %PY% gen_voice.py --voice=zunda
+  %PY% gen_voice.py --rest --voice=zunda
   echo ===== Round %%i of 5 : Mochiko =====
-  %PY% gen_voice.py --fromjson --voice=mochiko
+  %PY% gen_voice.py --voice=mochiko
+  %PY% gen_voice.py --rest --voice=mochiko
 )
 
 echo.

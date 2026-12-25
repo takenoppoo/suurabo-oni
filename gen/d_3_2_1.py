@@ -26,7 +26,7 @@ def b2(a,b,c,d_):
     st=[("商の微分の公式を書く",D(r"\left\{\dfrac{f}{g}\right\}'=\dfrac{f'g-fg'}{g^2}")),
         ("$f,\\ g$ とその導関数","<p>"+I(r"f=%s,\ \ g=%s"%(L(f_),L(g_)))+"。</p>"+D(r"f'=%s,\qquad g'=2x"%L(a))),
         ("公式に代入する",D(r"y'=\dfrac{%s\cdot(%s)-(%s)\cdot2x}{(%s)^2}"%(L(a),L(g_),L(f_),L(g_)))),
-        ("分子を展開する","<p>"+D(r"%s(%s)=%s,\qquad (%s)\cdot2x=%s"%(L(a),L(g_),L(sp.expand(a*g_)),L(f_),L(sp.expand(2*xx*f_))))+"<p>引き算に注意して、かっこをはずす。</p>"+D(r"(%s)-(%s)=%s"%(L(sp.expand(a*g_)),L(sp.expand(2*xx*f_)),L(N)))),
+        ("分子を展開する","<p>"+D((r"%s(%s)=%s,\qquad "%(L(a),L(g_),L(sp.expand(a*g_))) if a!=1 else "")+r"(%s)\cdot2x=%s"%(L(f_),L(sp.expand(2*xx*f_))))+"<p>引き算に注意して、かっこをはずす。</p>"+D(r"(%s)-(%s)=%s"%(L(sp.expand(a*g_)),L(sp.expand(2*xx*f_)),L(N)))),
         ("答え",D(r"y'=\dfrac{%s}{(%s)^2}"%(L(N),L(g_))))]
     return r"$y=\dfrac{%s}{%s}$ を微分せよ。"%(L(a*xx+b),L(xx**2+c)),st,r"y'=\dfrac{%s}{(%s)^2}"%(L(N),L(xx**2+c))
 V=[(1,2,1,0),(2,-1,3,0),(3,1,2,0),(1,-4,4,0),(2,5,1,0)]

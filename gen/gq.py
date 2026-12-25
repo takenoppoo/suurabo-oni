@@ -4,9 +4,9 @@ import numpy as np, sympy as sp
 from d_2_5_1 import gplane,curve,mark
 x=sp.Symbol('x')
 def _step(span):
-    for s in (1,2,5,10,20):
+    for s in (1,2,5,10,20,50,100):
         if span/s<=10: return s
-    return 50
+    return 200
 def quadfig(name,fs,pts=(),axis=None,xr=None,yr=None,w=52,hl=(),size=(4.2,3.0)):
     """fs=[(式,色)]、pts=[(x,y,ラベル)]、axis=対称軸のx（破線）、hl=[(a,b)] はx軸上の太線（不等式の解）"""
     pts=list(pts)
@@ -19,7 +19,8 @@ def quadfig(name,fs,pts=(),axis=None,xr=None,yr=None,w=52,hl=(),size=(4.2,3.0)):
     for f,_ in fs: ys+=list(np.clip(sp.lambdify(x,f,"numpy")(X)*np.ones_like(X),-1e3,1e3))
     if yr is None:
         lo,hi=min(ys),max(ys); pad=(hi-lo)*.12+.5
-        yr=(np.floor(max(lo-pad,-60)),np.ceil(min(hi+pad,60)))
+        py_=[float(p[1]) for p in pts]+[0.0]   # 点が枠の外に出ないように、上限・下限を点に合わせて広げる
+        yr=(np.floor(max(lo-pad,min(-60,min(py_)*1.2))),np.ceil(min(hi+pad,max(60,max(py_)*1.2))))
     xs=_step(xr[1]-xr[0]); yst=_step(yr[1]-yr[0])
     def draw(ax):
         if axis is not None: ax.plot([float(axis)]*2,[yr[0],yr[1]],color="#1f6fb8",lw=1.2,ls="--")

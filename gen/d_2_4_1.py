@@ -52,7 +52,7 @@ def b3(b_,r1,r2):
     xs=[sp.log(r,b_) for r in ok]; xs=[sp.nsimplify(sp.simplify(z)) for z in xs]
     for r,xx in zip(ok,xs): assert sp.simplify(b_**xx-r)==0
     ng=[r for r in (r1,r2) if r<=0]
-    eq=r"%d^{2x}%s%s%d^{x}%s%d=0"%(b_,("-" if (r1+r2)>0 else "+"),"" if abs(r1+r2)==1 else str(abs(r1+r2)),b_,"+" if r1*r2>0 else "-",abs(r1*r2))
+    eq=r"%d^{2x}%s%s%d^{x}%s%d=0"%(b_,("-" if (r1+r2)>0 else "+"),"" if abs(r1+r2)==1 else str(abs(r1+r2))+r"\cdot ",b_,"+" if r1*r2>0 else "-",abs(r1*r2))
     steps=[("$t=%d^x$ とおく"%b_,"<p>"+I(r"%d^{2x}=\left(%d^x\right)^2=t^2"%(b_,b_))+"。指数関数は常に正なので "+I("t>0")+"。</p>"+D(L(t**2-(r1+r2)*t+r1*r2)+"=0")),
            ("$t$ の2次方程式を解く",D(fac(r1)+fac(r2)+r"=0\ \Rightarrow\ t=%s,\ %s"%(L(r1),L(r2)))),
            ("$t>0$ に合うものを選ぶ","<p>"+(("<b>"+", ".join(I("t=%s"%L(r)) for r in ng)+"</b> は "+I("t>0")+" に合わない。<br>") if ng else "")+"採用するのは "+I("t=%s"%r",\ ".join(L(r) for r in ok))+"。</p>"),

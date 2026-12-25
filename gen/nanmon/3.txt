@@ -1,0 +1,296 @@
+@ 3-1-1 | 平方根に近づく漸化式（難関大型）
+Q $a_1=2$、$a_{n+1}=\dfrac12\left(a_n+\dfrac3{a_n}\right)$ で定まる数列 $\{a_n\}$ について、次のことを示し、極限を求めよ。
+(1) $a_n>\sqrt3$　(2) $a_{n+1}-\sqrt3<\dfrac12(a_n-\sqrt3)$
+A 一般項を求めなくても極限はわかる。<b>極限の候補 $\sqrt3$ との差</b>が、毎回半分より小さくなることを示す。
+K 差 $a_{n+1}-\sqrt3$ を計算すると、$(a_n-\sqrt3)^2$ という因数が出てくる。
+S 差を計算する
+$$a_{n+1}-\sqrt3=\frac{a_n^2-2\sqrt3a_n+3}{2a_n}=\frac{(a_n-\sqrt3)^2}{2a_n}$$
+S (1) 数学的帰納法 | $a_1=2>\sqrt3$ である。$a_n>\sqrt3$ と仮定すると、上の式の右辺は正なので $a_{n+1}>\sqrt3$ となる。
+S (2) 半分より小さい
+$$a_{n+1}-\sqrt3=\frac12\cdot\frac{a_n-\sqrt3}{a_n}\cdot(a_n-\sqrt3)$$
+$0<\frac{a_n-\sqrt3}{a_n}<1$ なので、(2) が成り立つ。
+S はさみうち | (2) をくり返し使う。
+$$0<a_n-\sqrt3\leqq\left(\frac12\right)^{n-1}(2-\sqrt3)$$
+$n\to\infty$ で右辺は $0$ に近づくので、$a_n\to\sqrt3$ である。
+= \lim_{n\to\infty}a_n=\sqrt3
+P $a_1=3$、$a_{n+1}=\sqrt{2a_n+3}+1$ で定まる数列の極限を求めよ。
+S 候補を求める | 極限を $\alpha$ とすると $\alpha-1=\sqrt{2\alpha+3}$ なので $\alpha^2-4\alpha-2=0$、$\alpha\geqq1$ より $\alpha=2+\sqrt6$ である。
+S 差を評価する | $\alpha=\sqrt{2\alpha+3}+1$ をひいて有理化する。
+$$|a_{n+1}-\alpha|=\frac{2|a_n-\alpha|}{\sqrt{2a_n+3}+\sqrt{2\alpha+3}}\leqq\frac2{\sqrt3}\cdot\frac{|a_n-\alpha|}{2}$$
+$\sqrt{2a_n+3}\geqq\sqrt3$、$\sqrt{2\alpha+3}>\sqrt3$ を使った。右辺の係数は $\frac1{\sqrt3}<1$ なので、差は $0$ に近づく。
+= 2+\sqrt6
+C (lambda f:near(f(lambda v:(v+3/v)/2,2),3**.5) and near(f(lambda v:math.sqrt(2*v+3)+1,3),2+6**.5))(lambda g,v:__import__('functools').reduce(lambda u,_:g(u),range(99),v))
+
+@ 3-1-1 | 階乗のn乗根の極限（区分求積・難関大型）
+Q 次の極限を求めよ。
+$$\lim_{n\to\infty}\frac1n\sqrt[n]{(n+1)(n+2)\cdots(2n)}$$
+A 積のままでは区分求積法が使えない。<b>自然対数をとって、積を和に</b>直す。
+K 根号の前の $\frac1n$ を根号の中に入れると $\frac1{n^n}$ になり、$n$ 個のかっこに1つずつ分けられる。
+S 根号の中にまとめる
+$$a_n=\left\{\frac{n+1}n\cdot\frac{n+2}n\cdots\frac{n+n}n\right\}^{\frac1n}$$
+S 対数をとる
+$$\log a_n=\frac1n\sum_{k=1}^n\log\left(1+\frac kn\right)$$
+S 積分に直す
+$$\lim_{n\to\infty}\log a_n=\int_0^1\log(1+x)dx$$
+$$=\Bigl[(1+x)\log(1+x)-x\Bigr]_0^1=2\log2-1=\log\frac4e$$
+S もとにもどす | 指数関数は連続なので、$a_n\to\frac4e$ である。
+= \frac4e
+P $\displaystyle\lim_{n\to\infty}n\left\{\frac1{(n+1)^2}+\frac1{(n+2)^2}+\cdots+\frac1{(2n)^2}\right\}$ を求めよ。
+S 形を整える
+$$\frac1n\sum_{k=1}^n\frac1{\left(1+\frac kn\right)^2}$$
+S 積分に直す
+$$\int_0^1\frac{dx}{(1+x)^2}=\left[-\frac1{1+x}\right]_0^1=\frac12$$
+= \frac12
+C near(math.exp(sum(math.log(1+k/10**5) for k in range(1,10**5+1))/10**5),4/math.e,1e-4) and near(10**5*sum(1/(10**5+k)**2 for k in range(1,10**5+1)),.5,1e-4)
+
+@ 3-1-2 | 交代級数の和がlog2になる証明（教員採用試験型）
+Q 次の等式を証明せよ。
+$$1-\frac12+\frac13-\frac14+\cdots+\frac{(-1)^{n-1}}n+\cdots=\log2$$
+A 部分和を求める公式はない。<b>有限の等比数列の和を積分</b>して、$\frac1k$ をつくる。
+K 無限の和をそのまま積分してはいけない。第 $n$ 項までの和にして、残りの部分が $0$ に近づくことを示す。
+S 等比数列の和 | 公比 $-x$、項数 $n$ の和を考える（$0\leqq x\leqq1$）。
+$$1-x+x^2-\cdots+(-x)^{n-1}=\frac{1-(-x)^n}{1+x}$$
+S $0$ から $1$ まで積分する | 左辺の積分は、第 $n$ 項までの部分和 $S_n$ になる。
+$$S_n=\int_0^1\frac{dx}{1+x}-(-1)^n\int_0^1\frac{x^n}{1+x}dx=\log2-(-1)^n\int_0^1\frac{x^n}{1+x}dx$$
+S 残りを評価する | $0\leqq x\leqq1$ で $0\leqq\frac{x^n}{1+x}\leqq x^n$ である。
+$$0\leqq\int_0^1\frac{x^n}{1+x}dx\leqq\int_0^1x^ndx=\frac1{n+1}$$
+S はさみうち
+$$|S_n-\log2|\leqq\frac1{n+1}\to0$$
+よって級数の和は $\log2$ である。
+= |S_n-\log2|\leqq\frac1{n+1}\ \text{より、和は}\ \log2
+P $1-\dfrac13+\dfrac15-\dfrac17+\cdots=\dfrac\pi4$ を証明せよ。
+S 公比を $-x^2$ にする | $1-x^2+x^4-\cdots+(-x^2)^{n-1}=\frac{1-(-x^2)^n}{1+x^2}$ を $0$ から $1$ まで積分する。
+$$S_n=\int_0^1\frac{dx}{1+x^2}-(-1)^n\int_0^1\frac{x^{2n}}{1+x^2}dx$$
+S それぞれを調べる | 1つ目の積分は、$x=\tan\theta$ とおくと $\frac\pi4$ になる。2つ目は $0$ 以上 $\frac1{2n+1}$ 以下なので、$0$ に近づく。
+= |S_n-\tfrac\pi4|\leqq\frac1{2n+1}\ \text{より、和は}\ \frac\pi4
+C near(sum((-1)**(k-1)/k for k in range(1,200001)),math.log(2),1e-5) and near(sum((-1)**k/(2*k+1) for k in range(200000)),math.pi/4,1e-5)
+
+@ 3-1-2 | 雪の結晶の形の面積（難関大型）
+Q 1辺の長さが $1$ の正三角形を $K_0$ とする。$K_n$ のすべての辺を3等分し、真ん中の部分を1辺とする正三角形を外側につけた図形を $K_{n+1}$ とする。$K_n$ の面積を $S_n$ とするとき、$\displaystyle\lim_{n\to\infty}S_n$ を求めよ。
+A 図形全体の面積は複雑だが、<b>1回の操作で増える面積</b>は簡単に表せる。辺の数、辺の長さ、つける三角形の面積を順に調べる。
+K 1本の辺は、操作のたびに長さが $\frac13$ の辺4本に変わる。
+S 辺の数と長さ | $K_n$ の辺の数は $3\cdot4^n$ 本、1辺の長さは $\left(\frac13\right)^n$ である。
+S 増える面積 | $K_{n+1}$ をつくるとき、1辺が $\left(\frac13\right)^{n+1}$ の正三角形を $3\cdot4^n$ 個つける。
+$$S_{n+1}-S_n=3\cdot4^n\cdot\frac{\sqrt3}4\left(\frac19\right)^{n+1}=\frac{\sqrt3}{12}\left(\frac49\right)^n$$
+S 無限等比級数 | $S_0=\frac{\sqrt3}4$ で、公比 $\frac49$ は $1$ より小さいので収束する。
+$$\lim_{n\to\infty}S_n=\frac{\sqrt3}4+\frac{\sqrt3}{12}\cdot\frac1{1-\frac49}=\frac{\sqrt3}4+\frac{3\sqrt3}{20}$$
+= \frac{2\sqrt3}5
+P 上の図形 $K_n$ の周の長さを $L_n$ とする。$L_n$ を求め、$\displaystyle\lim_{n\to\infty}L_n$ を調べよ。
+S 長さを求める
+$$L_n=3\cdot4^n\cdot\left(\frac13\right)^n=3\left(\frac43\right)^n$$
+S 極限 | $\frac43>1$ なので、正の無限大に発散する。面積は有限なのに、周は限りなく長くなる。
+= L_n=3\left(\frac43\right)^n,\qquad\lim_{n\to\infty}L_n=\infty
+C near(3**.5/4+sum(3**.5/12*(4/9)**k for k in range(99)),2*3**.5/5)
+
+@ 3-1-3 | 和を和に移す連続関数の決定（教員採用試験型）
+Q 関数 $f(x)$ はすべての実数で連続で、すべての実数 $x,y$ に対して $f(x+y)=f(x)+f(y)$ をみたす。$f(1)=a$ とするとき、$f(x)=ax$ であることを証明せよ。
+A いきなり実数で示すことはできない。<b>自然数、整数、有理数の順に</b>示し、最後に連続性を使って実数に広げる。
+K 無理数は、有理数の数列の極限として表せる。連続なら、極限と $f$ の順番を入れかえられる。
+S $0$ と負の数 | $x=y=0$ として $f(0)=2f(0)$ より $f(0)=0$ である。$y=-x$ として $f(-x)=-f(x)$ となる。
+S 自然数倍 | くり返し使うと、自然数 $n$ について $f(nx)=nf(x)$ である。
+S 有理数 | $m$ を整数、$n$ を自然数とし、$x=\frac mn$ とする。
+$$nf\left(\frac mn\right)=f(m)=mf(1)=ma\iff f\left(\frac mn\right)=a\cdot\frac mn$$
+S 実数に広げる | 実数 $x$ に対して、$x$ に近づく有理数の数列 $\{r_n\}$ をとる。$f$ は連続なので、次のようになる。
+$$f(x)=\lim_{n\to\infty}f(r_n)=\lim_{n\to\infty}ar_n=ax$$
+= f(x)=ax
+P 連続な関数 $f(x)$ が、つねに正の値をとり、すべての実数 $x,y$ に対して $f(x+y)=f(x)f(y)$、$f(1)=3$ をみたすとき、$f(x)$ を求めよ。
+S 対数をとる | $g(x)=\log f(x)$ とおくと、$g$ は連続で $g(x+y)=g(x)+g(y)$ をみたす。
+S 上の結果を使う | $g(1)=\log3$ より $g(x)=x\log3$ である。
+= f(x)=3^x
+C 1
+
+@ 3-1-3 | 極限で定められた関数が連続になる条件（難関大型）
+Q $a,b$ を定数とする。次の関数 $f(x)$ が、すべての実数 $x$ で連続になるように $a,b$ の値を定めよ。
+$$f(x)=\lim_{n\to\infty}\frac{x^{2n+1}+ax^2+bx+1}{x^{2n}+1}$$
+A まず極限を計算して、ふつうの関数に直す。<b>$|x|$ と $1$ の大小</b>で場合分けが必要である。
+K 調べるのは、式が切りかわる $x=1$ と $x=-1$ だけでよい。
+S 極限を求める | $|x|>1$ のとき、分母と分子を $x^{2n}$ でわると $f(x)=x$ となる。
+$|x|<1$ のとき、$x^{2n}\to0$ なので $f(x)=ax^2+bx+1$ となる。
+S $x=\pm1$ での値
+$$f(1)=\frac{a+b+2}2,\qquad f(-1)=\frac{a-b}2$$
+S $x=1$ で連続 | 右側極限は $1$、左側極限は $a+b+1$ である。等しくなる条件は $a+b=0$ で、このとき $f(1)=1$ となり一致する。
+S $x=-1$ で連続 | 左側極限は $-1$、右側極限は $a-b+1$ である。等しくなる条件は $a-b=-2$ で、このとき $f(-1)=-1$ となり一致する。
+S 連立して解く | $a+b=0$、$a-b=-2$ を解く。
+= a=-1,\qquad b=1
+P $f(x)=\displaystyle\lim_{n\to\infty}\frac{x^{2n+2}+x^{2n+1}+ax+b}{x^{2n}+1}$ がすべての実数で連続になるように、$a,b$ の値を定めよ。
+S 極限を求める | $|x|>1$ のとき $f(x)=x^2+x$、$|x|<1$ のとき $f(x)=ax+b$ である。
+S つなげる | $x=1$ で $a+b=2$、$x=-1$ で $-a+b=0$ となる。このとき $f(1)=2$、$f(-1)=0$ も一致する。
+= a=1,\qquad b=1
+C -1+1+1==1 and -1-1+1==-1
+
+@ 3-2-1 | 関数方程式と導関数の定義（難関大型）
+Q 微分可能な関数 $f(x)$ が、すべての実数 $x,y$ に対して $f(x+y)=f(x)+f(y)+xy$ をみたし、$f'(0)=1$ である。$f(x)$ を求めよ。
+A 式の形がわからないので、微分の公式は使えない。<b>導関数の定義</b>にもどり、$f(x+h)$ に与えられた式を使う。
+K $\frac{f(h)}h$ の極限は、$f(0)=0$ がわかれば $f'(0)$ である。
+S $f(0)$ を求める | $x=y=0$ とすると $f(0)=2f(0)$ より $f(0)=0$ である。
+S 定義の式に入れる | $y=h$ とする。
+$$\frac{f(x+h)-f(x)}h=\frac{f(h)+xh}h=\frac{f(h)-f(0)}h+x$$
+S 極限をとる
+$$f'(x)=f'(0)+x=x+1$$
+S 積分する | $f(x)=\frac{x^2}2+x+C$ で、$f(0)=0$ より $C=0$ である。
+この関数は $\frac{(x+y)^2}2=\frac{x^2}2+\frac{y^2}2+xy$ より、もとの式をみたす。
+= f(x)=\frac{x^2}2+x
+P 微分可能な関数 $f(x)$ が $f(x+y)=e^yf(x)+e^xf(y)$ をみたし、$f'(0)=2$ であるとき、$f(x)$ を求めよ。
+S 導関数を求める | $x=y=0$ として $f(0)=0$ である。定義の式に入れる。
+$$f'(x)=\lim_{h\to0}\left\{\frac{e^h-1}hf(x)+e^x\cdot\frac{f(h)}h\right\}=f(x)+2e^x$$
+S 積の微分を逆に使う | $\{e^{-x}f(x)\}'=e^{-x}\{f'(x)-f(x)\}=2$ なので、$e^{-x}f(x)=2x+C$ である。$f(0)=0$ より $C=0$ となる。
+= f(x)=2xe^x
+C (lambda f,g:ok(f(x+y)-f(x)-f(y)-x*y) and ok(sp.expand(g(x+y)-sp.exp(y)*g(x)-sp.exp(x)*g(y),power_exp=True)))(lambda v:v**2/2+v,lambda v:2*v*sp.exp(v))
+
+@ 3-2-1 | 第n次導関数の証明（教員採用試験型）
+Q $f(x)=x^2e^x$ の第 $n$ 次導関数は $f^{(n)}(x)=\{x^2+2nx+n(n-1)\}e^x$ であることを証明せよ。
+A $n$ が自然数の等式なので、<b>数学的帰納法</b>を使う。$n=k$ の式を1回微分すると、$n=k+1$ の式になる。
+K $\{g(x)e^x\}'=\{g(x)+g'(x)\}e^x$ である。もとの式に、その微分をたすだけでよい。
+S $n=1$ のとき
+$$f'(x)=2xe^x+x^2e^x=(x^2+2x)e^x$$
+右辺の式で $n=1$ としたものと一致する。
+S $n=k$ を仮定する
+$$f^{(k)}(x)=\{x^2+2kx+k(k-1)\}e^x$$
+S もう1回微分する
+$$f^{(k+1)}(x)=\{x^2+2kx+k(k-1)+2x+2k\}e^x$$
+$$=\{x^2+2(k+1)x+k^2+k\}e^x$$
+S 形を確かめる | $k^2+k=(k+1)k$ なので、$n=k+1$ のときの式になっている。
+よって、すべての自然数 $n$ で成り立つ。
+= f^{(n)}(x)=\{x^2+2nx+n(n-1)\}e^x
+P $f(x)=xe^{-x}$ の第 $n$ 次導関数を推測し、数学的帰納法で証明せよ。
+S 推測する | $f'(x)=-(x-1)e^{-x}$、$f''(x)=(x-2)e^{-x}$ より、$f^{(n)}(x)=(-1)^n(x-n)e^{-x}$ と推測する。$n=1$ では正しい。
+S $n=k$ を仮定して微分する
+$$f^{(k+1)}(x)=(-1)^k\{1-(x-k)\}e^{-x}=(-1)^{k+1}\{x-(k+1)\}e^{-x}$$
+= f^{(n)}(x)=(-1)^n(x-n)e^{-x}
+C all(ok(sp.diff(x**2*sp.exp(x),x,k)-(x**2+2*k*x+k*(k-1))*sp.exp(x)) and ok(sp.diff(x*sp.exp(-x),x,k)-(-1)**k*(x-k)*sp.exp(-x)) for k in range(1,7))
+
+@ 3-2-2 | aのb乗とbのa乗の大小（難関大型）
+Q (1) $e^\pi$ と $\pi^e$ の大小を調べよ。
+(2) $a^b=b^a$、$a<b$ をみたす自然数の組 $(a,b)$ をすべて求めよ。
+A 底と指数が入れかわっている。両辺の自然対数をとって変数を分けると、<b>$\frac{\log x}x$ という1つの関数</b>の値の比較になる。
+K $a^b=b^a$ は $\frac{\log a}a=\frac{\log b}b$ と同じである。
+S 関数の増減 | $f(x)=\frac{\log x}x$（$x>0$）とおく。
+$$f'(x)=\frac{1-\log x}{x^2}$$
+$0<x<e$ で増加し、$x>e$ で減少する。$x=e$ で最大になる。
+S (1) 比べる | $\pi\neq e$ なので $f(e)>f(\pi)$ である。
+$$\frac{\log e}e>\frac{\log\pi}\pi\iff\pi\log e>e\log\pi\iff e^\pi>\pi^e$$
+S (2) 範囲をしぼる | $f(a)=f(b)$、$a<b$ となるには、$a<e<b$ が必要なので $a=1,2$ である。
+$a=1$ のとき $f(1)=0$ だが、$b>1$ では $f(b)>0$ なので解はない。
+S (2) $b$ を求める | $a=2$ のとき $2^4=4^2$ なので $b=4$ は解である。$x>e$ で $f$ は減少するので、ほかにはない。
+= \text{(1) }e^\pi>\pi^e\qquad\text{(2) }(a,b)=(2,4)
+P $2026^{2027}$ と $2027^{2026}$ の大小を調べよ。
+S 減少する部分を使う | $e<2026<2027$ で、$f(x)=\frac{\log x}x$ は減少するから $\frac{\log2026}{2026}>\frac{\log2027}{2027}$ である。
+S もとにもどす | $2027\log2026>2026\log2027$ となる。
+= 2026^{2027}>2027^{2026}
+C math.e**math.pi>math.pi**math.e and [(a,b) for a in range(1,40) for b in range(a+1,40) if a**b==b**a]==[(2,4)] and 2027*math.log(2026)>2026*math.log(2027)
+
+@ 3-2-2 | 2つの文字の不等式と対数（難関大型）
+Q $0<a<b$ のとき、次の不等式を証明せよ。
+$$\sqrt{ab}<\frac{b-a}{\log b-\log a}<\frac{a+b}2$$
+A 文字が2つあるが、<b>$t=\frac ba$ とおくと1つの文字</b>の不等式になる。あとは差をとって微分する。
+K すべての辺を $a$ でわれる式（同じ次数の式）は、比だけの式に直せる。
+S 1つの文字に直す | 各辺を $a$ でわり、$t=\frac ba>1$ とおく。
+$$\sqrt t<\frac{t-1}{\log t}<\frac{t+1}2$$
+$\log t>0$ なので、次の2つを示せばよい。
+$$\log t<\frac{t-1}{\sqrt t},\qquad\log t>\frac{2(t-1)}{t+1}$$
+S 左の不等式 | $g(t)=\sqrt t-\frac1{\sqrt t}-\log t$ とおく。
+$$g'(t)=\frac1{2\sqrt t}+\frac1{2t\sqrt t}-\frac1t=\frac{(\sqrt t-1)^2}{2t\sqrt t}>0\quad(t>1)$$
+$g(1)=0$ なので、$t>1$ で $g(t)>0$ である。
+S 右の不等式 | $h(t)=\log t-\frac{2(t-1)}{t+1}$ とおく。
+$$h'(t)=\frac1t-\frac4{(t+1)^2}=\frac{(t-1)^2}{t(t+1)^2}>0\quad(t>1)$$
+$h(1)=0$ なので、$t>1$ で $h(t)>0$ である。
+S 結論 | 2つとも成り立つので、もとの不等式が証明された。
+= g'(t)>0,\ h'(t)>0,\ g(1)=h(1)=0\ \text{より成り立つ}
+P $x>0$ のとき $x-\dfrac{x^2}2<\log(1+x)<x$ を証明せよ。
+S 右の不等式 | $g(x)=x-\log(1+x)$ とおくと $g'(x)=\frac x{1+x}>0$、$g(0)=0$ なので $g(x)>0$ である。
+S 左の不等式 | $h(x)=\log(1+x)-x+\frac{x^2}2$ とおくと $h'(x)=\frac{x^2}{1+x}>0$、$h(0)=0$ なので $h(x)>0$ である。
+= g'(x)>0,\ h'(x)>0,\ g(0)=h(0)=0\ \text{より成り立つ}
+C all(v**.5<(v-1)/math.log(v)<(v+1)/2 for v in(1.1,2,9,99)) and all(v-v*v/2<math.log(1+v)<v for v in(.01,1,5))
+
+@ 3-3-1 | ルートのある積分を特別な置きかえで求める（難関大型）
+Q (1) $t=x+\sqrt{x^2+1}$ とおいて、不定積分 $\displaystyle\int\frac{dx}{\sqrt{x^2+1}}$ を求めよ。
+(2) 不定積分 $\displaystyle\int\sqrt{x^2+1}\,dx$ を求めよ。
+A $x=\tan\theta$ でもできるが計算が長い。(1) の置きかえなら1行で終わる。(2) は<b>部分積分で (1) に帰着</b>させる。
+K 部分積分のあとに同じ積分が出てきたら、移項して $2$ でわる。
+S (1) 微分する
+$$\frac{dt}{dx}=1+\frac x{\sqrt{x^2+1}}=\frac{\sqrt{x^2+1}+x}{\sqrt{x^2+1}}=\frac t{\sqrt{x^2+1}}$$
+S (1) 置きかえる | $\frac{dx}{\sqrt{x^2+1}}=\frac{dt}t$ となる。$t>0$ である。
+$$\int\frac{dt}t=\log t+C=\log\left(x+\sqrt{x^2+1}\right)+C$$
+S (2) 部分積分 | 求める積分を $I$ とする。$\sqrt{x^2+1}=(x)'\sqrt{x^2+1}$ とみる。
+$$I=x\sqrt{x^2+1}-\int\frac{x^2}{\sqrt{x^2+1}}dx$$
+S (2) 同じ形を出す | $x^2=(x^2+1)-1$ と分ける。
+$$I=x\sqrt{x^2+1}-I+\int\frac{dx}{\sqrt{x^2+1}}$$
+$I$ を左辺に移して $2$ でわる。
+= \begin{aligned}&\text{(1) }\log\left(x+\sqrt{x^2+1}\right)+C\\&\text{(2) }\frac12\left\{x\sqrt{x^2+1}+\log\left(x+\sqrt{x^2+1}\right)\right\}+C\end{aligned}
+P 不定積分 $\displaystyle\int\sqrt{x^2+4}\,dx$ を求めよ。
+S 部分積分 | 求める積分を $I$ とする。$x^2=(x^2+4)-4$ と分ける。
+$$I=x\sqrt{x^2+4}-I+4\int\frac{dx}{\sqrt{x^2+4}}$$
+S (1) と同じ置きかえ | 最後の積分は $\log\left(x+\sqrt{x^2+4}\right)$ になる。
+= \frac12x\sqrt{x^2+4}+2\log\left(x+\sqrt{x^2+4}\right)+C
+C ok(sp.diff((x*S(x**2+1)+sp.log(x+S(x**2+1)))/2,x)-S(x**2+1)) and ok(sp.diff(x*S(x**2+4)/2+2*sp.log(x+S(x**2+4)),x)-S(x**2+4))
+
+@ 3-3-1 | 分母に三角関数の和がある積分（難関大型）
+Q $t=\tan\dfrac x2$ とおいて、不定積分 $\displaystyle\int\frac{dx}{1+\sin x+\cos x}$ を求めよ。
+A 分母にサインとコサインの和があると、ふつうの置きかえではうまくいかない。<b>$\tan\frac x2=t$ とおくと、$\sin x,\cos x,dx$ がすべて $t$ の分数式</b>になる。
+K 3つの式 $\sin x=\frac{2t}{1+t^2}$、$\cos x=\frac{1-t^2}{1+t^2}$、$dx=\frac2{1+t^2}dt$ をセットで使う。
+S 三角関数を $t$ で表す | 2倍角の公式を使う。
+$$\sin x=2\sin\frac x2\cos\frac x2=2\tan\frac x2\cos^2\frac x2=\frac{2t}{1+t^2}$$
+$$\cos x=2\cos^2\frac x2-1=\frac2{1+t^2}-1=\frac{1-t^2}{1+t^2}$$
+S $dx$ を $t$ で表す
+$$\frac{dt}{dx}=\frac1{2\cos^2\frac x2}=\frac{1+t^2}2\iff dx=\frac2{1+t^2}dt$$
+S 分母を整理する
+$$1+\sin x+\cos x=\frac{1+t^2+2t+1-t^2}{1+t^2}=\frac{2(1+t)}{1+t^2}$$
+S 積分する
+$$\int\frac{1+t^2}{2(1+t)}\cdot\frac2{1+t^2}dt=\int\frac{dt}{1+t}=\log|1+t|+C$$
+= \log\left|1+\tan\frac x2\right|+C
+P 不定積分 $\displaystyle\int\frac{dx}{3\sin x+4\cos x+5}$ を求めよ。
+S 分母を $t$ で表す
+$$\frac{6t+4(1-t^2)+5(1+t^2)}{1+t^2}=\frac{t^2+6t+9}{1+t^2}=\frac{(t+3)^2}{1+t^2}$$
+S 積分する
+$$\int\frac{2\,dt}{(t+3)^2}=-\frac2{t+3}+C$$
+= -\frac2{\tan\frac x2+3}+C
+C near(quad(lambda v:1/(1+math.sin(v)+math.cos(v)),0,1)[0],math.log(1+math.tan(.5))) and near(quad(lambda v:1/(3*math.sin(v)+4*math.cos(v)+5),0,1)[0],-2/(math.tan(.5)+3)+2/3)
+
+@ 3-3-2 | サインのn乗の定積分とウォリスの公式（難関大型）
+Q $n$ を $0$ 以上の整数とし、$I_n=\displaystyle\int_0^{\frac\pi2}\sin^nx\,dx$ とする。
+(1) $n\geqq2$ のとき、$I_n=\frac{n-1}nI_{n-2}$ を証明せよ。
+(2) $n\geqq1$ のとき、$nI_nI_{n-1}=\frac\pi2$ を証明せよ。
+(3) $\displaystyle\lim_{n\to\infty}\sqrt n\,I_n$ を求めよ。
+A (1) は $\sin x$ を1つ分けて部分積分する。(3) は<b>$I_n$ がだんだん小さくなること</b>を使い、(2) の積ではさむ。
+K $\cos^2x=1-\sin^2x$ で、もとの $I_n$ をもう一度出す。
+S (1) 部分積分 | $\sin^nx=\sin^{n-1}x\cdot(-\cos x)'$ とみる。
+$$I_n=\Bigl[-\sin^{n-1}x\cos x\Bigr]_0^{\frac\pi2}+(n-1)\int_0^{\frac\pi2}\sin^{n-2}x\cos^2x\,dx$$
+$$=(n-1)(I_{n-2}-I_n)$$
+これを $I_n$ について解くと (1) の式になる。
+S (2) 積が一定 | (1) より $nI_n=(n-1)I_{n-2}$ である。両辺に $I_{n-1}$ をかける。
+$$nI_nI_{n-1}=(n-1)I_{n-1}I_{n-2}$$
+よって $nI_nI_{n-1}$ は $n$ によらず一定で、$1\cdot I_1I_0=1\cdot\frac\pi2$ に等しい。
+S (3) 大小を調べる | $0\leqq\sin x\leqq1$ なので $I_{n+1}\leqq I_n\leqq I_{n-1}$ である。各辺に $nI_n$ をかける。
+$$nI_{n+1}I_n\leqq nI_n^2\leqq nI_nI_{n-1}$$
+S (3) はさみうち | (2) より、左の辺は $\frac n{n+1}\cdot\frac\pi2$、右の辺は $\frac\pi2$ である。
+$$\lim_{n\to\infty}nI_n^2=\frac\pi2$$
+$\sqrt nI_n>0$ なので、平方根をとる。
+= \text{(3) }\sqrt{\frac\pi2}
+P 上の漸化式を使って $\displaystyle\int_0^{\frac\pi2}\sin^6x\,dx$ を求めよ。
+S くり返し使う
+$$I_6=\frac56\cdot\frac34\cdot\frac12\cdot I_0,\qquad I_0=\frac\pi2$$
+S 計算する | $\frac56\cdot\frac34\cdot\frac12=\frac5{16}$ である。
+= \frac5{32}\pi
+C near(quad(lambda v:math.sin(v)**6,0,math.pi/2)[0],5*math.pi/32) and near(100*quad(lambda v:math.sin(v)**10000,0,math.pi/2,points=[1.4,1.5,1.55],limit=500)[0],(math.pi/2)**.5,1e-3)
+
+@ 3-3-2 | ななめの直線のまわりの回転体（難関大型）
+Q 放物線 $y=x^2$ と直線 $y=x$ で囲まれた部分を、直線 $y=x$ のまわりに1回転してできる立体の体積を求めよ。
+A 回転の軸が座標軸ではない。<b>軸に垂直に切った円の半径 $h$ と、軸にそった長さ $s$</b> を、どちらも $x$ で表す。
+K $V=\pi\int h^2ds$ の形をつくり、$ds$ を $dx$ に直す。$dx$ のまま積分するとまちがいになる。
+S 円の半径 | 放物線上の点 $P(x,x^2)$（$0\leqq x\leqq1$）から直線 $y=x$ にひいた垂線の足を $H$ とする。
+$$h=PH=\frac{x-x^2}{\sqrt2}$$
+S 軸にそった長さ | 直線 $PH$ の傾きは $-1$ なので、$H$ の $x$ 座標は $\frac{x+x^2}2$ である。原点を $O$ とする。
+$$s=OH=\sqrt2\cdot\frac{x+x^2}2=\frac{x+x^2}{\sqrt2}$$
+$x$ が $0$ から $1$ まで動くと、$s$ は $0$ から $\sqrt2$ まで増加する。
+S 積分をつくる | $ds=\frac{1+2x}{\sqrt2}dx$ である。
+$$V=\pi\int_0^{\sqrt2}h^2ds=\frac\pi{2\sqrt2}\int_0^1(x-x^2)^2(1+2x)dx$$
+S 計算する
+$$\int_0^1(x^2-3x^4+2x^5)dx=\frac13-\frac35+\frac13=\frac1{15}$$
+$$V=\frac\pi{2\sqrt2}\cdot\frac1{15}=\frac{\sqrt2}{60}\pi$$
+= \frac{\sqrt2}{60}\pi
+P 空間で、$x^2+y^2\leqq1$ をみたす円柱と $y^2+z^2\leqq1$ をみたす円柱の共通部分の体積を求めよ。
+S 切り口を調べる | 平面 $y=t$（$-1\leqq t\leqq1$）で切る。$x^2\leqq1-t^2$、$z^2\leqq1-t^2$ なので、切り口は1辺が $2\sqrt{1-t^2}$ の正方形である。
+S 積分する
+$$\int_{-1}^14(1-t^2)dt=8\left(1-\frac13\right)=\frac{16}3$$
+= \frac{16}3
+C sp.simplify(sp.pi/(2*S(2))*sp.integrate((x-x**2)**2*(1+2*x),(x,0,1))-S(2)*sp.pi/60)==0

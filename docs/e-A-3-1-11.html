@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 フェルマーの小定理の証明（教員採用試験型）（約数と倍数・互除法） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="約数と倍数・互除法の難問 例題11：フェルマーの小定理の証明（教員採用試験型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-A.html">数学A</a> ＞ <a href="u-A-3-1.html">約数と倍数・互除法</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">数学と人間の活動　フェルマーの小定理の証明（教員採用試験型）</span></h1><div class="qbox" data-v="q"><p>\(p\) を素数とする。すべての自然数 \(n\) について、\(n^p-n\) が \(p\) の倍数であることを証明せよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>二項係数の性質と数学的帰納法を組み合わせる。まず<b>\(_pC_k\) が \(p\) の倍数</b>であることを示す（\(1\leqq k\leqq p-1\)）。</p><div class="kotsu"><b>コツ</b>\(k\cdot{}_pC_k=p\cdot{}_{p-1}C_{k-1}\) という形に直すと、\(p\) が見える。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 二項係数の性質</div><div class="sb"><p>\(1\leqq k\leqq p-1\) のとき、次の式が成り立つ。</p>\[k\cdot{}_pC_k=p\cdot{}_{p-1}C_{k-1}\]<p>右辺は \(p\) の倍数である。\(k\) は \(p\) より小さい自然数で、\(p\) は素数なので、\(k\) と \(p\) は互いに素である。</p><p>よって \(_pC_k\) は \(p\) の倍数である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> \(n=1\) のとき</div><div class="sb"><p>\(1^p-1=0\) なので \(p\) の倍数である。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> \(n=m\) を仮定する</div><div class="sb"><p>\(m^p-m\) が \(p\) の倍数であると仮定する。二項定理で展開する。</p>\[\begin{aligned}&(m+1)^p\\[3pt]&=m^p+{}_pC_1m^{p-1}+\cdots+{}_pC_{p-1}m+1\end{aligned}\]<p>真ん中の項はすべて \(p\) の倍数なので、その和を \(pN\)（\(N\) は整数）と書く。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> \(n=m+1\) のとき</div><div class="sb">\[(m+1)^p-(m+1)=(m^p-m)+pN\]<p>仮定より \(m^p-m\) は \(p\) の倍数なので、右辺は \(p\) の倍数である。</p><p>よって、すべての自然数 \(n\) について成り立つ。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&(m+1)^p-(m+1)=(m^p-m)+pN\ \text{より}\\[3pt]&\text{すべての}\ n\ \text{で成り立つ}\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">\(3^{100}\) を \(7\) でわった余りを求めよ。</li></ol></div><div class="nav2"><a href="a-A-3-1-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-A-3-1-10.html">← 例題10</a><a class="g" href="e-A-3-1-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nフェルマーのショーテイリのショーメイ（キョーインサイヨーシケンガタ）\nピーをソスーとする。すべてのシゼンスー、エヌについて、エヌの、ピーじょうひくエヌが、ピーのバイスーであることをショーメイせよ。", "h": "16d184dbb4"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nニコーケイスーのセイシツとスーガクテキキノーホーをクミアワセル。まず、ピーシーケーが、ピーのバイスーであることをシメス（ケーが、1イジョー、ピーひく1イカ）。\nコツ。\nケーかけるピーシーケー、イコール、ピーかけるピーひく1シー、ソエジ、ケーひく1というカタチにナオスと、ピーがミエル。", "h": "2060b9ea24"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nニコーケイスーのセイシツ。\nケーが、1イジョー、ピーひく1イカのとき、ツギのシキがナリタツ。\nケーかけるピーシーケー、イコール、ピーかけるピーひく1シー、ソエジ、ケーひく1\nウヘンは、ピーのバイスーである。ケーは、ピー、よりチイサイシゼンスーで、ピーはソスーなので、ケーと、ピーはタガイにソである。\nよって、ピーシーケーは、ピーのバイスーである。", "h": "1ab22a04a1"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nエヌ、イコール、1のとき。\n1の、ピーじょうひく1、イコール、ゼロ、なので、ピーのバイスーである。", "h": "d1c5259066"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nエヌ、イコール、エムをカテイする。\nエムの、ピーじょうひくエムが、ピーのバイスーであるとカテイする。ニコーテイリでテンカイする。\nかっこ、エムたす1、の、ピーじょう、イコール、エムの、ピーじょうたすピーシー1エムの、ピーひく1、じょうたす、イカクリカエシ、たすピーシー、ソエジ、ピーひく1、エムたす1\nマンナカのコーはすべて、ピーのバイスーなので、そのワを、ピーエヌ、（エヌはセイスー）とカク。", "h": "7f0f594bf9"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nエヌ、イコール、エムたす1のとき。\nかっこ、エムたす1、の、ピーじょうひくかっこ、エムたす1、イコール、かっこ、エムの、ピーじょうひくエム、たすピーエヌ\nカテイより、エムの、ピーじょうひくエムは、ピーのバイスーなので、ウヘンは、ピーのバイスーである。\nよって、すべてのシゼンスー、エヌについてナリタツ。", "h": "72d80098a0"}, {"id": "a", "label": "答案", "text": "トウアンは、かっこ、エムたす1、の、ピーじょうひくかっこ、エムたす1は、かっこ、エムの、ピーじょうひくエム、たすピーエヌ、より\nすべての、エヌ、でナリタツ", "h": "ba552ac180"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\n3の、100じょうを、7でわったアマリをモトメヨ。", "h": "3301257380"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

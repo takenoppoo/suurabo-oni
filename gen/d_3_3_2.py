@@ -65,7 +65,7 @@ def b4(k):
     fig=gplane(nm,(-0.3,up+1.2),(-0.7,float(k)+0.8),dr,xs=max(1,int(up//6)),ys=1)
     st=[("正負を確認する","<p>"+I(r"1\leqq x\leqq e^{%s}"%L(k))+" では "+I(r"\log x\geqq0")+"（"+I(r"\log1=0")+"、増加）。グラフは "+I("x")+" 軸の上側。</p>"+fig),
         ("面積の式を立てる",D(r"S=\int_1^{e^{%s}}\log x\,dx"%L(k))),
-        ("原始関数を求める（部分積分）","<p>"+I(r"\log x=1\cdot\log x")+" とみて、"+I(r"f=\log x,\ g'=1")+" とおく。</p>"+D(r"f'=\dfrac1x,\ g=x")+D(r"\int\log x\,dx=x\log x-\int\dfrac1x\cdot x\,dx=x\log x-\int1\,dx=x\log x-x")),
+        ("原始関数を求める（部分積分）","<p>"+I(r"\log x=1\times\log x")+" とみて、"+I(r"f=\log x,\ g'=1")+" とおく。</p>"+D(r"f'=\dfrac1x,\ g=x")+D(r"\int\log x\,dx=x\log x-\int\dfrac1x\cdot x\,dx=x\log x-\int1\,dx=x\log x-x")),
         ("上端 $x=e^{%s}$ を代入"%L(k),"<p>"+I(r"\log e^{%s}=%s"%(L(k),L(k)))+"。</p>"+D(r"e^{%s}\log e^{%s}-e^{%s}=%se^{%s}-e^{%s}"%(L(k),L(k),L(k),L(k),L(k),L(k)))),
         ("下端 $x=1$ を代入",D(r"1\cdot\log1-1=0-1=-1")),
         ("（上端）$-$（下端）",D(r"S=\left(%se^{%s}-e^{%s}\right)-(-1)=%s"%(L(k),L(k),L(k),(("(%s)e^{%s}+1"%(L(k-1),L(k))) if k>2 else "e^{%s}+1"%L(k)))))]

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 条件をみたす集合の組の個数（難関大型）（集合） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="集合の難問 例題12：条件をみたす集合の組の個数（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-2-1.html">集合</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">集合と命題　条件をみたす集合の組の個数（難関大型）</span></h1><div class="qbox" data-v="q"><p>\(S=\{1,2,3,4,5\}\) の部分集合 \(A,B,C\) が、\(A\cup B\cup C=S\) と \(A\cap B\cap C=\varnothing\) をともにみたす。このような組 \((A,B,C)\) は何通りあるか。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>集合を1つずつ決めると、場合分けが増えすぎる。<b>要素を1つ決めて、どの集合に入るか</b>を数える。</p><div class="kotsu"><b>コツ</b>主役を「集合」から「要素」に変える。各要素は別々に選べる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 1つの要素の入り方</div><div class="sb"><p>要素 \(1\) について、\(A\)、\(B\)、\(C\) のそれぞれに入るか入らないかで \(2^3=8\) 通りある。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 条件に合わないものを除く</div><div class="sb"><p>どれにも入らないと \(A\cup B\cup C=S\) に反する。3つ全部に入ると \(A\cap B\cap C=\varnothing\) に反する。</p><p>よって、1つの要素の入り方は \(8-2=6\) 通りである。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 全部の要素で考える</div><div class="sb"><p>5個の要素は別々に選べる。</p>\[6^5=7776\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[7776\ \text{通り}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">\(S=\{1,2,3,4,5\}\) の部分集合の組 \((A,B,C)\) で、\(A\subset B\subset C\) をみたすものは何通りあるか。等しい場合も含む。</li></ol></div><div class="nav2"><a href="a-1-2-1-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-2-1-11.html">← 例題11</a><a class="g" href="c-1-2-1.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\nジョーケンをみたすシューゴーのクミのコスー（ナンカンオオガタ）\nエス、イコール、かっこ、1、2、3、4、5のブブンシューゴー、エー、ビー、シーが、エーまたはビーまたはシー、イコール、エスと、エーかつビーかつシー、イコール、クーシューゴーをともにみたす。このようなクミ、かっこ、エー、ビー、シーはナントオリあるか。", "h": "51c628be22"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nシューゴーを1つずつキメルと、バアイワケがフエすぎる。ヨーソを1つキメて、どのシューゴーにハイルかをカゾエル。\nコツ。\nシュヤクを「シューゴー」から「ヨーソ」にカエル。カクヨーソはベツベツにエラベル。", "h": "93afba05ef"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\n1つのヨーソのハイリカタ。\nヨーソ、1について、エー、ビー、シーのそれぞれにハイルかハイラないかで、2の、さんじょう、イコール、8、トオリある。", "h": "c385d3efc0"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nジョーケンにアワないものをノゾク。\nどれにもハイラないと、エーまたはビーまたはシー、イコール、エスにハンスル。3つゼンブにハイルと、エーかつビーかつシー、イコール、クーシューゴーにハンスル。\nよって、1つのヨーソのハイリカタは、8ひく2、イコール、6、トオリである。", "h": "e5d4ec2f25"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nゼンブのヨーソでカンガエル。\n5コのヨーソはベツベツにエラベル。\n6の、ごじょう、イコール、7776", "h": "b96dcd7cc0"}, {"id": "a", "label": "答案", "text": "トウアンは、7776、トオリになります", "h": "96268dbe39"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nエス、イコール、かっこ、1、2、3、4、5のブブンシューゴーのクミ、かっこ、エー、ビー、シーで、エーは、ビーにフクマレルは、シーにフクマレルをみたすものはナントオリあるか。ヒトシイバアイもフクム。", "h": "653b0d0d8a"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

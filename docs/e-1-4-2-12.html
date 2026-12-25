@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 60°の角をもつ整数辺の三角形（難関大型）（正弦定理・余弦定理） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="正弦定理・余弦定理の難問 例題12：60°の角をもつ整数辺の三角形（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-4-2.html">正弦定理・余弦定理</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">図形と計量　60°の角をもつ整数辺の三角形（難関大型）</span></h1><div class="qbox" data-v="q"><p>\(\angle A=60^\circ\)、\(BC=7\) で、3辺の長さがすべて整数である三角形 \(ABC\) について、\((AB,AC)\) の組をすべて求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>余弦定理で整数の方程式をつくり、<b>平方完成して範囲をしぼる</b>。</p><div class="kotsu"><b>コツ</b>\(4\) 倍すると \((2c-b)^2+3b^2\) の形になり、\(b\) が有限個にしぼれる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 余弦定理</div><div class="sb"><p>\(AC=b\)、\(AB=c\) とおく。</p>\[b^2+c^2-bc=49\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 平方完成する</div><div class="sb"><p>両辺を \(4\) 倍する。</p>\[(2c-b)^2+3b^2=196\]<p>\(3b^2\leqq196\) より \(b\leqq8\) である。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> \(b\) を順に調べる</div><div class="sb"><p>\(196-3b^2\) が平方数になるものを探す。</p><p>\(b=1,2,3,4,5,6,7,8\) のとき、\(193,184,169,148,121,88,49,4\) となる。</p><p>平方数は \(b=3\) の \(169=13^2\)、\(b=5\) の \(121=11^2\)、\(b=7\) の \(49=7^2\)、\(b=8\) の \(4=2^2\) である。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> \(c\) を求める</div><div class="sb"><p>\(2c-b\) は負の値もとれる。\(c>0\) となるものを選ぶ。</p><p>\(b=3\) のとき \(c=8\)、\(b=5\) のとき \(c=8\)、\(b=7\) のとき \(c=7\)、\(b=8\) のとき \(c=5,3\) である。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&(AB,AC)\\[3pt]&=(8,3),(8,5),(7,7),(5,8),(3,8)\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">\(\angle A=120^\circ\)、\(BC=7\) で、3辺の長さがすべて整数である三角形 \(ABC\) の残りの2辺の長さを求めよ。</li></ol></div><div class="nav2"><a href="a-1-4-2-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-4-2-11.html">← 例題11</a><a class="g" href="c-1-4-2.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\n60ドのカクをもつセイスーヘンのサンカッケイ（ナンカンオオガタ）\nカク、エー、イコール、60ド、ビーシー、イコール、7で、サンペンのナガサがすべてセイスーであるサンカッケイ、エービーシーについて、かっこ、エービー、エーシーのクミをすべてモトメヨ。", "h": "3db0bf6983"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nヨゲンテイリでセイスーのホーテイシキをつくり、ヘイホーカンセイしてハンイをしぼる。\nコツ。\n4バイすると、かっこ、2シーひくビー、の、にじょうたす3ビーの、にじょうのカタチになり、ビーがユーゲンコにしぼれる。", "h": "684730766c"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nヨゲンテイリ。\nエーシー、イコール、ビー、エービー、イコール、シーとおく。\nビーの、にじょうたすシーの、にじょうひくビーシー、イコール、49", "h": "4e4478497c"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nヘイホーカンセイする。\nリョーヘンを4バイする。\nかっこ、2シーひくビー、の、にじょうたす3ビーの、にじょう、イコール、196\n3ビーの、にじょうが、196イカ、より、ビーが、8イカである。", "h": "9c9675146f"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nビーをジュンにシラベル。\n196ひく3ビーの、にじょうがヘイホースーになるものをサガス。\nビー、イコール、1、2、3、4、5、6、7、8のとき、193、184、169、148、121、88、49、4となる。\nヘイホースーは、ビー、イコール、3の、169、イコール、13の、にじょう、ビー、イコール、5の、121、イコール、11の、にじょう、ビー、イコール、7の、49、イコール、7の、にじょう、ビー、イコール、8の、4、イコール、2の、にじょうである。", "h": "30ee119a23"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nシーをモトメル。\n2シーひくビーはフのアタイもとれる。シーが、ゼロよりオオキイとなるものをエラブ。\nビー、イコール、3のとき、シー、イコール、8、ビー、イコール、5のとき、シー、イコール、8、ビー、イコール、7のとき、シー、イコール、7、ビー、イコール、8のとき、シー、イコール、5、3である。", "h": "ad3b256176"}, {"id": "a", "label": "答案", "text": "トウアンは、かっこ、エービー、エーシーは、かっこ、8、3、かっこ、8、5、かっこ、7、7、かっこ、5、8、かっこ、3、8になります", "h": "aebdc9678f"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nカク、エー、イコール、120ド、ビーシー、イコール、7で、サンペンのナガサがすべてセイスーであるサンカッケイ、エービーシーのノコリの2ヘンのナガサをモトメヨ。", "h": "75963b3d18"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

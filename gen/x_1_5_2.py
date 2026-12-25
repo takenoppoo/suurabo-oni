@@ -4,6 +4,7 @@ import math
 Z=U_(); CH=[]
 R=sp.Rational; s=sp.sqrt
 # 6 分散の公式
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def b6(n,Sx,Sxx):
     m=R(Sx,n); var=R(Sxx,n)-m**2; assert var>0
     st=[("平均","<p>"+I(r"\bar x=\dfrac{%d}{%d}=%s"%(Sx,n,L(m)))+"。</p>"),
@@ -29,7 +30,7 @@ def b8(a,b,d):
     xs=d; ys=[a*v+b for v in d]; n=len(d)
     mx=R(sum(xs),n); vx=R(sum(v*v for v in xs),n)-mx**2; my=a*mx+b; vy=a*a*vx
     cov=sp.Rational(sum((xv-mx)*(yv-my) for xv,yv in zip(xs,ys)),n); r_=cov/(s(vx)*s(vy)); r_=sp.simplify(r_); assert r_==(1 if a>0 else -1)
-    st=[("$y$ の平均・分散","<p>"+I("y=%sx%+d"%(L(a),b))+"。</p>"+D(r"\bar y=%s\bar x%+d=%s,\qquad s_y^2=%s^2s_x^2=%s"%(L(a),b,L(my),L(a),L(vy)))),
+    st=[("$y$ の平均・分散","<p>"+I("y=%sx%+d"%(L(a),b))+"。</p>"+D(r"\bar y=%s\bar x%+d=%s,\qquad s_y^2=%s^2s_x^2=%s"%(L(a),b,L(my),NP(a),L(vy)))),
         ("共分散","<p>"+I(r"s_{xy}=\dfrac1n\sum(x-\bar x)(y-\bar y)=%s\cdot s_x^2"%L(a))+"。</p>"+D(r"s_{xy}=%s\cdot%s=%s"%(L(a),L(vx),L(cov)))),
         ("相関係数",D(r"r=\dfrac{s_{xy}}{s_xs_y}=\dfrac{%s}{\sqrt{%s}\sqrt{%s}}=%s"%(L(cov),L(vx),L(vy),L(r_))))]
     return r"データ $x:\ %s$ と、$y=%sx%+d$ で定まるデータ $y$ について、$y$ の平均・分散と、$x,\ y$ の相関係数を求めよ。"%(r",\ ".join(str(v) for v in xs),L(a),b),st,r"\bar y=%s,\ s_y^2=%s,\ r=%s"%(L(my),L(vy),L(r_))

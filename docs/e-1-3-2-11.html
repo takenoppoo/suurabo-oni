@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 2変数関数の最大・最小（1文字を固定・難関大型）（2次関数の最大・最小） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="2次関数の最大・最小の難問 例題11：2変数関数の最大・最小（1文字を固定・難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-3-2.html">2次関数の最大・最小</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">2次関数　2変数関数の最大・最小（1文字を固定・難関大型）</span></h1><div class="qbox" data-v="q"><p>\(0\leqq x\leqq2\)、\(0\leqq y\leqq2\) のとき、\(z=x^2-2xy+2y^2-2y\) の最大値と最小値を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>2つの文字を同時に動かさない。まず<b>\(y\) を固定して \(x\) だけ</b>動かし、そのときの最大・最小を \(y\) の式で表す。次に \(y\) を動かす。</p><div class="kotsu"><b>コツ</b>学校内の予選（\(x\)）をしてから、決勝（\(y\)）をする。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> \(y\) を固定する</div><div class="sb"><p>\(x\) の2次関数とみて平方完成する。</p>\[z=(x-y)^2+y^2-2y\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 最小値</div><div class="sb"><p>\(0\leqq y\leqq2\) なので、\(x=y\) は範囲に入る。固定した \(y\) での最小値は \(y^2-2y=(y-1)^2-1\) である。</p><p>これは \(y=1\) のとき最小値 \(-1\) をとる。このとき \(x=1\) である。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 最大値の候補</div><div class="sb"><p>下に凸なので、最大値は \(x=0\) または \(x=2\) でとる。</p>\[\begin{aligned}&x=0:\ z=2y^2-2y,\\[3pt]&x=2:\ z=2y^2-6y+4\end{aligned}\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> \(y\) を動かす</div><div class="sb"><p>\(2y^2-2y\) は \(0\leqq y\leqq2\) で、\(y=2\) のとき最大値 \(4\) をとる。</p><p>\(2y^2-6y+4\) は、\(y=0\) のとき最大値 \(4\) をとる。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&(x,y)=(0,2),(2,0)\ \text{で最大値}\ 4,\\[3pt]&(x,y)=(1,1)\ \text{で最小値}\ -1\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">\(x,y\) がすべての実数を動くとき、\(x^2-4xy+5y^2+2x-6y\) の最小値を求めよ。</li></ol></div><div class="nav2"><a href="a-1-3-2-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-3-2-10.html">← 例題10</a><a class="g" href="e-1-3-2-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\n2ヘンスーカンスーのサイダイ・サイショー（1モジをコテイ・ナンカンオオガタ）\nエックスが、ゼロイジョー、2イカ、ワイが、ゼロイジョー、2イカのとき、ゼット、イコール、エックスの、にじょうひく2エックスワイたす2ワイの、にじょうひく2ワイのサイダイチとサイショーチをモトメヨ。", "h": "6104b18132"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\n2つのモジをドージにウゴカサない。まず、ワイをコテイして、エックス、だけウゴカシ、そのときのサイダイ・サイショーを、ワイのシキでアラワス。ツギに、ワイをウゴカス。\nコツ。\nガッコーナイのヨセン（エックス）をしてから、ケッショー（ワイ）をする。", "h": "a877efd6b1"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nワイをコテイする。\nエックスの2ジカンスーとみてヘイホーカンセイする。\nゼット、イコール、かっこ、エックスひくワイ、の、にじょうたすワイの、にじょうひく2ワイ", "h": "302013e977"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nサイショーチ。\nワイが、ゼロイジョー、2イカ、なので、エックス、イコール、ワイはハンイにハイル。コテイした、ワイでのサイショーチは、ワイの、にじょうひく2ワイ、イコール、かっこ、ワイひく1、の、にじょうひく1である。\nこれは、ワイ、イコール、1のときサイショーチ、マイナス1をとる。このとき、エックス、イコール、1である。", "h": "63ccba232f"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nサイダイチのコーホ。\nシタにトツなので、サイダイチは、エックス、イコール、ゼロ、または、エックス、イコール、2でとる。\nエックス、イコール、ゼロタイ、ゼット、イコール、2ワイの、にじょうひく2ワイ\nエックス、イコール、2タイ、ゼット、イコール、2ワイの、にじょうひく6ワイたす4", "h": "ff7b1dfde7"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nワイをウゴカス。\n2ワイの、にじょうひく2ワイは、ワイが、ゼロイジョー、2イカで、ワイ、イコール、2のときサイダイチ、4をとる。\n2ワイの、にじょうひく6ワイたす4は、ワイ、イコール、ゼロのときサイダイチ、4をとる。", "h": "baea1f5ef3"}, {"id": "a", "label": "答案", "text": "トウアンは、かっこ、エックス、ワイは、かっこ、ゼロ、2、かっこ、2、ゼロ、でサイダイチ、4\nかっこ、エックス、ワイは、かっこ、1、1、でサイショーチ、マイナス1になります", "h": "5f900fde99"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nエックス、ワイがすべてのジッスーをウゴクとき、エックスの、にじょうひく4エックスワイたす5ワイの、にじょうたす2エックスひく6ワイのサイショーチをモトメヨ。", "h": "ccedfb5718"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

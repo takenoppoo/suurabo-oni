@@ -4,6 +4,7 @@ from d_2_5_1 import gplane,curve,mark
 import numpy as np, math
 Z=U_(); CH=[]; R=sp.Rational; x=sp.symbols("x")
 # 6 a^{1/2}+a^{-1/2}=s
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def b6(s):
     p=s*s-2; q=s**3-3*s
     st=[("2乗","<p>"+D(r"\left(a^{\frac12}+a^{-\frac12}\right)^2=a+2+a^{-1}=%d\ \Rightarrow\ a+a^{-1}=%d"%(s*s,p))),
@@ -61,7 +62,7 @@ def b10(k,m):
         xs=np.linspace(0,k+1,100); ax.plot(xs,xs**2-k*xs+m,color="#b81f36",lw=2); ax.plot([0,k+1],[0,0],color="#333")
     fg=gplane("x241_10_%d_%d"%(k,m+9),(-.5,k+1),(-3,max(5,m+2)),dr,size=(4.2,3),w=50)
     st=[("置き換え","<p>"+I("t=2^x>0")+"。</p>"+D(r"t^2-%dt+%d=0"%(k,m))),
-        ("正の解の個数","<p>"+I("D=%d^2-4\\cdot%d=%d"%(k,m,D_))+"、解の和 "+I(str(k))+"、積 "+I(str(m))+"（"+("ともに正" if (k>0 and m>0) else "")+"）。</p>"+fg),
+        ("正の解の個数","<p>"+I("D=%s^2-4\\cdot%s=%d"%(NP(k),NP(m),D_))+"、解の和 "+I(str(k))+"、積 "+I(str(m))+"（"+("ともに正" if (k>0 and m>0) else "")+"）。</p>"+fg),
         ("$t$ の方程式を解く","<p>左辺を因数分解して解く。</p>"+D(r"%s=0\ \Rightarrow\ t=%s"%(L(sp.factor(P)),r",\ ".join(L(r_) for r_ in sorted(rts,key=lambda z:float(sp.re(z))))))+"<p>"+I("t>0")+" をみたすものだけ残す（"+I("t=2^x")+" は正の値しかとらない）。</p>"),
         ("個数","<p>"+I("t")+" の正の解 "+I(str(n))+" 個。"+I("t")+" 1つにつき "+I("x")+" は1つ。</p>")]
     return r"方程式 $4^x-%d\cdot2^x+%d=0$ の実数解の個数を求めよ。"%(k,m),st,str(n)

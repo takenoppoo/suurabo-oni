@@ -4,6 +4,7 @@ from gq import *
 Z=U_(); CH=[]
 R=sp.Rational
 # 6 解の比
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def b6(s,m):
     beta=R(s,m+1); alpha=m*beta; k=alpha*beta; assert beta.q==1
     assert sorted(sp.solve(x**2-s*x+k,x))==sorted([alpha,beta])
@@ -21,7 +22,7 @@ def b7(p,d):
     r_=sp.solve(x**2-p*x+k,x); assert abs(abs(r_[0]-r_[1])-d)==0
     st=[("差の2乗を作る","<p>"+I(r"(\alpha-\beta)^2=(\alpha+\beta)^2-4\alpha\beta")+"。</p>"+D(r"%d^2=%d^2-4k"%(d,p))),
         ("$k$ を求める",D(r"4k=%d-%d=%d\ \Rightarrow\ k=%s"%(p*p,d*d,p*p-d*d,L(k)))),
-        ("実数解の確認","<p>"+I(r"D=%d^2-4\cdot%s=%d>0"%(p,L(k),d*d))+"。</p>")]
+        ("実数解の確認","<p>"+I(r"D=%s^2-4\cdot%s=%d>0"%(NP(p),NP(k),d*d))+"。</p>")]
     r1_,r2_=sorted(r_)
     fg=quadfig("x133_7_%d_%d"%(p,d),[(x**2-p*x+k,"#b81f36")],[(r1_,0,"α"),(r2_,0,"β")],axis=R(p,2))
     st[0]=(st[0][0],st[0][1]+"<p>2つの解の間の長さ "+I(r"|\alpha-\beta|=%d"%d)+" が、"+I("x")+" 軸から切り取る線分の長さ。</p>"+fg)

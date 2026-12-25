@@ -26,11 +26,11 @@ def b2(n,p,k):
     use_c=(k<=n-k+1 and False) or (k<n/2)
     if k<=n//2+0:
         st=[("余事象を考える","<p>「"+I(r"%d"%k+r"\text{ 回以上}")+"」の余事象は「"+I(r"%d"%(k-1)+r"\text{ 回以下}")+"」。</p>"+D(r"P(X\geqq%d)=1-P(X\leqq%d)=1-\left(%s\right)"%(k,k-1,"+".join(r"P(X=%d)"%i for i in range(0,k))))),
-            ("各確率",D(r"\\ ".join(r"P(X=%d)=%s"%(i,L(ps[i])) for i in range(0,k)))),
+            ("各確率",D(r"\\[8pt] ".join(r"P(X=%d)=%s"%(i,L(ps[i])) for i in range(0,k)))),
             ("答え",D(r"1-%s=%s"%(L(sum(ps[:k])),L(ans))))]
     else:
         st=[("直接たす","<p>"+I(r"X\geqq%d"%k)+" は "+I(r"X=%s"%",\\ ".join(str(i) for i in range(k,n+1)))+" の和。</p>"),
-            ("各確率",D(r"\\ ".join(r"P(X=%d)=%s"%(i,L(ps[i])) for i in range(k,n+1)))),
+            ("各確率",D(r"\\[8pt] ".join(r"P(X=%d)=%s"%(i,L(ps[i])) for i in range(k,n+1)))),
             ("答え",D(r"P(X\geqq%d)=%s=%s"%(k,"+".join(L(ps[i]) for i in range(k,n+1)),L(ans))))]
     return r"1回の試行で事象 $A$ が起こる確率が $%s$ である。この試行を $%d$ 回くり返すとき、$A$ が $%d$ 回以上起こる確率を求めよ。"%(L(p),n,k),st,L(ans)
 V_=[(5,R(1,2),3),(4,R(1,3),1),(6,R(1,2),5),(4,R(2,3),3),(5,R(1,3),4)]

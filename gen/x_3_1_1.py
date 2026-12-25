@@ -16,7 +16,7 @@ def b7(a,b):
     lim=sp.limit((a**n+b**n)/(a**(n+1)+b**(n+1)),n,oo); big=max(a,b)
     assert lim==R(1,big)
     st=[("底の大きい方でわる","<p>"+I("%d>%d"%(big,min(a,b)))+" なので "+I("%d^n"%big)+" で分母・分子を割る。</p>"+D(r"\dfrac{1+\left(\dfrac{%d}{%d}\right)^n}{%d+%d\left(\dfrac{%d}{%d}\right)^n}"%(min(a,b),big,big,min(a,b),min(a,b),big))),
-        ("極限","<p>"+I(r"\left(\dfrac{%d}{%d}\right)^n\to0"%(min(a,b),big))+"。</p>"+D(r"\dfrac{1+0}{%d+0}=%s"%(big,L(lim))))]
+        ("極限","<p>"+I(r"\left(\dfrac{%d}{%d}\right)^n\to0"%(min(a,b),big))+"。</p>"+D(r"\lim_{n\to\infty}\dfrac{%d^n+%d^n}{%d^{n+1}+%d^{n+1}}=%s"%(a,b,a,b,L(lim))))]
     return r"$\displaystyle\lim_{n\to\infty}\dfrac{%d^n+%d^n}{%d^{n+1}+%d^{n+1}}$ を求めよ。"%(a,b,a,b),st,L(lim)
 o=[b7(*v) for v in [(2,3),(5,3),(4,7),(6,2),(3,8)]]
 build(Z,CH,"a^n+b^n 型の極限（大きい底でわる）",o,"<p>$|r|<1$ なら $r^n\\to0$。<b>底が最大のもので分母・分子を割る</b>と、残りの項は 0 に近づく。</p>","一番強い者で割ると、他は影が薄くなる。",7)

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 正五角形とcos36°の値（教員採用試験型）（加法定理） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="加法定理の難問 例題11：正五角形とcos36°の値（教員採用試験型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-2.html">数学II</a> ＞ <a href="u-2-3-2.html">加法定理</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">三角関数　正五角形とcos36°の値（教員採用試験型）</span></h1><div class="qbox" data-v="q"><p>\(\theta=36^\circ\) のとき \(\sin3\theta=\sin2\theta\) であることを示し、\(\cos36^\circ\) の値を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>\(36^\circ\) は特別な角の和や差では表せない。<b>\(5\theta=180^\circ\)</b> であることを使って方程式をつくる。</p><div class="kotsu"><b>コツ</b>\(3\theta=180^\circ-2\theta\) と分け、3倍角と2倍角の公式を使う。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 等式を示す</div><div class="sb"><p>\(5\theta=180^\circ\) より \(3\theta=180^\circ-2\theta\) なので、\(\sin3\theta=\sin(180^\circ-2\theta)=\sin2\theta\) である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 公式で展開する</div><div class="sb">\[3\sin\theta-4\sin^3\theta=2\sin\theta\cos\theta\]<p>\(\sin\theta\neq0\) なので、両辺を \(\sin\theta\) でわる。</p>\[3-4\sin^2\theta=2\cos\theta\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> \(\cos\theta\) の方程式にする</div><div class="sb"><p>\(\sin^2\theta=1-\cos^2\theta\) を代入する。</p>\[\begin{aligned}&4\cos^2\theta-2\cos\theta-1=0\\[3pt]&\iff\cos\theta=\frac{1\pm\sqrt5}4\end{aligned}\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 符号で選ぶ</div><div class="sb"><p>\(\cos36^\circ>0\) なので、プラスのほうである。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\cos36^\circ=\frac{1+\sqrt5}4\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">\(\sin18^\circ\) の値を求めよ。</li></ol></div><div class="nav2"><a href="a-2-3-2-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-2-3-2-10.html">← 例題10</a><a class="g" href="e-2-3-2-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nセイゴカッケイと、コサイン36ドのアタイ（キョーインサイヨーシケンガタ）\nシータ、イコール、36ドのとき、サイン3シータ、イコール、サイン2シータであることをシメシ、コサイン36ドのアタイをモトメヨ。", "h": "62a2dd3b2b"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\n36ドはトクベツなカクのワやサではアラワセない。5シータ、イコール、180ドであることをツカッてホーテイシキをつくる。\nコツ。\n3シータ、イコール、180ドひく2シータとワケ、3バイカクと2バイカクのコーシキをツカウ。", "h": "aa3297fd55"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nトーシキをシメス。\n5シータ、イコール、180ド、より、3シータ、イコール、180ドひく2シータ、なので、サイン3シータ、イコール、サインかっこ、180ドひく2シータ、イコール、サイン2シータである。", "h": "7d9f61f64b"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nコーシキでテンカイする。\n3サインシータひく4サインの、さんじょう、シータ、イコール、2サインシータコサインシータ\nサインシータノットイコールゼロ、なので、リョーヘンを、サインシータでわる。\n3ひく4サインの、にじょう、シータ、イコール、2コサインシータ", "h": "74c88295cd"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nコサインシータのホーテイシキにする。\nサインの、にじょう、シータ、イコール、1ひくコサインの、にじょう、シータをダイニューする。\n4コサインの、にじょう、シータひく2コサインシータひく1、イコール、ゼロ、どうち、コサインシータ、イコール、4ブンの、1プラスマイナスルート5", "h": "1363ac595d"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nフゴーでエラブ。\nコサイン36ドが、ゼロよりオオキイ、なので、プラスのほうである。", "h": "1ab518dd6a"}, {"id": "a", "label": "答案", "text": "トウアンは、コサイン36ドは、4ブンの、1たすルート5になります", "h": "aaf4f59c60"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nサイン18ドのアタイをモトメヨ。", "h": "3c7078a142"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

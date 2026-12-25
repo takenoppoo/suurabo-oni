@@ -16,6 +16,9 @@ def b6(N,a,b,c):
 o=[b6(*v) for v in [(300,2,3,5),(500,2,3,7),(420,3,4,5),(1000,2,5,7),(600,3,5,7)]]
 build(Z,CH,"3つの倍数（包除原理と補集合）",o,r"<p>$n(A\cup B\cup C)=n(A)+n(B)+n(C)-n(A\cap B)-n(B\cap C)-n(C\cap A)+n(A\cap B\cap C)$。<b>どれでもない数</b>は全体から引く。</p>","重なりを引きすぎたら、最後の三重の重なりを足し戻す。",6)
 # 7 部分集合の個数
+def _inc(a,b): return "$%d$ を"%a if a==b else "$%d$ と $%d$ の両方を"%(a,b) if b==a+1 else "$%d$ から $%d$ までのすべての要素を"%(a,b)
+def _exc(a,b): return "$%d$ を"%a if a==b else "$%d$ も $%d$ も"%(a,b) if b==a+1 else "$%d$ から $%d$ までの要素を1つも"%(a,b)
+def _rg(a,b): return I(str(a)) if a==b else I("%d"%a)+" と "+I("%d"%b) if b==a+1 else I("%d"%a)+" から "+I("%d"%b)
 def b7(n,inc,exc):
     v=2**(n-inc-exc); 
     # brute
@@ -25,10 +28,10 @@ def b7(n,inc,exc):
         S={full[i] for i in range(n) if m>>i&1}
         if all(k in S for k in range(1,inc+1)) and all(k not in S for k in range(inc+1,inc+exc+1)): c+=1
     assert c==v
-    st=[("決まっている要素","<p>"+I(r"1\sim%d"%inc)+" は必ず含み、"+I(r"%d\sim%d"%(inc+1,inc+exc))+" は含まない。計 "+I(str(inc+exc))+" 個の要素が決まる。</p>"),
+    st=[("決まっている要素","<p>"+_rg(1,inc)+" は必ず含み、"+_rg(inc+1,inc+exc)+" は含まない。計 "+I(str(inc+exc))+" 個の要素が決まる。</p>"),
         ("残りの要素","<p>残り "+I("%d-%d=%d"%(n,inc+exc,n-inc-exc))+" 個は含む・含まないの自由。</p>"),
         ("個数",D(r"2^{%d}=%d"%(n-inc-exc,v)))]
-    return r"集合 $\{1,2,\cdots,%d\}$ の部分集合のうち、$1$ から $%d$ までのすべての要素を含み、$%d$ から $%d$ までの要素を含まないものの個数を求めよ。"%(n,inc,inc+1,inc+exc),st,str(v)
+    return r"集合 $\{1,2,\cdots,%d\}$ の部分集合のうち、%s含み、%s含まないものの個数を求めよ。"%(n,_inc(1,inc),_exc(inc+1,inc+exc)),st,str(v)
 o=[b7(*v) for v in [(8,2,1),(9,1,2),(10,3,2),(7,2,2),(12,3,3)]]
 build(Z,CH,"条件つきの部分集合の個数",o,r"<p>要素ごとに「入れる・入れない」を選ぶと $2$ 通り。<b>条件で決まる要素を除いた残り</b>の個数を $m$ として $2^m$。</p>","スイッチのON/OFFの組み合わせ。固定のスイッチは数えない。",7)
 # 8 ド・モルガン

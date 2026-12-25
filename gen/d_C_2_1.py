@@ -1,5 +1,7 @@
 # -*- coding: utf-8 -*-
 from bh import *
+def cx_(c,v):   # 接線の公式の分子 x_0x（係数が分数でも読める形）
+    return L(c*sp.Symbol(v)) if c!=0 else r"0\cdot "+v
 Z=U_(); CH=[]
 R=sp.Rational
 Y=sp.Symbol('y'); _c=[0]
@@ -116,7 +118,7 @@ def b5(a2,b2,x0,y0):
         ell(ax,0,0,sp.sqrt(a2),sp.sqrt(b2)); xs=np.array([-M,M]); f_=sp.lambdify(X,yy,"numpy"); ax.plot(xs,f_(xs)*np.ones(2),color="#1f6fb8",lw=1.6); fpt(ax,(x0,y0),"P",.15,.15)
     fig=plane("ic21_e%d"%_c[0],(-M,M),(-Mb,Mb),dr,size=(3.8,3.2),w=46,step=max(1,int(M)//4))
     st=[("接線の公式","<p>楕円 "+I(r"\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1")+" 上の点 "+I("(x_0,y_0)")+" での接線は</p>"+D(r"\dfrac{x_0x}{a^2}+\dfrac{y_0y}{b^2}=1")),
-        ("代入する",D(r"\dfrac{%s\cdot x}{%s}+\dfrac{%s\cdot y}{%s}=1"%(P(x0),L(a2),P(y0),L(b2)))+D(L(lhs)+"=1")),
+        ("代入する",D(r"\dfrac{%s}{%s}+\dfrac{%s}{%s}=1"%(cx_(x0,"x"),L(a2),cx_(y0,"y"),L(b2)))+D(L(lhs)+"=1")),
         ("整理する","<p>分母をはらう（両辺に "+I(str(k))+" をかける）。</p>"+D(L(ln)+"=%s"%L(k))+D(r"y=%s"%L(sp.expand(yy)))+fig)]
     return r"楕円 $\dfrac{x^2}{%d}+\dfrac{y^2}{%d}=1$ 上の点 $P%s$ における接線の方程式を求めよ。"%(a2,b2,pt(x0,y0)),st,r"%s=%s"%(L(ln),L(k))
 V=[(9,4,R(9,5),R(8,5)),(25,9,4,R(9,5)),(25,16,3,R(16,5)),(100,36,8,R(18,5)),(169,25,12,R(25,13))]

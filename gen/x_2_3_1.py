@@ -69,7 +69,7 @@ def b9(n):
     e1=sp.sin(th+n*pi/2); v=sp.simplify(sp.expand_trig(e1))
     assert abs(float(e1.subs(th,th_))-float(v.subs(th,th_)))<1e-9
     k=n%4; fg=rotfig("x231_9_%d"%k,k)
-    st=[("%d を使って"%n,"<p>単位円の点 "+I(r"P(\cos\theta,\ \sin\theta)")+" を、原点のまわりに "+I(r"%d\times90^\circ"%k)+" 回した点を "+I("Q")+" とする。"+I("Q")+" の "+I("y")+" 座標が "+I(r"\sin\left(\theta+%s\right)"%L(k*pi/2))+" である。</p>"+fg+"<p>"+I(r"\sin\left(\theta+%s\right)"%L(n*pi/2))+" の周期・対称性を使う。2π ごとに戻るので "+I(r"\dfrac{%d\pi}{2}"%n)+" を "+I(r"\dfrac{%d\pi}{2}"%(n%4))+" としてよい。</p>"),
+    st=[(r"$\dfrac{%d\pi}{2}$ を回転で考える"%n,"<p>単位円の点 "+I(r"P(\cos\theta,\ \sin\theta)")+" を、原点のまわりに "+I(r"%d\times90^\circ"%k)+" 回した点を "+I("Q")+" とする。"+I("Q")+" の "+I("y")+" 座標が "+I(r"\sin\left(\theta+%s\right)"%L(k*pi/2))+" である。</p>"+fg+"<p>"+I(r"\sin\left(\theta+%s\right)"%L(n*pi/2))+" の周期・対称性を使う。2π ごとに戻るので "+I(r"\dfrac{%d\pi}{2}"%n)+" を "+I(r"\dfrac{%d\pi}{2}"%(n%4))+" としてよい。</p>"),
         ("公式を適用","<p>"+D(r"\sin\left(\theta+%s\right)=%s"%(L((n%4)*pi/2),L(v))))]
     return r"$\sin\left(\theta+\dfrac{%d\pi}{2}\right)$ を、$\sin\theta$ または $\cos\theta$ を使って表せ。"%n,st,L(v)
 o=[b9(n) for n in [5,7,6,9,11]]

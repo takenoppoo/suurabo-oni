@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 ペル方程式の自然数解（難関大型）（不定方程式・n進法） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="不定方程式・n進法の難問 例題11：ペル方程式の自然数解（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-A.html">数学A</a> ＞ <a href="u-A-3-2.html">不定方程式・n進法</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">数学と人間の活動　ペル方程式の自然数解（難関大型）</span></h1><div class="qbox" data-v="q"><p>方程式 \(x^2-2y^2=1\) について、次のことを示せ。<br>(1) 自然数の組 \((x,y)\) が解ならば、\((3x+4y,\ 2x+3y)\) も解である。<br>(2) この方程式の自然数解は無限に多くある。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>1つの解から次の解をつくる規則が与えられている。<b>代入して、もとの式にもどる</b>ことを確かめればよい。</p><div class="kotsu"><b>コツ</b>\((3+2\sqrt2)(x+y\sqrt2)\) を計算すると、\((3x+4y)+(2x+3y)\sqrt2\) になる。これが規則の正体である。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> (1) 代入して計算する</div><div class="sb">\[(3x+4y)^2-2(2x+3y)^2\]\[=9x^2+24xy+16y^2-(8x^2+24xy+18y^2)\]\[=x^2-2y^2=1\]<p>\(3x+4y\) と \(2x+3y\) は自然数なので、これも解である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> (2) 最初の解</div><div class="sb"><p>\(x=3\)、\(y=2\) のとき \(9-8=1\) なので、解である。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> (2) 次々につくる</div><div class="sb"><p>(1) の規則をくり返すと、解の列ができる。</p>\[(3,2)\to(17,12)\to(99,70)\to\cdots\]<p>\(3x+4y>x\) なので、\(x\) の値は毎回大きくなる。同じ解は二度と出てこない。</p><p>よって、自然数解は無限に多くある。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&(3x+4y)^2-2(2x+3y)^2=x^2-2y^2=1\ \text{より}\\[3pt]&\text{解は無限に多くある}\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">方程式 \(x^2-3y^2=1\) について、\((x,y)=(2,1)\) は解である。\((x,y)\) が解のとき \((2x+3y,\ x+2y)\) も解であることを使って、\(x>10\) となる自然数解を1つ求めよ。</li></ol></div><div class="nav2"><a href="a-A-3-2-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-A-3-2-10.html">← 例題10</a><a class="g" href="e-A-3-2-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nペルホーテイシキのシゼンスーカイ（ナンカンオオガタ）\nホーテイシキ、エックスの、にじょうひく2ワイの、にじょう、イコール、1について、ツギのことをシメセ。\n1バン、シゼンスーのクミ、かっこ、エックス、ワイがカイならば、かっこ、3エックスたす4ワイ、2エックスたす3ワイもカイである。\n2バン、このホーテイシキのシゼンスーカイはムゲンにオオクある。", "h": "54dacdeb77"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\n1つのカイからツギのカイをつくるキソクがアタエラレている。ダイニューして、もとのシキにもどることをタシカメレばよい。\nコツ。\nかっこ、3たす2ルート2、かっこ、エックスたすワイルート2をケイサンすると、かっこ、3エックスたす4ワイ、たすかっこ、2エックスたす3ワイ、ルート2になる。これがキソクのショータイである。", "h": "7581ed47b2"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\n1バン、ダイニューしてケイサンする。\nかっこ、3エックスたす4ワイ、の、にじょうひく2かっこ、2エックスたす3ワイ、の、にじょう\nイコール、9エックスの、にじょうたす24エックスワイたす16ワイの、にじょうひくかっこ、8エックスの、にじょうたす24エックスワイたす18ワイの、にじょう\nイコール、エックスの、にじょうひく2ワイの、にじょう、イコール、1\n3エックスたす4ワイと、2エックスたす3ワイはシゼンスーなので、これもカイである。", "h": "6592e669ff"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\n2バン、サイショのカイ。\nエックス、イコール、3、ワイ、イコール、2のとき、9ひく8、イコール、1、なので、カイである。", "h": "798eee30ef"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\n2バン、ツギツギにつくる。\n1バン、のキソクをクリカエスと、カイのレツができる。\nかっこ、3、2が、かっこ、17、12にチカヅクからかっこ、99、70からイカクリカエシ\n3エックスたす4ワイが、エックスよりオオキイ、なので、エックスのアタイはマイカイオオキクなる。オナジカイはニドとデてこない。\nよって、シゼンスーカイはムゲンにオオクある。", "h": "00624cf85f"}, {"id": "a", "label": "答案", "text": "トウアンは、かっこ、3エックスたす4ワイ、の、にじょうひく2かっこ、2エックスたす3ワイ、の、にじょうは、エックスの、にじょうひく2ワイの、にじょう。\nこれをケイサンして、1、より\nカイはムゲンにオオクある", "h": "460f09977f"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nホーテイシキ、エックスの、にじょうひく3ワイの、にじょう、イコール、1について、かっこ、エックス、ワイ、イコール、かっこ、2、1はカイである。かっこ、エックス、ワイがカイのとき、かっこ、2エックスたす3ワイ、エックスたす2ワイもカイであることをツカッて、エックスが、10よりオオキイとなるシゼンスーカイを1つモトメヨ。", "h": "7087fb3eec"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

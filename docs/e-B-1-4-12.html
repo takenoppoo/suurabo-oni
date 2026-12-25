@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 積についての不等式の証明（難関大型）（数学的帰納法） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="数学的帰納法の難問 例題12：積についての不等式の証明（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-B.html">数学B</a> ＞ <a href="u-B-1-4.html">数学的帰納法</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">数列　積についての不等式の証明（難関大型）</span></h1><div class="qbox" data-v="q"><p>すべての自然数 \(n\) について、次の不等式を証明せよ。\[\frac12\cdot\frac34\cdot\frac56\cdots\frac{2n-1}{2n}\leqq\frac1{\sqrt{3n+1}}\]</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>数学的帰納法を使う。\(n=k+1\) で示す不等式は根号を含むので、<b>両辺を2乗して分母をはらい</b>、多項式の大小に直す。</p><div class="kotsu"><b>コツ</b>示したい式から逆算して、「あとは何を示せばよいか」をはっきりさせる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> \(n=1\) のとき</div><div class="sb"><p>左辺は \(\frac12\)、右辺は \(\frac1{\sqrt4}=\frac12\) なので、等号で成り立つ。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> \(n=k\) を仮定する</div><div class="sb"><p>両辺に \(\frac{2k+1}{2k+2}\) をかける。</p>\[\frac12\cdots\frac{2k-1}{2k}\cdot\frac{2k+1}{2k+2}\leqq\frac1{\sqrt{3k+1}}\cdot\frac{2k+1}{2k+2}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 示すことをはっきりさせる</div><div class="sb"><p>あとは次の不等式を示せばよい。</p>\[\frac{2k+1}{(2k+2)\sqrt{3k+1}}\leqq\frac1{\sqrt{3k+4}}\]<p>両辺は正なので、2乗して分母をはらった \((2k+1)^2(3k+4)\leqq(2k+2)^2(3k+1)\) を示す。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 差をとる</div><div class="sb">\[\begin{aligned}&(2k+2)^2(3k+1)\\[3pt]&=12k^3+28k^2+20k+4\end{aligned}\]\[\begin{aligned}&(2k+1)^2(3k+4)\\[3pt]&=12k^3+28k^2+19k+4\end{aligned}\]<p>差は \(k>0\) なので成り立つ。よって \(n=k+1\) のときも成り立つ。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&(2k+2)^2(3k+1)-(2k+1)^2(3k+4)=k>0\ \text{より}\\[3pt]&\text{すべての}\ n\ \text{で成り立つ}\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">すべての自然数 \(n\) について \(1+\frac1{2^2}+\frac1{3^2}+\cdots+\frac1{n^2}\leqq2-\frac1n\) を証明せよ。</li></ol></div><div class="nav2"><a href="a-B-1-4-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-B-1-4-11.html">← 例題11</a><a class="g" href="c-B-1-4.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\nセキについてのフトーシキのショーメイ（ナンカンオオガタ）\nすべてのシゼンスー、エヌについて、ツギのフトーシキをショーメイせよ。\n2ブンの1かける4ブンの3かける6ブンの5、イカクリカエシ、2エヌ、ブンの、2エヌひく1が、ルート、3エヌたす1、ブンの、1イカ", "h": "cb7902d415"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nスーガクテキキノーホーをツカウ。エヌ、イコール、ケーたす1でシメスフトーシキはコンゴーをフクムので、リョーヘンを2ジョウしてブンボをはらい、タコーシキのダイショーにナオス。\nコツ。\nシメシたいシキからギャクサンして、「あとはナニヲシメセばよいか」をはっきりさせる。", "h": "9363268715"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nエヌ、イコール、1のとき。\nサヘンは、2ブンの1、ウヘンは、ルート4、ブンの、1、イコール、2ブンの1、なので、トーゴーでナリタツ。", "h": "36d65a7bff"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nエヌ、イコール、ケーをカテイする。\nリョーヘンに、2ケーたす2、ブンの、2ケーたす1をかける。\n2ブンの1、イカクリカエシ、2ケー、ブンの、2ケーひく1、かける、2ケーたす2、ブンの、2ケーたす1が、ルート、3ケーたす1、ブンの、1、かける、2ケーたす2、ブンの、2ケーたす1イカ", "h": "8eef2c8526"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nシメスことをはっきりさせる。\nあとはツギのフトーシキをシメセばよい。\nかっこ、2ケーたす2、ルート、3ケーたす1、ブンの、2ケーたす1が、ルート、3ケーたす4、ブンの、1イカ\nリョーヘンはセイなので、2ジョウしてブンボをはらった、かっこ、2ケーたす1、の、にじょうかっこ、3ケーたす4が、かっこ、2ケーたす2、の、にじょうかっこ、3ケーたす1イカをシメス。", "h": "4951af7fe8"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nサをとる。\nかっこ、2ケーたす2、の、にじょうかっこ、3ケーたす1、イコール、12ケーの、さんじょうたす28ケーの、にじょうたす20ケーたす4\nかっこ、2ケーたす1、の、にじょうかっこ、3ケーたす4、イコール、12ケーの、さんじょうたす28ケーの、にじょうたす19ケーたす4\nサは、ケーが、ゼロよりオオキイ、なのでナリタツ。よって、エヌ、イコール、ケーたす1のときもナリタツ。", "h": "882341ae29"}, {"id": "a", "label": "答案", "text": "トウアンは、かっこ、2ケーたす2、の、にじょうかっこ、3ケーたす1、ひくかっこ、2ケーたす1、の、にじょうかっこ、3ケーたす4、イコール、ケーが、ゼロよりオオキイ、より\nすべての、エヌ、でナリタツ", "h": "0a9d5e2dc7"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nすべてのシゼンスー、エヌについて、1たす、2の、にじょう、ブンの、1、たす、3の、にじょう、ブンの、1、たす、イカクリカエシ、たす、エヌの、にじょう、ブンの、1が、2ひくエヌブンの1イカをショーメイせよ。", "h": "8b3959f26d"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

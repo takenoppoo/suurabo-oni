@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 2つの文字の不等式と対数（難関大型）（微分法の応用） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="微分法の応用の難問 例題12：2つの文字の不等式と対数（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-3.html">数学III</a> ＞ <a href="u-3-2-2.html">微分法の応用</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">微分法　2つの文字の不等式と対数（難関大型）</span></h1><div class="qbox" data-v="q"><p>\(0&lt;a&lt;b\) のとき、次の不等式を証明せよ。\[\sqrt{ab}&lt;\frac{b-a}{\log b-\log a}&lt;\frac{a+b}2\]</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>文字が2つあるが、<b>\(t=\frac ba\) とおくと1つの文字</b>の不等式になる。あとは差をとって微分する。</p><div class="kotsu"><b>コツ</b>すべての辺を \(a\) でわれる式（同じ次数の式）は、比だけの式に直せる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 1つの文字に直す</div><div class="sb"><p>各辺を \(a\) でわり、\(t=\frac ba>1\) とおく。</p>\[\sqrt t&lt;\frac{t-1}{\log t}&lt;\frac{t+1}2\]<p>\(\log t>0\) なので、次の2つを示せばよい。</p>\[\log t&lt;\frac{t-1}{\sqrt t},\qquad\log t>\frac{2(t-1)}{t+1}\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 左の不等式</div><div class="sb"><p>\(g(t)=\sqrt t-\frac1{\sqrt t}-\log t\) とおく。</p>\[\begin{aligned}&g'(t)=\frac1{2\sqrt t}+\frac1{2t\sqrt t}-\frac1t\\[3pt]&=\frac{(\sqrt t-1)^2}{2t\sqrt t}>0\quad(t>1)\end{aligned}\]<p>\(g(1)=0\) なので、\(t>1\) で \(g(t)>0\) である。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 右の不等式</div><div class="sb"><p>\(h(t)=\log t-\frac{2(t-1)}{t+1}\) とおく。</p>\[\begin{aligned}&h'(t)=\frac1t-\frac4{(t+1)^2}\\[3pt]&=\frac{(t-1)^2}{t(t+1)^2}>0\quad(t>1)\end{aligned}\]<p>\(h(1)=0\) なので、\(t>1\) で \(h(t)>0\) である。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 結論</div><div class="sb"><p>2つとも成り立つので、もとの不等式が証明された。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&g'(t)>0,\ h'(t)>0,\ g(1)=h(1)=0\ \text{より}\\[3pt]&\text{成り立つ}\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">\(x>0\) のとき \(x-\dfrac{x^2}2&lt;\log(1+x)&lt;x\) を証明せよ。</li></ol></div><div class="nav2"><a href="a-3-2-2-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-3-2-2-11.html">← 例題11</a><a class="g" href="c-3-2-2.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\n2つのモジのフトーシキとタイスー（ナンカンオオガタ）\nエーが、ゼロよりオオキク、ビーよりチイサイのとき、ツギのフトーシキをショーメイせよ。\nログ、ビーひくログ、エー、ブンの、ビーひくエーが、ルートエービーよりオオキク、2ブンの、エーたすビーよりチイサイ", "h": "7c0abedfae"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nモジが2つあるが、ティー、イコール、エーブンのビーとおくと1つのモジのフトーシキになる。あとはサをとってビブンする。\nコツ。\nすべてのヘンを、エーでわれるシキ（オナジジスーのシキ）は、ヒだけのシキにナオセル。", "h": "cb146ce60c"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\n1つのモジにナオス。\nカクヘンを、エーでわり、ティー、イコール、エーブンのビーが、1よりオオキイとおく。\nログ、ティー、ブンの、ティーひく1が、ルートティーよりオオキク、2ブンの、ティーたす1よりチイサイ\nログ、ティーが、ゼロよりオオキイ、なので、ツギの2つをシメセばよい。\nログ、ティーが、ルートティーブンの、ティーひく1よりチイサイ、ログ、ティーが、ティーたす1、ブンの、2かっこ、ティーひく1よりオオキイ", "h": "98b19909c5"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nヒダリのフトーシキ。\nジーかっこ、ティー、イコール、ルートティーひくルートティーブンの1ひくログ、ティーとおく。\nジーダッシュかっこ、ティー、イコール、2ルートティー、ブンの、1、たす、2ティールートティー、ブンの、1、ひくティーブンの1、イコール、2ティールートティー、ブンの、かっこ、ルートティーひく1、の、にじょうが、ゼロよりオオキイ、ティーが、1よりオオキイ\nジーかっこ、1、イコール、ゼロ、なので、ティーが、1よりオオキイで、ジーかっこ、ティーが、ゼロよりオオキイである。", "h": "4df6273205"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nミギのフトーシキ。\nエイチかっこ、ティー、イコール、ログ、ティーひく、ティーたす1、ブンの、2かっこ、ティーひく1とおく。\nエイチダッシュかっこ、ティー、イコール、ティーブンの1ひく、かっこ、ティーたす1、の、にじょう、ブンの、4、イコール、ティーかっこ、ティーたす1、の、にじょう、ブンの、かっこ、ティーひく1、の、にじょうが、ゼロよりオオキイ、ティーが、1よりオオキイ\nエイチかっこ、1、イコール、ゼロ、なので、ティーが、1よりオオキイで、エイチかっこ、ティーが、ゼロよりオオキイである。", "h": "325bee6816"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nケツロン。\n2つともナリタツので、もとのフトーシキがショーメイされた。", "h": "0809358f70"}, {"id": "a", "label": "答案", "text": "トウアンは、ジーダッシュかっこ、ティーが、ゼロよりオオキイ、エイチダッシュかっこ、ティーが、ゼロよりオオキイ、ジーかっこ、1は、エイチかっこ、1。\nこれをケイサンして、ゼロ、より\nナリタツ", "h": "e072ff8839"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nエックスが、ゼロよりオオキイのとき、ログ、かっこ、1たすエックスが、エックスひく2ブンの、エックスの、にじょうよりオオキク、エックスよりチイサイをショーメイせよ。", "h": "f457428f0e"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 破産の確率と漸化式（難関大型）（漸化式） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="漸化式の難問 例題11：破産の確率と漸化式（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-B.html">数学B</a> ＞ <a href="u-B-1-3.html">漸化式</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">数列　破産の確率と漸化式（難関大型）</span></h1><div class="qbox" data-v="q"><p>\(a\) さんはコインを2枚、\(b\) さんは3枚持っている。1回の勝負で \(a\) さんが勝つ確率は \(\frac23\) で、負けたほうが勝ったほうにコインを1枚わたす。どちらかのコインがなくなるまで勝負を続けるとき、\(a\) さんが5枚全部を手に入れる確率を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>何回勝負するかわからないので、直接は数えられない。<b>\(a\) さんが \(k\) 枚持っているときに、最後に勝つ確率を \(p_k\)</b> とおき、次の1回で場合分けする。</p><div class="kotsu"><b>コツ</b>回数ではなく、今の状態（枚数）についての漸化式をつくる。両はしの値 \(p_0=0\)、\(p_5=1\) を使う。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 漸化式をつくる</div><div class="sb"><p>次の1回で、\(\frac23\) の確率で \(k+1\) 枚、\(\frac13\) の確率で \(k-1\) 枚になる。</p>\[p_k=\frac23p_{k+1}+\frac13p_{k-1}\qquad(1\leqq k\leqq4)\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 差の形に直す</div><div class="sb"><p>両辺を \(3\) 倍し、\(3p_k=2p_k+p_k\) と分けて移項する。</p>\[p_{k+1}-p_k=\frac12(p_k-p_{k-1})\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 差を順に求める</div><div class="sb"><p>\(p_1-p_0=p_1=d\) とおくと、差は \(d,\frac d2,\frac d4,\frac d8,\frac d{16}\) となる。</p>\[p_5=d\left(1+\frac12+\frac14+\frac18+\frac1{16}\right)=\frac{31}{16}d=1\]<p>よって \(d=\frac{16}{31}\) である。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> \(p_2\) を求める</div><div class="sb">\[p_2=d+\frac d2=\frac32\cdot\frac{16}{31}=\frac{24}{31}\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\frac{24}{31}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">上と同じ設定で、1回の勝負で \(a\) さんが勝つ確率が \(\frac12\) のとき、\(a\) さんが5枚全部を手に入れる確率を求めよ。</li></ol></div><div class="nav2"><a href="a-B-1-3-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-B-1-3-10.html">← 例題10</a><a class="g" href="e-B-1-3-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nハサンのカクリツとゼンカシキ（ナンカンオオガタ）\nエー、さんはコインを2マイ、ビー、さんは3マイモッている。イッカイのショーブで、エー、さんがカツカクリツは、3ブンの2で、マケたほうがカッたほうにコインを1マイわたす。どちらかのコインがなくなるまでショーブをツヅケルとき、エー、さんが5マイゼンブをテにイレルカクリツをモトメヨ。", "h": "8e876377cd"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nナンカイショーブするかわからないので、チョクセツはカゾエラレない。エー、さんが、ケー、マイモッているときに、サイゴにカツカクリツを、ピーケーとおき、ツギのイッカイでバアイワケする。\nコツ。\nカイスーではなく、イマのジョータイ（マイスー）についてのゼンカシキをつくる。リョーハシのアタイ、ピーゼロ、イコール、ゼロ、ピー5、イコール、1をツカウ。", "h": "915f972f86"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nゼンカシキをつくる。\nツギのイッカイで、3ブンの2のカクリツで、ケーたす1、マイ、3ブンの1のカクリツで、ケーひく1、マイになる。\nピーケー、イコール、3ブンの2ピー、ソエジ、ケーたす1、たす3ブンの1ピー、ソエジ、ケーひく1、ケーが、1イジョー、4イカ", "h": "20aa911f64"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nサのカタチにナオス。\nリョーヘンを3バイし、3ピーケー、イコール、2ピーケーたすピーケーとワケてイコーする。\nピー、ソエジ、ケーたす1、ひくピーケー、イコール、2ブンの1かっこ、ピーケーひくピー、ソエジ、ケーひく1", "h": "c9c8d39fa8"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nサをジュンにモトメル。\nピー1ひくピーゼロ、イコール、ピー1、イコール、ディーとおくと、サは、ディー、2ブンのディー、4ブンのディー、8ブンのディー、16ブンのディーとなる。\nピー5、イコール、ディーかっこ、1たす2ブンの1たす4ブンの1たす8ブンの1たす16ブンの1、イコール、16ブンの31ディー、イコール、1\nよって、ディー、イコール、31ブンの16である。", "h": "36d6c3f364"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nピー2をモトメル。\nピー2、イコール、ディーたす2ブンのディー、イコール、2ブンの3かける31ブンの16、イコール、31ブンの24", "h": "a797545365"}, {"id": "a", "label": "答案", "text": "トウアンは、31ブンの24になります", "h": "a4f7a8132b"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nウエとオナジセッテイで、イッカイのショーブで、エー、さんがカツカクリツが、2ブンの1のとき、エー、さんが5マイゼンブをテにイレルカクリツをモトメヨ。", "h": "a1b02eddeb"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

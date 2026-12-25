@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 ねじれの位置にある2直線の最短距離（難関大型）（空間ベクトル） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="空間ベクトルの難問 例題11：ねじれの位置にある2直線の最短距離（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-C.html">数学C</a> ＞ <a href="u-C-1-2.html">空間ベクトル</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">ベクトル　ねじれの位置にある2直線の最短距離（難関大型）</span></h1><div class="qbox" data-v="q"><p>空間で、原点 \(O\) を通り \(\vec u=(1,0,1)\) に平行な直線を \(l\)、点 \(A(4,0,1)\) を通り \(\vec v=(0,1,1)\) に平行な直線を \(m\) とする。\(l\) 上の点 \(P\) と \(m\) 上の点 \(Q\) の距離の最小値と、そのときの \(P,Q\) の座標を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>2点を別々の文字で表す。距離が最小になるのは、<b>\(\overrightarrow{PQ}\) が \(l\) と \(m\) の両方に垂直</b>なときである。</p><div class="kotsu"><b>コツ</b>2つの垂直条件から、2つの文字の連立方程式ができる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 点を文字で表す</div><div class="sb"><p>\(P(s,0,s)\)、\(Q(4,t,1+t)\) とおく。</p>\[\overrightarrow{PQ}=(4-s,\ t,\ 1+t-s)\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 垂直の条件</div><div class="sb">\[\begin{aligned}&\overrightarrow{PQ}\cdot\vec u=(4-s)+(1+t-s)\\[3pt]&=5-2s+t=0\end{aligned}\]\[\overrightarrow{PQ}\cdot\vec v=t+(1+t-s)=1-s+2t=0\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 連立して解く</div><div class="sb"><p>\(t=2s-5\) を2つ目に代入すると \(1-s+4s-10=0\) より \(s=3\)、\(t=1\) である。</p>\[\overrightarrow{PQ}=(1,1,-1),\qquad|\overrightarrow{PQ}|=\sqrt3\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 最小である理由</div><div class="sb"><p>ほかの点 \(P',Q'\) をとると \(\overrightarrow{P'Q'}=\overrightarrow{PQ}+\vec w\)（\(\vec w\) は \(\vec u\) と \(\vec v\) でつくられるベクトル）と書ける。\(\overrightarrow{PQ}\perp\vec w\) より、次の式が成り立つ。</p>\[|\overrightarrow{P'Q'}|^2=|\overrightarrow{PQ}|^2+|\vec w|^2\geqq|\overrightarrow{PQ}|^2\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\sqrt3,\quad P(3,0,3),\quad Q(4,1,2)\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">原点を通り \((1,1,0)\) に平行な直線と、点 \((0,0,3)\) を通り \((1,-1,1)\) に平行な直線の最短距離を求めよ。</li></ol></div><div class="nav2"><a href="a-C-1-2-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-C-1-2-10.html">← 例題10</a><a class="g" href="e-C-1-2-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nねじれのイチにある2チョクセンのサイタンキョリ（ナンカンオオガタ）\nクーカンで、ゲンテン、オーをトオリ、ベクトルユー、イコール、かっこ、1、ゼロ、1にヘイコーなチョクセンを、エル、テン、エーかっこ、4、ゼロ、1をトオリ、ベクトルブイ、イコール、かっこ、ゼロ、1、1にヘイコーなチョクセンを、エムとする。エル、ウエのテン、ピーと、エム、ウエのテン、キューのキョリのサイショーチと、そのときの、ピー、キューのザヒョーをモトメヨ。", "h": "e441e10d46"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\n2テンをベツベツのモジでアラワス。キョリがサイショーになるのは、ベクトルピーキューが、エルと、エムのリョーホーにスイチョクなときである。\nコツ。\n2つのスイチョクジョーケンから、2つのモジのレンリツホーテイシキができる。", "h": "e963a2b44e"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nテンをモジでアラワス。\nピーかっこ、エス、ゼロ、エス、キューかっこ、4、ティー、1たすティーとおく。\nベクトルピーキュー、イコール、かっこ、4ひくエス、ティー、1たすティーひくエス", "h": "9762c27374"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nスイチョクのジョーケン。\nベクトルピーキューかけるベクトルユー、イコール、かっこ、4ひくエス、たすかっこ、1たすティーひくエス、イコール、5ひく2エスたすティー、イコール、ゼロ\nベクトルピーキューかけるベクトルブイ、イコール、ティーたすかっこ、1たすティーひくエス、イコール、1ひくエスたす2ティー、イコール、ゼロ", "h": "9bc36741db"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nレンリツしてトク。\nティー、イコール、2エスひく5を2つメにダイニューすると、1ひくエスたす4エスひく10、イコール、ゼロ、より、エス、イコール、3、ティー、イコール、1である。\nベクトルピーキュー、イコール、かっこ、1、1、マイナス1、ぜったいち、ベクトルピーキュー、ぜったいち、イコール、ルート3", "h": "df7a427cce"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nサイショーであるリユー。\nほかのテン、ピーダッシュ、キューダッシュをとると、ベクトルピーダッシュキューダッシュ、イコール、ベクトルピーキューたすベクトルダブリュー、（ベクトルダブリューは、ベクトルユーと、ベクトルブイでつくられるベクトル）とカケル。ベクトルピーキュー、スイチョク、ベクトルダブリュー、より、ツギのシキがナリタツ。\nぜったいち、ベクトルピーダッシュキューダッシュ、ぜったいちの、にじょう、イコール、ぜったいち、ベクトルピーキュー、ぜったいちの、にじょうたすぜったいち、ベクトルダブリュー、ぜったいちの、にじょうが、ぜったいち、ベクトルピーキュー、ぜったいちの、にじょうイジョー", "h": "b5ba5a5a78"}, {"id": "a", "label": "答案", "text": "トウアンは、ルート3、ピーかっこ、3、ゼロ、3、キューかっこ、4、1、2になります", "h": "0acbdf4c8c"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nゲンテンをトオリ、かっこ、1、1、ゼロにヘイコーなチョクセンと、テン、かっこ、ゼロ、ゼロ、3をトオリ、かっこ、1、マイナス1、1にヘイコーなチョクセンのサイタンキョリをモトメヨ。", "h": "dfb9a299be"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

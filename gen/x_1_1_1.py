@@ -4,13 +4,14 @@ from math import comb
 Z=U_(); CH=[]
 R=sp.Rational
 # 6 定数項
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def b6(a,c,n):
     # (a x^2 + c/x)^n の定数項: C(n,r) a^(n-r) c^r x^(2(n-r)-r)=x^0 → r=2n/3
     r_=2*n//3; assert 2*n%3==0; v=comb(n,r_)*a**(n-r_)*c**r_
     e=sp.expand((a*x**2+c/x)**n); assert e.coeff(x,0)==v
-    st=[("一般項を書く",D(r"{}_{%d}\mathrm{C}_{r}(%sx^2)^{%d-r}\left(\dfrac{%s}{x}\right)^{r}={}_{%d}\mathrm{C}_{r}\,%s^{%d-r}x^{2(%d-r)}\cdot%s^{r}x^{-r}"%(n,L(a),n,L(c),n,L(a),n,n,L(c)))+D(r"={}_{%d}\mathrm{C}_{r}\,%s^{%d-r}%s^{r}\,x^{%d-2r-r}={}_{%d}\mathrm{C}_{r}\,%s^{%d-r}%s^{r}\,x^{%d-3r}"%(n,L(a),n,L(c),2*n,n,L(a),n,L(c),2*n))),
+    st=[("一般項を書く",D(r"{}_{%d}\mathrm{C}_{r}(%sx^2)^{%d-r}\left(\dfrac{%s}{x}\right)^{r}={}_{%d}\mathrm{C}_{r}\,%s^{%d-r}x^{2(%d-r)}\cdot%s^{r}x^{-r}"%(n,L(a),n,L(c),n,L(a),n,n,NP(c)))+D(r"={}_{%d}\mathrm{C}_{r}\,%s^{%d-r}\cdot%s^{r}\,x^{%d-2r-r}={}_{%d}\mathrm{C}_{r}\,%s^{%d-r}\cdot%s^{r}\,x^{%d-3r}"%(n,L(a),n,NP(c),2*n,n,L(a),n,NP(c),2*n))),
         ("$x$ の指数を0にする","<p>"+I(r"%d-3r=0"%(2*n))+" より "+I("r=%d"%r_)+"。</p>"),
-        ("定数項を計算",D(r"{}_{%d}\mathrm{C}_{%d}\cdot%s^{%d}\cdot%s^{%d}=%d\cdot%d\cdot%d=%d"%(n,r_,L(a),n-r_,L(c),r_,comb(n,r_),a**(n-r_),c**r_,v)))]
+        ("定数項を計算",D(r"{}_{%d}\mathrm{C}_{%d}\cdot%s^{%d}\cdot%s^{%d}=%d\cdot%d\cdot%d=%d"%(n,r_,L(a),n-r_,NP(c),r_,comb(n,r_),a**(n-r_),c**r_,v)))]
     return r"$\left(%sx^2+\dfrac{%s}{x}\right)^{%d}$ の展開式における定数項を求めよ。"%(L(a),L(c),n),st,L(v)
 o=[b6(*v) for v in [(1,2,6),(2,1,9),(1,-1,6),(3,1,6),(1,2,9)]]
 build(Z,CH,"二項定理（定数項を求める）",o,r"<p>$(a+b)^n$ の一般項 ${}_n\mathrm{C}_ra^{n-r}b^r$ を書き、<b>$x$ の指数が0になる $r$</b> を求める。$x^2$ と $\dfrac1x$ が混ざるので、指数をていねいに整理する。</p>","先に「どの $r$ 番目の項か」を決めてから、その1項だけ計算する。",6)

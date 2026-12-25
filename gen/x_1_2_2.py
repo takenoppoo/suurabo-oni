@@ -3,11 +3,12 @@ from bh import *
 Z=U_(); CH=[]
 R=sp.Rational
 # 6 否定
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def b6(a):
     # すべての実数x について x^2 + a x + 1 > 0  (|a|<2 で真)。否定は ある x で ≤0。 判定: 真偽
     true=abs(a)<2; neg_true=not true
     st=[("否定をつくる","<p>「すべての "+I("x")+" について "+I("P")+"」の否定は「ある "+I("x")+" について "+I(r"P\text{でない}")+"」。</p>"+D(r"\text{否定：ある実数 }x\text{ について }x^2%sx+1\leqq0"%("%+d"%a if a not in(1,-1) else ("+" if a==1 else "-")))),
-        ("判別式で真偽を調べる","<p>"+I(r"x^2%sx+1>0"%("%+d"%a if a not in(1,-1) else ("+" if a==1 else "-")))+" がつねに成り立つ条件は 判別式 "+I(r"D=%d^2-4=%d"%(a,a*a-4))+" が負。</p>"+D(r"D=%d\ %s\ 0"%(a*a-4,"<" if a*a-4<0 else (r"=" if a*a-4==0 else ">")))),
+        ("判別式で真偽を調べる","<p>"+I(r"x^2%sx+1>0"%("%+d"%a if a not in(1,-1) else ("+" if a==1 else "-")))+" がつねに成り立つ条件は 判別式 "+I(r"D=%s^2-4=%d"%(NP(a),a*a-4))+" が負。</p>"+D(r"D=%d\ %s\ 0"%(a*a-4,"<" if a*a-4<0 else (r"=" if a*a-4==0 else ">")))),
         ("結論","<p>"+("元の命題は真、否定は偽。" if true else "元の命題は偽、否定は真（"+I(r"D\geqq0")+" なので "+I(r"x^2+ax+1\leqq0")+" となる "+I("x")+" がある）。")+"</p>")]
     return r"命題「すべての実数 $x$ について $x^2%sx+1>0$」の否定を述べ、元の命題と否定の真偽を答えよ。"%("%+d"%a if a not in(1,-1) else ("+" if a==1 else "-")),st,("元の命題：真、否定：偽" if true else "元の命題：偽、否定：真")
 o=[b6(v) for v in [1,3,-2,-1,4]]

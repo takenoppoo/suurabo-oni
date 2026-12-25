@@ -51,11 +51,11 @@ echo waiting for the engines ^(up to 90 sec^) ...
 :run
 echo.
 echo Starting two windows: Zundamon and Mochiko.
-start "voice-zunda" cmd /c "%PY% gen_voice.py --voice=zunda > voice_log_zunda.txt 2>&1 & echo Zundamon finished. & pause"
-start "voice-mochiko" cmd /c "%PY% gen_voice.py --voice=mochiko > voice_log_mochiko.txt 2>&1 & echo Mochiko finished. & pause"
+start "voice-zunda" cmd /c "%PY% gen_voice.py --voice=zunda > voice_log_zunda.txt 2>&1 & %PY% gen_voice.py --rest --voice=zunda >> voice_log_zunda.txt 2>&1 & echo Zundamon finished. & pause"
+start "voice-mochiko" cmd /c "%PY% gen_voice.py --voice=mochiko > voice_log_mochiko.txt 2>&1 & %PY% gen_voice.py --rest --voice=mochiko >> voice_log_mochiko.txt 2>&1 & echo Mochiko finished. & pause"
 echo.
 echo Wait until both windows say "finished".
-echo Then run count_voice.bat. If it says OK, commit the audio and audio_mochiko folders with GitHub Desktop.
+echo Then run count_voice.bat. If it says OK, push suurabo-oni and suurabo-oni-voice1/2/3 with GitHub Desktop.
 echo If anything fails, run this file again (it continues), or send voice_log_*.txt to Claude.
 :end
 echo.

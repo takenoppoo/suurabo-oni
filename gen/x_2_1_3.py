@@ -3,14 +3,13 @@ from bh import *
 Z=U_(); CH=[]; R=sp.Rational; x,y,z=sp.symbols("x y z")
 def b6(p,q,r_):
     a,b,c=sp.symbols("a b c")
-    lhs=a*(x-1)*(x-2)+b*(x-1)*(x-3)+c*(x-2)*(x-3); rhs=p*x**2+q*x+r_
+    lhs=a*(x-2)*(x-3)+b*(x-1)*(x-3)+c*(x-1)*(x-2); rhs=p*x**2+q*x+r_
     sol=sp.solve([sp.expand(lhs-rhs).coeff(x,i) for i in range(3)],[a,b,c],dict=True)[0]
-    # numerator values: x=1: c*(-1)(-2)=2c ; x=2: b*(1)(-1)=-b ; x=3: a*2*1=2a
-    assert sol[c]==R(p+q+r_,2) and sol[a]==R(9*p+3*q+r_,2) and sol[b]==-(4*p+2*q+r_)
+    # x=1: a*(-1)(-2)=2a ; x=2: b*(1)(-1)=-b ; x=3: c*2*1=2c
+    assert sol[a]==R(p+q+r_,2) and sol[c]==R(9*p+3*q+r_,2) and sol[b]==-(4*p+2*q+r_)
     st=[("両辺に分母をかける","<p>"+I(r"\dfrac{%s}{(x-1)(x-2)(x-3)}=\dfrac{a}{x-1}+\dfrac{b}{x-2}+\dfrac{c}{x-3}"%L(rhs))+" の分母をはらう。</p>"+D(r"%s=a(x-2)(x-3)+b(x-1)(x-3)+c(x-1)(x-2)"%L(rhs))),
         ("数値代入法","<p>"+I("x=1,2,3")+" を代入すると、それぞれ1つの文字だけ残る。</p>"+D(r"x=1:\ %d=2a\quad x=2:\ %d=-b\quad x=3:\ %d=2c"%(rhs.subs(x,1),rhs.subs(x,2),rhs.subs(x,3)))),
         ("答え",D(r"a=%s,\ b=%s,\ c=%s"%(L(sol[a]),L(sol[b]),L(sol[c]))))]
-    # fix: note 'a' at x=1 : a(−1)(−2)=2a
     return r"$\dfrac{%s}{(x-1)(x-2)(x-3)}=\dfrac{a}{x-1}+\dfrac{b}{x-2}+\dfrac{c}{x-3}$ が $x$ についての恒等式となるように $a,b,c$ を定めよ。"%L(rhs),st,r"a=%s,\ b=%s,\ c=%s"%(L(sol[a]),L(sol[b]),L(sol[c]))
 o=[b6(*v) for v in [(1,2,3),(2,-1,4),(3,0,5),(1,-3,2),(4,1,-2)]]
 build(Z,CH,"3つの部分分数への分解（数値代入法）",o,"<p>分母をはらって<b>整式の恒等式</b>にし、分母を 0 にする $x$ を代入。1つの文字だけが残る。</p>","わざと分母を0にする値を代入して、1つずつ片づける。",6)

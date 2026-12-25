@@ -22,7 +22,7 @@ def b7(a,k):
     # r = 2a cos th + 2k sin th -> (x-a)^2+(y-k)^2 = a^2+k^2
     r2=a*a+k*k
     def dr(ax):
-        th=np.linspace(0,2*np.pi,400); ax.plot(a+math.sqrt(r2)*np.cos(th),k+math.sqrt(r2)*np.sin(th),color="#b81f36",lw=2); mark(ax,a,k,"C",.3,.4); mark(ax,0,0,"O",-.3,-.5)
+        th=np.linspace(0,2*np.pi,400); ax.plot(a+math.sqrt(r2)*np.cos(th),k+math.sqrt(r2)*np.sin(th),color="#b81f36",lw=2); ax.set_aspect("equal"); mark(ax,a,k,"C",.3,.4); mark(ax,0,0,"O",-.3,-.5)
     fg=gplane("xc22_7_%d_%d"%(a,k),(-math.sqrt(r2)+a-1,math.sqrt(r2)+a+1),(-math.sqrt(r2)+k-1,math.sqrt(r2)+k+1),dr,size=(4.2,3.2),w=50)
     st=[("両辺に r をかける","<p>"+D(r"r^2=%dr\cos\theta+%dr\sin\theta"%(2*a,2*k))),
         ("直交座標へ","<p>"+I(r"x=r\cos\theta,\ y=r\sin\theta,\ r^2=x^2+y^2")+"。</p>"+D(r"x^2+y^2=%dx+%dy"%(2*a,2*k))),

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 2次式の条件と、原点からの距離の最大・最小（難関大型）（三角関数の方程式・不等式・最大最小） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="三角関数の方程式・不等式・最大最小の難問 例題12：2次式の条件と、原点からの距離の最大・最小（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-2.html">数学II</a> ＞ <a href="u-2-3-3.html">三角関数の方程式・不等式・最大最小</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">三角関数　2次式の条件と、原点からの距離の最大・最小（難関大型）</span></h1><div class="qbox" data-v="q"><p>実数 \(x,y\) が \(x^2+2xy+3y^2=1\) をみたすとき、\(x^2+y^2\) の最大値と最小値を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>条件に \(xy\) があるので文字を消しにくい。<b>\(x=r\cos\theta\)、\(y=r\sin\theta\) とおき</b>、\(r^2\) を \(\theta\) だけの式にする。</p><div class="kotsu"><b>コツ</b>2次の項だけの式は、角を2倍にすると \(\sin2\theta\) と \(\cos2\theta\) の1次式になる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> おきかえる</div><div class="sb"><p>\(r^2=x^2+y^2\) である。</p>\[r^2(\cos^2\theta+2\sin\theta\cos\theta+3\sin^2\theta)=1\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 2倍角に直す</div><div class="sb">\[\begin{aligned}&\frac{1+\cos2\theta}2+\sin2\theta+\frac{3(1-\cos2\theta)}2\\[3pt]&=2+\sin2\theta-\cos2\theta\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 合成する</div><div class="sb">\[r^2\left\{2+\sqrt2\sin\left(2\theta-\frac\pi4\right)\right\}=1\]<p>中かっこの中は \(2-\sqrt2\) から \(2+\sqrt2\) までの値をとり、つねに正である。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 逆数にする</div><div class="sb"><p>中かっこが最小のとき \(r^2\) は最大になる。</p>\[\frac1{2+\sqrt2}\leqq r^2\leqq\frac1{2-\sqrt2}\]<p>分母を有理化する。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\text{最大値}\ \frac{2+\sqrt2}2,\qquad\text{最小値}\ \frac{2-\sqrt2}2\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">実数 \(x,y\) が \(x^2+xy+y^2=1\) をみたすとき、\(x^2+y^2\) の最大値と最小値を求めよ。</li></ol></div><div class="nav2"><a href="a-2-3-3-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-2-3-3-11.html">← 例題11</a><a class="g" href="c-2-3-3.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\n2ジシキのジョーケンと、ゲンテンからのキョリのサイダイ・サイショー（ナンカンオオガタ）\nジッスー、エックス、ワイが、エックスの、にじょうたす2エックスワイたす3ワイの、にじょう、イコール、1をみたすとき、エックスの、にじょうたすワイの、にじょうのサイダイチとサイショーチをモトメヨ。", "h": "f530b77adb"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nジョーケンに、エックスワイがあるのでモジをケシにくい。エックス、イコール、アールコサインシータ、ワイ、イコール、アールサインシータとおき、アールの、にじょうを、シータ、だけのシキにする。\nコツ。\n2ジのコーだけのシキは、カクを2バイにすると、サイン2シータと、コサイン2シータの1ジシキになる。", "h": "09f99e1d37"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nおきかえる。\nアールの、にじょう、イコール、エックスの、にじょうたすワイの、にじょうである。\nアールの、にじょうかっこ、コサインの、にじょう、シータたす2サインシータコサインシータたす3サインの、にじょう、シータ、イコール、1", "h": "a9ba6e37d8"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\n2バイカクにナオス。\n2ブンの、1たすコサイン2シータ、たすサイン2シータたす2ブンの、3かっこ、1ひくコサイン2シータ、イコール、2たすサイン2シータひくコサイン2シータ", "h": "4a6985de79"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nゴーセイする。\nアールの、にじょうかっこ、2たすルート2サインかっこ、2シータひく4ブンのパイ、イコール、1\nチューかっこのナカは、2ひくルート2、から、2たすルート2、までのアタイをとり、つねにセイである。", "h": "a8fa667cf3"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nギャクスーにする。\nチューかっこがサイショーのとき、アールの、にじょうはサイダイになる。\nアールの、にじょうが、2たすルート2、ブンの、1イジョー、2ひくルート2、ブンの、1イカ\nブンボをユーリカする。", "h": "7f18c3b4c3"}, {"id": "a", "label": "答案", "text": "トウアンは、サイダイチ、2ブンの、2たすルート2、サイショーチ、2ブンの、2ひくルート2になります", "h": "617c3c5515"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nジッスー、エックス、ワイが、エックスの、にじょうたすエックスワイたすワイの、にじょう、イコール、1をみたすとき、エックスの、にじょうたすワイの、にじょうのサイダイチとサイショーチをモトメヨ。", "h": "cdefc1615a"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

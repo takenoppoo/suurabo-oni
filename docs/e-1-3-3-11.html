@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 範囲に少なくとも1つの解をもつ条件（定数分離・難関大型）（2次方程式） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="2次方程式の難問 例題11：範囲に少なくとも1つの解をもつ条件（定数分離・難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-3-3.html">2次方程式</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">2次関数　範囲に少なくとも1つの解をもつ条件（定数分離・難関大型）</span></h1><div class="qbox" data-v="q"><p>\(x\) の方程式 \(x^2-2ax+a+2=0\) が、\(1&lt;x&lt;4\) の範囲に少なくとも1つの実数解をもつような定数 \(a\) の値の範囲を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>解の個数や位置で場合分けすると長くなる。<b>\(a\) を含む項を片側に集めて</b>、放物線と直線の交点の問題に直す。</p><div class="kotsu"><b>コツ</b>直線 \(y=a(2x-1)\) は、\(a\) の値に関係なくいつも点 \(\left(\frac12,0\right)\) を通る。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 式を分ける</div><div class="sb">\[x^2+2=a(2x-1)\]<p>放物線 \(y=x^2+2\) と直線 \(y=a(2x-1)\) が、\(1&lt;x&lt;4\) で共有点をもてばよい。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 接するときの \(a\)</div><div class="sb"><p>もとの方程式が重解をもつ条件を求める。</p>\[\frac D4=a^2-(a+2)=(a-2)(a+1)=0\]<p>重解は \(x=a\) である。\(1&lt;x&lt;4\) に入るのは \(a=2\) のときで、接点は \(x=2\) である。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 両はしの点を通るときの \(a\)</div><div class="sb"><p>点 \((1,3)\) を通るとき \(a=3\) である。点 \((4,18)\) を通るとき \(a=\frac{18}7\) である。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 傾きを動かす</div><div class="sb"><p>直線を点 \(\left(\frac12,0\right)\) のまわりに回す。\(a=2\) で接し、\(a\) を大きくすると交点が左右に分かれる。</p><p>左の交点は \(a=3\) のとき \(x=1\) に着き、範囲から出る。右の交点はそれより先に範囲から出ている。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[2\leqq a&lt;3\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">方程式 \(x^2-2ax+a+6=0\) が、\(1&lt;x&lt;5\) の範囲に少なくとも1つの実数解をもつような \(a\) の値の範囲を求めよ。</li></ol></div><div class="nav2"><a href="a-1-3-3-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-3-3-10.html">← 例題10</a><a class="g" href="e-1-3-3-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nハンイにスクナクとも1つのカイをもつジョーケン（テイスーブンリ・ナンカンオオガタ）\nエックスのホーテイシキ、エックスの、にじょうひく2エーエックスたすエーたす2、イコール、ゼロが、エックスが、1よりオオキク、4よりチイサイのハンイにスクナクとも1つのジッスーカイをもつようなテイスー、エーのアタイのハンイをモトメヨ。", "h": "9f566ed0f7"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nカイのコスーやイチでバアイワケするとナガクなる。エーをフクムコーをカタガワにアツメて、ホーブツセンとチョクセンのコーテンのモンダイにナオス。\nコツ。\nチョクセン、ワイ、イコール、エーかっこ、2エックスひく1は、エーのアタイにカンケイなくいつもテン、かっこ、2ブンの1、ゼロをトオル。", "h": "c19bde0bf8"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nシキをワケル。\nエックスの、にじょうたす2、イコール、エーかっこ、2エックスひく1\nホーブツセン、ワイ、イコール、エックスの、にじょうたす2とチョクセン、ワイ、イコール、エーかっこ、2エックスひく1が、エックスが、1よりオオキク、4よりチイサイでキョーユーテンをもてばよい。", "h": "e28fd6da38"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nセッスルときの、エー。\nもとのホーテイシキがジューカイをもつジョーケンをモトメル。\n4ブンのディー、イコール、エーの、にじょうひくかっこ、エーたす2、イコール、かっこ、エーひく2、かっこ、エーたす1、イコール、ゼロ\nジューカイは、エックス、イコール、エーである。エックスが、1よりオオキク、4よりチイサイにハイルのは、エー、イコール、2のときで、セッテンは、エックス、イコール、2である。", "h": "52c113f6b8"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nリョーハシのテンをトオルときの、エー。\nテン、かっこ、1、3をトオルとき、エー、イコール、3である。テン、かっこ、4、18をトオルとき、エー、イコール、7ブンの18である。", "h": "1e8c4f0353"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nカタムキをウゴカス。\nチョクセンをテン、かっこ、2ブンの1、ゼロのまわりにマワス。エー、イコール、2でセッシ、エーをオオキクするとコーテンがサユーにワカレル。\nヒダリのコーテンは、エー、イコール、3のとき、エックス、イコール、1にツキ、ハンイからデル。ミギのコーテンはそれよりサキにハンイからデている。", "h": "1af84cbaa2"}, {"id": "a", "label": "答案", "text": "トウアンは、エーが、2イジョー、3ミマン", "h": "7c509486ef"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nホーテイシキ、エックスの、にじょうひく2エーエックスたすエーたす6、イコール、ゼロが、エックスが、1よりオオキク、5よりチイサイのハンイにスクナクとも1つのジッスーカイをもつような、エーのアタイのハンイをモトメヨ。", "h": "b7227686d4"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

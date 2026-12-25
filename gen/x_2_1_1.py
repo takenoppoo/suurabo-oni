@@ -27,7 +27,7 @@ def b8(d,n):
     S=sum(R(1,i*(i+d)) for i in range(1,n+1))
     S1=sum(R(1,d)*(R(1,i)-R(1,i+d)) for i in range(1,n+1)); assert S==S1
     st=[("部分分数に分ける","<p>"+I(r"\dfrac1{k(k+%d)}=\dfrac1{%d}\left(\dfrac1k-\dfrac1{k+%d}\right)"%(d,d,d))+"。</p>"),
-        ("和をとる","<p>"+I("k=1,\\ldots,%d"%n)+" で、%d つおきに打ち消し合う。</p>"%d+D(r"\dfrac1{%d}\left(%s-%s\right)"%(d,"+".join(r"\dfrac1{%d}"%i for i in range(1,d+1)),"-".join([])+ "+".join(r"\dfrac1{%d}"%i for i in range(n+1,n+d+1))))),
+        ("和をとる","<p>"+I("k=1,\\ldots,%d"%n)+" で、%d つおきに打ち消し合う。</p>"%d+D(r"\dfrac1{%d}\left(%s-%s\right)"%(d,"+".join(r"\dfrac1{%d}"%i for i in range(1,d+1)),"-".join(r"\dfrac1{%d}"%i for i in range(n+1,n+d+1))))),
         ("計算",D(L(S)))]
     return r"$\displaystyle\sum_{k=1}^{%d}\dfrac{1}{k(k+%d)}$ の値を求めよ。"%(n,d),st,L(S)
 o=[b8(*v) for v in [(2,10),(3,9),(2,20),(3,12),(4,8)]]

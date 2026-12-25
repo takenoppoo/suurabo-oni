@@ -1,0 +1,42 @@
+﻿数ラボ鬼：音声と解説動画の入れ方
+
+■ しくみ
+  GitHubで公開できるサイトは、1つにつき1GBまで。そこで音声を4つに分けて置く。
+    suurabo-oni          サイト本体と、例題の音声        約0.85GB
+    suurabo-oni-voice1   練習・章末・追加の難問の音声 その1 約0.73GB
+    suurabo-oni-voice2   その2                          約0.75GB
+    suurabo-oni-voice3   その3                          約0.73GB
+  （大きさは見込み。ずんだもん・もち子さんの2人分）
+  各単元の最後の2つの例題（追加の難問）は、問題も解答も、音声は voice1〜3 に入る。
+
+■ 音声を作る
+  1. 音声を作っている最中なら、終わるか、黒い画面を閉じるまで待つ。
+  2. ZIPの中身を suurabo-oni フォルダに上書きする。
+  3. docs の make_voice_fast.bat を動かす。例題 → それ以外 の順に作る。
+     すでにできた音声は、作り直さずに使う。
+     suurabo-oni の隣に、suurabo-oni-voice1〜3 のフォルダが自動でできる。
+  4. 2つとも「finished」になったら、docs の count_voice.bat を動かす。
+     4つのサイトのうち [OK] と出たものから、プッシュできる。
+
+■ 分けた音声を公開する（voice1・voice2・voice3 で同じことを3回）
+  1. GitHub Desktop → File → Add local repository で、suurabo-oni-voice1 のフォルダを選ぶ。
+  2. 「リポジトリではない」と出たら、create a repository を押して作る。名前は変えない。
+  3. 変更が残っていたらコミットして、Publish repository を押す。
+     Keep this code private のチェックは外す（無料プランでは、公開にしないとサイトにできない）。
+  4. GitHubのページで Settings → Pages を開き、Deploy from a branch、main、/(root) を選んで Save。
+  名前がちがうと、サイトから音声が見つからない。
+
+■ 解説動画をサイトの中に載せる
+  動画は1GBをこえないように小さくして、2つのサイトに分けて置く。
+    suurabo-oni-video1   数学I・B・C     約0.65GB
+    suurabo-oni-video2   数学A・II・III   約0.6GB
+  1. oni_site_video.zip を展開して、make_site_video.bat を動かす。
+     パソコンの中から動画をさがして小さくし、suurabo-oni の隣に2つのフォルダを作る。
+     サイトの videos.txt も自動で書きかわる。もとの動画は変わらない。
+  2. 音声のときと同じやり方で、suurabo-oni-video1 と suurabo-oni-video2 を公開する。
+     （Add local repository → create a repository → Publish。private のチェックは外す。
+       そのあと Settings → Pages で Deploy from a branch、main、/(root) を選んで Save）
+  3. 最後に suurabo-oni をコミットして、プッシュする。例題のすぐ下に「解説動画」が出る。
+  動画がまだない例題には何も出ない。動画が増えたら、1をもう一度動かして、3つともプッシュする。
+  YouTubeのURLを videos.txt に貼っても使えるが、1を動かすと、その例題はサイトの中の動画に変わる。
+

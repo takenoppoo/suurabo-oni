@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 無理数の累乗の整数部分（難関大型）（数学的帰納法） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="数学的帰納法の難問 例題11：無理数の累乗の整数部分（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-B.html">数学B</a> ＞ <a href="u-B-1-4.html">数学的帰納法</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">数列　無理数の累乗の整数部分（難関大型）</span></h1><div class="qbox" data-v="q"><p>\(n\) を自然数とする。<br>(1) \((2+\sqrt3)^n+(2-\sqrt3)^n\) は偶数であることを証明せよ。<br>(2) \((2+\sqrt3)^n\) の整数部分は奇数であることを証明せよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>\(\alpha=2+\sqrt3\)、\(\beta=2-\sqrt3\) とおく。<b>直前の2つを仮定する</b>数学的帰納法を使う。</p><div class="kotsu"><b>コツ</b>\(\alpha,\beta\) を解にもつ2次方程式から、3項の漸化式ができる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> (1) 漸化式をつくる</div><div class="sb"><p>\(\alpha+\beta=4\)、\(\alpha\beta=1\) なので、\(\alpha,\beta\) は \(x^2=4x-1\) の解である。\(S_n=\alpha^n+\beta^n\) とおく。</p>\[S_{n+2}=4S_{n+1}-S_n\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> (1) \(n=1,2\) のとき</div><div class="sb"><p>\(S_1=4\)、\(S_2=4^2-2\cdot1=14\) で、どちらも偶数である。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> (1) \(n=k,k+1\) を仮定する</div><div class="sb"><p>\(S_k,S_{k+1}\) が偶数であると仮定すると、\(S_{k+2}=4S_{k+1}-S_k\) も偶数である。</p><p>よって、すべての自然数 \(n\) で \(S_n\) は偶数である。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> (2) \(\beta^n\) の大きさ</div><div class="sb"><p>\(0&lt;2-\sqrt3&lt;1\) なので \(0&lt;\beta^n&lt;1\) である。</p>\[\alpha^n=S_n-\beta^n\quad\text{より}\quad S_n-1&lt;\alpha^n&lt;S_n\]<p>\(S_n\) は整数なので、\(\alpha^n\) の整数部分は \(S_n-1\) である。\(S_n\) は偶数なので、これは奇数である。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&\text{(1) }S_{n+2}=4S_{n+1}-S_n\ \text{より偶数}\\[3pt]&\text{(2) 整数部分は}\ S_n-1\ \text{で奇数}\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">\(n\) を自然数とする。\((3+\sqrt5)^n+(3-\sqrt5)^n\) は \(2^n\) の倍数であることを証明せよ。</li></ol></div><div class="nav2"><a href="a-B-1-4-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-B-1-4-10.html">← 例題10</a><a class="g" href="e-B-1-4-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nムリスーのルイジョーのセイスーブブン（ナンカンオオガタ）\nエヌをシゼンスーとする。\n1バン、かっこ、2たすルート3、の、エヌじょうたすかっこ、2ひくルート3、の、エヌじょうはグースーであることをショーメイせよ。\n2バン、かっこ、2たすルート3、の、エヌじょうのセイスーブブンはキスーであることをショーメイせよ。", "h": "e3f4280c28"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nアルファ、イコール、2たすルート3、ベータ、イコール、2ひくルート3とおく。チョクゼンの2つをカテイするスーガクテキキノーホーをツカウ。\nコツ。\nアルファ、ベータをカイにもつ2ジホーテイシキから、3コーのゼンカシキができる。", "h": "a99c766218"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\n1バン、ゼンカシキをつくる。\nアルファたすベータ、イコール、4、アルファベータ、イコール、1、なので、アルファ、ベータは、エックスの、にじょう、イコール、4エックスひく1のカイである。エスエヌ、イコール、アルファの、エヌじょうたすベータの、エヌじょうとおく。\nエス、ソエジ、エヌたす2、イコール、4エス、ソエジ、エヌたす1、ひくエスエヌ", "h": "24edd81eb7"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\n1バン、エヌ、イコール、1、2のとき。\nエス1、イコール、4、エス2、イコール、4の、にじょうひく2かける1、イコール、14で、どちらもグースーである。", "h": "729ebf44aa"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\n1バン、エヌ、イコール、ケー、ケーたす1をカテイする。\nエスケー、エス、ソエジ、ケーたす1がグースーであるとカテイすると、エス、ソエジ、ケーたす2、イコール、4エス、ソエジ、ケーたす1、ひくエスケーもグースーである。\nよって、すべてのシゼンスー、エヌで、エスエヌはグースーである。", "h": "8d262c0db9"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\n2バン、ベータの、エヌじょうのオオキサ。\n2ひくルート3が、ゼロよりオオキク、1よりチイサイ、なので、ベータの、エヌじょうが、ゼロよりオオキク、1よりチイサイである。\nアルファの、エヌじょう、イコール、エスエヌひくベータの、エヌじょう、より、アルファの、エヌじょうが、エスエヌひく1よりオオキク、エスエヌよりチイサイ\nエスエヌはセイスーなので、アルファの、エヌじょうのセイスーブブンは、エスエヌひく1である。エスエヌはグースーなので、これはキスーである。", "h": "f060a8dfee"}, {"id": "a", "label": "答案", "text": "トウアンは、1バン、エス、ソエジ、エヌたす2は、4エス、ソエジ、エヌたす1、ひくエスエヌ、よりグースー\n2バン、セイスーブブンは、エスエヌひく1、でキスーになります", "h": "7cbbf5c47a"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nエヌをシゼンスーとする。かっこ、3たすルート5、の、エヌじょうたすかっこ、3ひくルート5、の、エヌじょうは、2の、エヌじょうのバイスーであることをショーメイせよ。", "h": "3a1cc36d71"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

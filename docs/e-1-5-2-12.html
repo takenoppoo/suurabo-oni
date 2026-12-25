@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 最小2乗法による回帰直線（教員採用試験型）（分散・標準偏差・相関） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="分散・標準偏差・相関の難問 例題12：最小2乗法による回帰直線（教員採用試験型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-5-2.html">分散・標準偏差・相関</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">データの分析　最小2乗法による回帰直線（教員採用試験型）</span></h1><div class="qbox" data-v="q"><p>4つの点 \((1,2),(2,3),(3,5),(4,6)\) に対して、直線 \(y=ax+b\) を考える。各点での \(y\) の値と \(ax+b\) との差の2乗の和 \(L\) が最小になる \(a,b\) の値と、\(L\) の最小値を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>文字が \(a,b\) の2つある。<b>まず \(b\) について平方完成</b>し、残りを \(a\) の2次関数として最小にする。</p><div class="kotsu"><b>コツ</b>平均からの差（偏差）に直すと、計算が小さくなる。求める直線は、平均の点を通る。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 偏差に直す</div><div class="sb"><p>\(x\) の平均は \(\frac52\)、\(y\) の平均は \(4\) である。偏差は次のようになる。</p><p>\(x\) の偏差は \(-\frac32,-\frac12,\frac12,\frac32\)、\(y\) の偏差は \(-2,-1,1,2\) である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> \(L\) を整理する</div><div class="sb"><p>\(c=b+\frac52a-4\) とおくと、各点の差は「\(y\) の偏差 \(-a\times\)（\(x\) の偏差）\(-c\)」となる。偏差の和は \(0\) なので、\(c\) の1次の項は消える。</p>\[L=4c^2+5a^2-14a+10\]<p>ここで \(5\) は \(x\) の偏差の2乗の和、\(7\) は偏差の積の和、\(10\) は \(y\) の偏差の2乗の和である。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 平方完成する</div><div class="sb">\[L=4c^2+5\left(a-\frac75\right)^2+\frac15\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 結論</div><div class="sb"><p>\(c=0\)、\(a=\frac75\) のとき最小になる。</p>\[b=4-\frac52\cdot\frac75=\frac12\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[a=\frac75,\ b=\frac12\ \text{のとき最小値}\ \frac15\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">4つの点 \((0,1),(1,3),(2,4),(3,4)\) について、差の2乗の和が最小になる直線 \(y=ax+b\) を求めよ。</li></ol></div><div class="nav2"><a href="a-1-5-2-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-5-2-11.html">← 例題11</a><a class="g" href="c-1-5-2.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\nサイショー2ジョウホーによるカイキチョクセン（キョーインサイヨーシケンガタ）\n4つのテン、かっこ、1、2、かっこ、2、3、かっこ、3、5、かっこ、4、6にタイシて、チョクセン、ワイ、イコール、エーエックスたすビーをカンガエル。カクテンでの、ワイのアタイと、エーエックスたすビーとのサの2ジョウのワ、エルがサイショーになる、エー、ビーのアタイと、エルのサイショーチをモトメヨ。", "h": "7947bf0387"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nモジが、エー、ビーの2つある。まず、ビーについてヘイホーカンセイし、ノコリを、エーの2ジカンスーとしてサイショーにする。\nコツ。\nヘイキンからのサ（ヘンサ）にナオスと、ケイサンがチイサクなる。モトメルチョクセンは、ヘイキンのテンをトオル。", "h": "a5678d4001"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nヘンサにナオス。\nエックスのヘイキンは、2ブンの5、ワイのヘイキンは、4である。ヘンサはツギのようになる。\nエックスのヘンサは、マイナス2ブンの3、マイナス2ブンの1、2ブンの1、2ブンの3、ワイのヘンサは、マイナス2、マイナス1、1、2である。", "h": "c57c12e8eb"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nエルをセイリする。\nシー、イコール、ビーたす2ブンの5エーひく4とおくと、カクテンのサは「ワイのヘンサ、マイナスエーかける、（エックスのヘンサ）、マイナスシー」となる。ヘンサのワは、ゼロ、なので、シーの1ジのコーはキエル。\nエル、イコール、4シーの、にじょうたす5エーの、にじょうひく14エーたす10\nここで、5は、エックスのヘンサの2ジョウのワ、7はヘンサのセキのワ、10は、ワイのヘンサの2ジョウのワである。", "h": "f6da5a15a7"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nヘイホーカンセイする。\nエル、イコール、4シーの、にじょうたす5かっこ、エーひく5ブンの7、の、にじょうたす5ブンの1", "h": "55b0b76961"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nケツロン。\nシー、イコール、ゼロ、エー、イコール、5ブンの7のときサイショーになる。\nビー、イコール、4ひく2ブンの5かける5ブンの7、イコール、2ブンの1", "h": "461e377ab4"}, {"id": "a", "label": "答案", "text": "トウアンは、エーは、5ブンの7、ビーは、2ブンの1、のときサイショーチ、5ブンの1になります", "h": "d3f8c2586b"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\n4つのテン、かっこ、ゼロ、1、かっこ、1、3、かっこ、2、4、かっこ、3、4について、サの2ジョウのワガサイショーになるチョクセン、ワイ、イコール、エーエックスたすビーをモトメヨ。", "h": "22d56d905d"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 階乗を含む和（差の形をつくる・難関大型）（和の記号Σ） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="和の記号Σの難問 例題12：階乗を含む和（差の形をつくる・難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-B.html">数学B</a> ＞ <a href="u-B-1-2.html">和の記号Σ</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">数列　階乗を含む和（差の形をつくる・難関大型）</span></h1><div class="qbox" data-v="q"><p>次の和を求めよ。<br>(1) \(\displaystyle\sum_{k=1}^nk\cdot k!\)　(2) \(\displaystyle\sum_{k=1}^n\frac k{(k+1)!}\)</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>階乗には和の公式がない。となりどうしで消えるように、<b>\(f(k+1)-f(k)\) の形</b>に直す。</p><div class="kotsu"><b>コツ</b>\(k=(k+1)-1\) と書きかえると、階乗が1つ上がる項と、そのままの項に分かれる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> (1) 差の形に直す</div><div class="sb">\[\begin{aligned}&k\cdot k!=\{(k+1)-1\}k!\\[3pt]&=(k+1)!-k!\end{aligned}\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> (1) たす</div><div class="sb"><p>間の項がすべて消える。</p>\[\begin{aligned}&(2!-1!)+(3!-2!)+\cdots+\{(n+1)!-n!\}\\[3pt]&=(n+1)!-1\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> (2) 差の形に直す</div><div class="sb">\[\begin{aligned}&\frac k{(k+1)!}=\frac{(k+1)-1}{(k+1)!}\\[3pt]&=\frac1{k!}-\frac1{(k+1)!}\end{aligned}\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> (2) たす</div><div class="sb">\[\begin{aligned}&\left(\frac1{1!}-\frac1{2!}\right)+\cdots+\left\{\frac1{n!}-\frac1{(n+1)!}\right\}\\[3pt]&=1-\frac1{(n+1)!}\end{aligned}\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&\text{(1) }(n+1)!-1\\[3pt]&\text{(2) }1-\frac1{(n+1)!}\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">\(\displaystyle\sum_{k=1}^n(k^2+1)k!\) を求めよ。</li></ol></div><div class="nav2"><a href="a-B-1-2-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-B-1-2-11.html">← 例題11</a><a class="g" href="c-B-1-2.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\nカイジョーをフクムワ（サのカタチをつくる・ナンカンオオガタ）\nツギのワをモトメヨ。\n1バン、シグマ、ケー、イコール、1からエヌまで、ケーかけるケーのカイジョウ、2バン、シグマ、ケー、イコール、1からエヌまで、かっこ、ケーたす1、のカイジョウ、ブンの、ケー", "h": "ed435f0122"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nカイジョーにはワのコーシキがない。となりどうしでキエルように、エフかっこ、ケーたす1、ひくエフかっこ、ケーのカタチにナオス。\nコツ。\nケー、イコール、かっこ、ケーたす1、ひく1とカキカエルと、カイジョーが1つアガルコーと、そのままのコーにワカレル。", "h": "6916574056"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\n1バン、サのカタチにナオス。\nケーかけるケーのカイジョウ、イコール、かっこ、かっこ、ケーたす1、ひく1、ケーのカイジョウ、イコール、かっこ、ケーたす1、のカイジョウひくケーのカイジョウ", "h": "9322b2fdda"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\n1バン、たす。\nアイダのコーがすべてキエル。\nかっこ、2のカイジョウひく1のカイジョウ、たすかっこ、3のカイジョウひく2のカイジョウ、たす、イカクリカエシ、たすかっこ、かっこ、エヌたす1、のカイジョウひくエヌのカイジョウ、イコール、かっこ、エヌたす1、のカイジョウひく1", "h": "223c1a98ad"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\n2バン、サのカタチにナオス。\nかっこ、ケーたす1、のカイジョウ、ブンの、ケー、イコール、かっこ、ケーたす1、のカイジョウ、ブンの、かっこ、ケーたす1、ひく1、イコール、ケーのカイジョウ、ブンの、1、ひく、かっこ、ケーたす1、のカイジョウ、ブンの、1", "h": "628bbc7cdf"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\n2バン、たす。\nかっこ、1のカイジョウ、ブンの、1、ひく、2のカイジョウ、ブンの、1、たす、イカクリカエシ、たすかっこ、エヌのカイジョウ、ブンの、1、ひく、かっこ、エヌたす1、のカイジョウ、ブンの、1、イコール、1ひく、かっこ、エヌたす1、のカイジョウ、ブンの、1", "h": "86b559eb20"}, {"id": "a", "label": "答案", "text": "トウアンは、1バン、かっこ、エヌたす1、のカイジョウひく1\n2バン、1ひく、かっこ、エヌたす1、のカイジョウ、ブンの、1になります", "h": "cbbe38e137"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nシグマ、ケー、イコール、1からエヌまで、かっこ、ケーの、にじょうたす1、ケーのカイジョウをモトメヨ。", "h": "66fcf3b05c"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

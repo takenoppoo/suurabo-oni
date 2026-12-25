@@ -20,7 +20,7 @@ build(Z,CH,"剰余定理（2次式で割った余り）",o,
 def b2(r1,r2,r3):
     cc=-r1*r2*r3
     ee=sp.expand((x-r1)*(x-r2)*(x-r3)); a_=ee.coeff(x,2); b_=ee.coeff(x,1)
-    A_,B_=sp.symbols('A B'); Pp=x**3+A_*x**2+B_*x+cc
+    A_,B_=sp.symbols('a b'); Pp=x**3+A_*x**2+B_*x+cc
     sol=sp.solve([Pp.subs(x,r1),Pp.subs(x,r2)],[A_,B_],dict=True)[0]; assert sol[A_]==a_ and sol[B_]==b_
     e1=sp.expand(Pp.subs(x,r1)); e2=sp.expand(Pp.subs(x,r2))
     steps=[("因数定理で2つの式を作る","<p>"+I("P(x)")+" が "+I("x%+d"%(-r1))+" で割り切れる "+I(r"\iff P(%d)=0"%r1)+"。同様に "+I("P(%d)=0"%r2)+"。</p>"+D(r"\begin{cases}P(%d)=%d+a\cdot(%d)+b\cdot(%d)+(%d)=0\\ P(%d)=%d+a\cdot(%d)+b\cdot(%d)+(%d)=0\end{cases}"%(r1,r1**3,r1**2,r1,cc,r2,r2**3,r2**2,r2,cc))),

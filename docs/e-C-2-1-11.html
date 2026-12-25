@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 直交する2本の接線の交点の軌跡（難関大型）（2次曲線） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="2次曲線の難問 例題11：直交する2本の接線の交点の軌跡（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-C.html">数学C</a> ＞ <a href="u-C-2-1.html">2次曲線</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">平面上の曲線と複素数平面　直交する2本の接線の交点の軌跡（難関大型）</span></h1><div class="qbox" data-v="q"><p>楕円 \(\dfrac{x^2}4+y^2=1\) に2本の接線をひき、それらが垂直に交わるとき、その交点 \(P\) の軌跡を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>点 \(P(X,Y)\) を通る直線が接する条件は、傾き \(m\) の2次方程式になる。<b>2つの解の積が \(-1\)</b> であることを使う。</p><div class="kotsu"><b>コツ</b>接線の傾きは求めなくてよい。解と係数の関係だけで軌跡が出る。軸に平行な接線は別に調べる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 接線の条件</div><div class="sb"><p>\(y=mx+n\) を代入すると \((1+4m^2)x^2+8mnx+4n^2-4=0\) である。重解をもつ条件を求める。</p>\[\begin{aligned}&16m^2n^2-(1+4m^2)(4n^2-4)=0\\[3pt]&\iff n^2=4m^2+1\end{aligned}\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> \(P\) を通る条件</div><div class="sb"><p>\(n=Y-mX\) を代入し、\(m\) について整理する。</p>\[(X^2-4)m^2-2XYm+Y^2-1=0\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 垂直の条件</div><div class="sb"><p>\(X\neq\pm2\) のとき、2つの解の積が \(-1\) である。</p>\[\frac{Y^2-1}{X^2-4}=-1\iff X^2+Y^2=5\]<p>このとき \(X^2-4\) と \(Y^2-1\) は符号がちがうので、異なる2つの実数解がある。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 軸に平行な接線</div><div class="sb"><p>\(X=\pm2\) のとき、接線 \(x=\pm2\) と垂直な接線は \(y=\pm1\) である。交点 \((\pm2,\pm1)\) も \(X^2+Y^2=5\) をみたす。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\text{円}\ x^2+y^2=5\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">放物線 \(y^2=4x\) に2本の接線をひき、それらが垂直に交わるとき、交点の軌跡を求めよ。</li></ol></div><div class="nav2"><a href="a-C-2-1-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-C-2-1-10.html">← 例題10</a><a class="g" href="e-C-2-1-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nチョッコーするニホンのセッセンのコーテンのキセキ（ナンカンオオガタ）\nダエン、4ブンの、エックスの、にじょう、たすワイの、にじょう、イコール、1にニホンのセッセンをひき、それらがスイチョクにマジワルとき、そのコーテン、ピーのキセキをモトメヨ。", "h": "a73c9d873f"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nテン、ピーかっこ、エックス、ワイをトオルチョクセンがセッスルジョーケンは、カタムキ、エムの2ジホーテイシキになる。2つのカイのセキが、マイナス1であることをツカウ。\nコツ。\nセッセンのカタムキはモトメなくてよい。カイとケイスーのカンケイだけでキセキがデル。ジクにヘイコーなセッセンはベツにシラベル。", "h": "12c237ade9"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nセッセンのジョーケン。\nワイ、イコール、エムエックスたすエヌをダイニューすると、かっこ、1たす4エムの、にじょう、エックスの、にじょうたす8エムエヌエックスたす4エヌの、にじょうひく4、イコール、ゼロである。ジューカイをもつジョーケンをモトメル。\n16エムの、にじょうエヌの、にじょうひくかっこ、1たす4エムの、にじょう、かっこ、4エヌの、にじょうひく4、イコール、ゼロ、どうち、エヌの、にじょう、イコール、4エムの、にじょうたす1", "h": "b149ed8fcd"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nピーをトオルジョーケン。\nエヌ、イコール、ワイひくエムエックスをダイニューし、エムについてセイリする。\nかっこ、エックスの、にじょうひく4、エムの、にじょうひく2エックスワイエムたすワイの、にじょうひく1、イコール、ゼロ", "h": "f577d25145"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nスイチョクのジョーケン。\nエックスノットイコールプラスマイナス2のとき、2つのカイのセキが、マイナス1である。\nエックスの、にじょうひく4、ブンの、ワイの、にじょうひく1、イコール、マイナス1、どうち、エックスの、にじょうたすワイの、にじょう、イコール、5\nこのとき、エックスの、にじょうひく4と、ワイの、にじょうひく1はフゴーがちがうので、コトナル2つのジッスーカイがある。", "h": "1a726ff0db"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nジクにヘイコーなセッセン。\nエックス、イコール、プラスマイナス2のとき、セッセン、エックス、イコール、プラスマイナス2とスイチョクなセッセンは、ワイ、イコール、プラスマイナス1である。コーテン、かっこ、プラスマイナス2プラスマイナス1も、エックスの、にじょうたすワイの、にじょう、イコール、5をみたす。", "h": "4fe2e6ecb6"}, {"id": "a", "label": "答案", "text": "トウアンは、エン、エックスの、にじょうたすワイの、にじょうは、5になります", "h": "aa8dbb0ac3"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nホーブツセン、ワイの、にじょう、イコール、4エックスにニホンのセッセンをひき、それらがスイチョクにマジワルとき、コーテンのキセキをモトメヨ。", "h": "4e88924f94"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

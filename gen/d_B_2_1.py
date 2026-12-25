@@ -3,6 +3,7 @@ from bh import *
 from math import comb
 Z=U_(); CH=[]
 R=sp.Rational
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def tab(xs,ps):
     r1="<th>"+I("X")+"</th>"+"".join("<td>"+I(L(v))+"</td>" for v in xs)+"<td>"+"計"+"</td>"
     r2="<th>"+I("P")+"</th>"+"".join("<td>"+I(L(v))+"</td>" for v in ps)+"<td>"+I("1")+"</td>"
@@ -25,7 +26,7 @@ build(Z,CH,"確率分布と期待値・分散",o,r"<p>$\sum p_i=1$、$E(X)=\sum 
 # 例題2 1次変換
 def b2(m,v,a,b):
     m=R(m); v=R(v); EY=a*m+b; VY=a**2*v; EX2=v+m**2
-    st=[("$E(X^2)$","<p>"+I(r"V(X)=E(X^2)-\{E(X)\}^2")+" より</p>"+D(r"E(X^2)=V(X)+\{E(X)\}^2=%s+%s^2=%s"%(L(v),L(m),L(EX2)))),
+    st=[("$E(X^2)$","<p>"+I(r"V(X)=E(X^2)-\{E(X)\}^2")+" より</p>"+D(r"E(X^2)=V(X)+\{E(X)\}^2=%s+%s^2=%s"%(L(v),NP(m),L(EX2)))),
         ("$E(aX+b)$","<p>"+I(r"E(aX+b)=aE(X)+b")+"。</p>"+D(r"E(Y)=%s\times%s%s=%s"%(P(a),L(m),("+"+L(b) if b>0 else L(b)),L(EY)))),
         ("$V(aX+b)$","<p>"+I(r"V(aX+b)=a^2V(X)")+"（$b$ は分散に影響しない）。</p>"+D(r"V(Y)=%s^2\times%s=%s"%(P(a),L(v),L(VY)))),
         ("標準偏差",D(r"\sigma(Y)=|%s|\,\sigma(X)=%s\times%s=%s"%(L(a),L(abs(a)),sig(v),L(abs(a)*sp.sqrt(v)))))]

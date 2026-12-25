@@ -5,6 +5,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib import *
 from curriculum import SUBJECTS
+import nanmon
 SITE_URL="https://takenoppoo.github.io/suurabo-oni"
 EMAIL="suugakuworakuni@gmail.com"
 OWNER_TEXT="数学教師を目指して勉強している大学生が運営しています。"
@@ -18,7 +19,7 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)
     xn="x"+os.path.basename(f)[1:-3]
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),xn+".py")):
         X=importlib.import_module(xn).XU; U['examples']=U['examples']+X['examples']; U['chapter_end']=U['chapter_end']+X['chapter_end']
-    U['uid']=f"{U['subject']}-{U['ci']+1}-{U['ui']+1}"; UNITS[(U['subject'],U['ci'],U['ui'])]=U
+    U['uid']=f"{U['subject']}-{U['ci']+1}-{U['ui']+1}"; U['examples']=U['examples']+[nanmon.example(e) for e in nanmon.load(U['uid'])]; UNITS[(U['subject'],U['ci'],U['ui'])]=U
 def sname(sid): return [S['name'] for S in SUBJECTS if S['id']==sid][0]
 
 import hashlib as _hl

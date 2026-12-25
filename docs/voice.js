@@ -53,11 +53,20 @@ function loadManifest(k){
   if(manifests[k])return Promise.resolve(manifests[k]);
   return fetch(VOICES[k].dir+'/manifest.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(m){manifests[k]=m;return m});
 }
+/* 例題以外の音声は、1GBをこえないように suurabo-oni-voice1〜3 に分けてある（分け方は gen_voice.py の part と同じ） */
+var SIDE=3;
+function sideDir(k,h){return '/suurabo-oni-voice'+(parseInt(h.slice(0,4),16)%SIDE+1)+'/'+VOICES[k].dir}
+function loadSide(d){
+  if(manifests[d])return Promise.resolve(manifests[d]);
+  return fetch(d+'/manifest.json').then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}).then(function(m){manifests[d]=m;return m});
+}
 /* 選んだ声のファイルだけを探す（別の声には切りかえない。なければVOICEVOX本体かブラウザの音声） */
 function findFile(p){
   var mine=cfg.voice;
   return loadManifest(mine).then(function(m){
-    return m[p.h]?{v:mine,url:VOICES[mine].dir+'/'+m[p.h]}:null;
+    if(m[p.h])return {v:mine,url:VOICES[mine].dir+'/'+m[p.h]};
+    var d=sideDir(mine,p.h);
+    return loadSide(d).then(function(n){return n[p.h]?{v:mine,url:d+'/'+n[p.h]}:null});
   });
 }
 function vvCheck(){

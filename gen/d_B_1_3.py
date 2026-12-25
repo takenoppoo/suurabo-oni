@@ -49,6 +49,10 @@ V=[(3,1,2,1),(2,1,3,2),(3,2,5,4),(2,6,5,1),(5,2,3,3)]
 o=[b3(*v) for v in V]
 build(Z,CH,"指数つき a(n+1)=p·a(n)+q·r^n 型",o,r"<p>両辺を $r^{n+1}$ でわり、$c_n=\dfrac{a_n}{r^n}$ とおくと $c_{n+1}=\dfrac pr c_n+\dfrac qr$。前の型（$a_{n+1}=pa_n+q$）に帰着して解き、$a_n=r^nc_n$ にもどす。</p>","$r^n$ という「ものさし」でわって、単位をそろえてから解く。",3)
 # 例題4 3項間
+def GP(c,r_):
+    """初項 c、公比 r_ の等比数列の一般項（公比1なら定数）"""
+    if r_==1: return L(c)
+    return ("" if c==1 else "-" if c==-1 else L(c)+r"\cdot")+(P(r_) if r_<0 else L(r_))+"^{n-1}"
 def b4(al,be,a1,a2):
     g=sp.expand((( a2-al*a1)*sp.Integer(be)**(n-1)-(a2-be*a1)*sp.Integer(al)**(n-1))/R(be-al))
     s=[R(a1),R(a2)]
@@ -56,8 +60,8 @@ def b4(al,be,a1,a2):
     assert all(g.subs(n,i+1)==s[i] for i in range(10))
     S_=al+be; Pr=al*be
     st=[("2通りに変形する","<p>"+I(r"x^2=%sx%s"%(L(S_),("+"+L(-Pr) if -Pr>0 else L(-Pr))))+" の解は "+I(r"x=%s,\ %s"%(L(al),L(be)))+"。</p>"+D(r"a_{n+2}-%s a_{n+1}=%s\left(a_{n+1}-%s a_n\right)"%(P(al),L(be),P(al)))+D(r"a_{n+2}-%s a_{n+1}=%s\left(a_{n+1}-%s a_n\right)"%(P(be),L(al),P(be)))),
-        ("等比数列として一般項を出す","<p>"+I(r"a_2-%sa_1=%s,\ \ a_2-%sa_1=%s"%(P(al),L(a2-al*a1),P(be),L(a2-be*a1)))+" より</p>"+D(r"a_{n+1}-%s a_n=%s\cdot%s^{n-1}\quad\cdots\text{①}"%(P(al),L(a2-al*a1),P(be)))+D(r"a_{n+1}-%s a_n=%s\cdot%s^{n-1}\quad\cdots\text{②}"%(P(be),L(a2-be*a1),P(al)))),
-        ("①−② で $a_{n+1}$ を消す",D(r"%s a_n=%s\cdot%s^{n-1}-%s\cdot%s^{n-1}"%(P(be-al),L(a2-al*a1),P(be),P(a2-be*a1),P(al)))+D(r"a_n=%s"%L(g)))]
+        ("等比数列として一般項を出す","<p>"+I(r"a_2-%sa_1=%s,\ \ a_2-%sa_1=%s"%(P(al),L(a2-al*a1),P(be),L(a2-be*a1)))+" より</p>"+D(r"a_{n+1}-%s a_n=%s\quad\cdots\text{①}"%(P(al),GP(a2-al*a1,be)))+D(r"a_{n+1}-%s a_n=%s\quad\cdots\text{②}"%(P(be),GP(a2-be*a1,al)))),
+        ("①−② で $a_{n+1}$ を消す",D(r"%s a_n=%s-%s"%(L(be-al),GP(a2-al*a1,be),(lambda g:"("+g+")" if g[0]=="-" else g)(GP(a2-be*a1,al))))+D(r"a_n=%s"%L(g)))]
     pb=(r"$a_1=%d,\ a_2=%d,\ \ a_{n+2}=%s a_{n+1}%s a_n$ で定められる数列の一般項を求めよ。"%(a1,a2,L(S_),("-"+L(Pr) if Pr>0 else "+"+L(-Pr))))
     return pb.replace("=1 a_","=a_").replace("+1 a_","+a_").replace("-1 a_","-a_"),st,r"a_n=%s"%L(g)
 V=[(1,3,1,2),(2,3,1,4),(1,4,2,3),(2,5,1,3),(-1,2,1,3)]

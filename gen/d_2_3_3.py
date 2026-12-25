@@ -131,7 +131,7 @@ def b4(a_,b_,c_):
     cand=[(y.subs(t,-1),-1),(y.subs(t,1),1)]+([(vy,vx)] if -1<=vx<=1 else [])
     mx=max(cand,key=lambda z:z[0]); mn=min(cand,key=lambda z:z[0])
     comp=-a_*(t-vx)**2+vy; assert sp.expand(comp-y)==0
-    steps=[("$\\sin\\theta=t$ とおいて1文字にする","<p>"+I(r"\cos^2\theta=1-\sin^2\theta")+"、"+I(r"-1\leqq t\leqq1")+"。</p>"+D(r"y=%s\left(1-t^2\right)%s%s=%s"%(L(a_),("+"+L(b_)+"t" if b_>0 else L(b_)+"t"),("+"+L(c_) if c_>0 else L(c_)),L(y)))),
+    steps=[("$\\sin\\theta=t$ とおいて1文字にする","<p>"+I(r"\cos^2\theta=1-\sin^2\theta")+"、"+I(r"-1\leqq t\leqq1")+"。</p>"+D(r"y=%s\left(1-t^2\right)%s%s=%s"%(L(a_),("+"+L(b_)+"t" if b_>0 else L(b_)+"t"),("+"+L(c_) if c_>0 else L(c_) if c_<0 else ""),L(y)))),
            ("平方完成する",D(r"y=%s"%(L(comp)))),
            ("$-1\\leqq t\\leqq1$ での最大・最小","<p>頂点 "+I(r"t=%s"%L(vx))+(" は範囲の内側。" if -1<=vx<=1 else " は範囲の外側。")+" 両端と頂点の値を比べる。</p>"+D(r",\quad ".join(r"t=%s:\ y=%s"%(L(tt),L(vv)) for vv,tt in cand))),
            ("答え","<p>最大値 "+I(L(mx[0]))+"（"+I(r"\sin\theta=%s"%L(mx[1]))+"）、最小値 "+I(L(mn[0]))+"（"+I(r"\sin\theta=%s"%L(mn[1]))+"）。</p>")]

@@ -266,9 +266,16 @@ $('add').onclick=function(){openD(null)};
 $('avg').onchange=$('goal').onchange=chart;$('last3').onchange=draw;
 Array.prototype.forEach.call(document.querySelectorAll('#view button'),function(b){b.onclick=function(){view=b.dataset.v;mode=view==='mock'?'dev':'rate';Array.prototype.forEach.call(document.querySelectorAll('#view button'),function(x){x.classList.toggle('on',x===b)});draw()}});
 function setCal(arr){CAL=(arr||[]).filter(function(e){return e&&e.date&&e.type<3&&e.type>=0}).map(function(e){return{id:'c'+e.id,d:e.date,t:CT[e.type],title:e.title,rng:e.rng||[],ty:e.type,tg:e.tg||0}})}
-load(function(){draw();call('/events/list').then(function(j){var a=(j.rows||[]).map(function(r){var d=r.data;return{id:d.cid||r.id,date:d.date,type:d.type,title:d.title,rng:d.rng,tg:d.tg}});
+function reload(){load(function(){draw();call('/events/list').then(function(j){var a=(j.rows||[]).map(function(r){var d=r.data;return{id:d.cid||r.id,date:d.date,type:d.type,title:d.title,rng:d.rng,tg:d.tg}});
  var sv={};a.forEach(function(e){sv[e.id]=1});JSON.parse(localStorage.getItem('suulab_cal')||'[]').forEach(function(e){if(e&&!e.sid&&!sv[e.id])a.push(e)});
- setCal(a);draw()}).catch(function(){})});var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(chart,120)});
+ setCal(a);draw()}).catch(function(){})})}
+reload();
+// 開きっぱなしの画面にもどったとき、もう片方のサイトや別の端末で入れた分を読みなおす
+var lastLoad=Date.now();
+function back(){if(!document.body.contains(dlg)){document.removeEventListener('visibilitychange',back);window.removeEventListener('focus',back);return}
+ if(document.hidden||dlg.open||Date.now()-lastLoad<3000)return;lastLoad=Date.now();say('');reload()}
+document.addEventListener('visibilitychange',back);window.addEventListener('focus',back);
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(chart,120)});
 })();
 
 </script>

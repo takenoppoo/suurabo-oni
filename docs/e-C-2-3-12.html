@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 正n角形の頂点を結ぶ線分の長さの積（難関大型）（複素数平面） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="複素数平面の難問 例題12：正n角形の頂点を結ぶ線分の長さの積（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-C.html">数学C</a> ＞ <a href="u-C-2-3.html">複素数平面</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">平面上の曲線と複素数平面　正n角形の頂点を結ぶ線分の長さの積（難関大型）</span></h1><div class="qbox" data-v="q"><p>半径 \(1\) の円に内接する正 \(n\) 角形（\(n\geqq3\)）の頂点を \(A_0,A_1,\cdots,A_{n-1}\) とする。\(A_0A_1\cdot A_0A_2\cdots A_0A_{n-1}=n\) を証明せよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>長さを三角関数で表すと、積が計算できない。頂点を<b>\(z^n=1\) の解</b>とみて、因数分解の式に \(z=1\) を代入する。</p><div class="kotsu"><b>コツ</b>2点の距離は、複素数の差の絶対値である。絶対値の積は、積の絶対値になる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 複素数で表す</div><div class="sb"><p>\(\alpha=\cos\frac{2\pi}n+i\sin\frac{2\pi}n\) とし、\(A_k\) を表す複素数を \(\alpha^k\) とする。\(A_0\) は \(1\) である。</p>\[A_0A_k=|1-\alpha^k|\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 因数分解する</div><div class="sb"><p>\(1,\alpha,\alpha^2,\cdots,\alpha^{n-1}\) は \(z^n=1\) の異なる \(n\) 個の解である。</p>\[\begin{aligned}&z^n-1\\[3pt]&=(z-1)(z-\alpha)(z-\alpha^2)\cdots(z-\alpha^{n-1})\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> \(z-1\) でわる</div><div class="sb"><p>左辺は \((z-1)(z^{n-1}+z^{n-2}+\cdots+z+1)\) とも因数分解できる。</p>\[\begin{aligned}&z^{n-1}+\cdots+z+1\\[3pt]&=(z-\alpha)(z-\alpha^2)\cdots(z-\alpha^{n-1})\end{aligned}\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> \(z=1\) を代入する</div><div class="sb"><p>左辺は \(1\) が \(n\) 個なので \(n\) である。</p>\[n=(1-\alpha)(1-\alpha^2)\cdots(1-\alpha^{n-1})\]<p>両辺の絶対値をとると、証明する式になる。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[A_0A_1\cdot A_0A_2\cdots A_0A_{n-1}=n\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">\(\alpha=\cos\dfrac{2\pi}7+i\sin\dfrac{2\pi}7\) のとき、\(\alpha+\alpha^2+\alpha^4\) の値を求めよ。</li></ol></div><div class="nav2"><a href="a-C-2-3-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-C-2-3-11.html">← 例題11</a><a class="g" href="c-C-2-3.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\nセイエヌカッケイのチョーテンをムスブセンブンのナガサのセキ（ナンカンオオガタ）\nハンケイ、1のエンにナイセツするセイ、エヌ、カッケイ（エヌが、3イジョー）のチョーテンを、エーゼロ、エー1、イカクリカエシ、エー、ソエジ、エヌひく1とする。エーゼロエー1かけるエーゼロエー2、イカクリカエシ、エーゼロエー、ソエジ、エヌひく1、イコール、エヌをショーメイせよ。", "h": "16389a5486"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nナガサをサンカクカンスーでアラワスと、セキがケイサンできない。チョーテンを、ゼットの、エヌじょう、イコール、1のカイとみて、インスーブンカイのシキに、ゼット、イコール、1をダイニューする。\nコツ。\n2テンのキョリは、フクソスーのサのゼッタイチである。ゼッタイチのセキは、セキのゼッタイチになる。", "h": "b7c5af9891"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nフクソスーでアラワス。\nアルファ、イコール、コサインエヌブンの、2パイ、たすアイサインエヌブンの、2パイとし、エーケーをアラワスフクソスーを、アルファの、ケーじょうとする。エーゼロは、1である。\nエーゼロエーケー、イコール、ぜったいち、1ひくアルファの、ケーじょう、ぜったいち", "h": "0efa9ef6d0"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nインスーブンカイする。\n1、アルファ、アルファの、にじょう、イカクリカエシ、アルファの、エヌひく1、じょうは、ゼットの、エヌじょう、イコール、1のコトナル、エヌ、コのカイである。\nゼットの、エヌじょうひく1、イコール、かっこ、ゼットひく1、かっこ、ゼットひくアルファ、かっこ、ゼットひくアルファの、にじょう、イカクリカエシ、かっこ、ゼットひくアルファの、エヌひく1、じょう", "h": "7701504e81"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nゼットひく1でわる。\nサヘンは、かっこ、ゼットひく1、かっこ、ゼットの、エヌひく1、じょうたすゼットの、エヌひく2、じょうたす、イカクリカエシ、たすゼットたす1ともインスーブンカイできる。\nゼットの、エヌひく1、じょうたす、イカクリカエシ、たすゼットたす1、イコール、かっこ、ゼットひくアルファ、かっこ、ゼットひくアルファの、にじょう、イカクリカエシ、かっこ、ゼットひくアルファの、エヌひく1、じょう", "h": "0a9ba4329d"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nゼット、イコール、1をダイニューする。\nサヘンは、1が、エヌ、コなので、エヌである。\nエヌ、イコール、かっこ、1ひくアルファ、かっこ、1ひくアルファの、にじょう、イカクリカエシ、かっこ、1ひくアルファの、エヌひく1、じょう\nリョーヘンのゼッタイチをとると、ショーメイするシキになる。", "h": "e5b836edf1"}, {"id": "a", "label": "答案", "text": "トウアンは、エーゼロエー1かけるエーゼロエー2、イカクリカエシ、エーゼロエー、ソエジ、エヌひく1は、エヌになります", "h": "9d94ff7fcb"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nアルファ、イコール、コサイン7ブンの、2パイ、たすアイサイン7ブンの、2パイのとき、アルファたすアルファの、にじょうたすアルファの、よんじょうのアタイをモトメヨ。", "h": "782e1d2fc7"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

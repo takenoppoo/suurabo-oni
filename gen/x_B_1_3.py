@@ -14,8 +14,10 @@ def b6(a1,p,q,r):
     seq=[a1]
     for j in range(1,8): seq.append(p*seq[-1]+q*j+r)
     assert all(an.subs(n,j+1)==seq[j] for j in range(8))
+    sg=lambda v,t="": "" if v==0 else ("+" if v>0 else "-")+(t if t and abs(v)==1 else L(abs(v))+t)
+    AB=lambda t: sg(A,t)+sg(B)
     st=[("特殊解を探す","<p>"+I("a_n+An+B")+" の形に直す：</p>"+D(r"a_{n+1}+A(n+1)+B=%d\{a_n+An+B\}"%p)+"<p>係数比較で "+I("A=%s,\\ B=%s"%(L(A),L(B)))+"。</p>"),
-        ("等比数列","<p>"+D(r"a_{n+1}%+s(n+1)%+s=%d\left(a_n%+s\,n%+s\right)"%(L(A) if A!=1 else "1",L(B),p,L(A),L(B))).replace("+s","+")+"<p>初項 "+I("a_1+A+B=%s"%L(c1))+"、公比 "+I(str(p))+"。</p>"),
+        ("等比数列","<p>"+D(r"a_{n+1}%s=%d\left(a_n%s\right)"%(AB("(n+1)"),p,AB("n")))+"<p>初項 "+I("a_1+A+B=%s"%L(c1))+"、公比 "+I(str(p))+"。</p>"),
         ("一般項",D(r"a_n=%s\cdot%d^{n-1}%s"%(L(c1),p,L(-A*n-B) if (-A*n-B)!=0 else "")))]
     return r"$a_1=%d,\ a_{n+1}=%da_n%+dn%+d$ で定まる数列の一般項を求めよ。"%(a1,p,q,r),st,r"a_n=%s"%L(an)
 o=[b6(*v) for v in [(1,2,1,0),(2,3,2,1),(0,2,3,-1),(1,3,-2,2),(3,2,-1,4)]]

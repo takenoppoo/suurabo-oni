@@ -30,7 +30,7 @@ def b3(p,q,r_,s):
     sq=sp.sqrt(p)
     st=[("$\\infty-\\infty$ の形","<p>有理化する。</p>"),
         ("有理化",D(r"\sqrt{%s}-\sqrt{%s}=\dfrac{%s}{\sqrt{%s}+\sqrt{%s}}"%(L(p*xx**2+q*xx),L(p*xx**2+r_*xx),L((q-r_)*xx),L(p*xx**2+q*xx),L(p*xx**2+r_*xx)))),
-        ("$x$ でわって $x\\to\\infty$",D(r"=\dfrac{%s}{\sqrt{%s+\frac{%s}{x}}+\sqrt{%s+\frac{%s}{x}}}\to\dfrac{%s}{2%s}=%s"%(L(q-r_),L(p),L(q),L(p),L(r_),L(q-r_),L(sq) if p!=1 else "",L(ans))))]
+        ("$x$ でわって $x\\to\\infty$",D(r"=\dfrac{%s}{\sqrt{%s+\frac{%s}{x}}+\sqrt{%s}}\to\dfrac{%s}{2%s}=%s"%(L(q-r_),L(p),L(q),r"%s+\frac{%s}{x}"%(L(p),L(r_)) if r_ else L(p),L(q-r_),r"\cdot"+L(sq) if p!=1 else "",L(ans))))]
     return r"次の極限値を求めよ。 $$\lim_{x\to\infty}\left(\sqrt{%s}-\sqrt{%s}\right)$$"%(L(p*xx**2+q*xx),L(p*xx**2+r_*xx)),st,L(ans)
 V=[(1,6,2,0),(4,8,0,0),(1,3,-1,0),(9,6,-6,0),(1,5,1,0)]
 o=[b3(*v) for v in V]
@@ -40,7 +40,7 @@ def b4(a,b):
     ans=R(a,b); assert lm(sp.sin(a*xx)/(b*xx),0)==ans
     st=[("公式を使う形にする","<p>"+I(r"\lim_{\theta\to0}\dfrac{\sin\theta}{\theta}=1")+"。"+I(r"\sin %sx"%L(a))+" の中身 "+I(r"%sx"%L(a))+" を分母にそろえる。</p>"),
         ("変形",D(r"\dfrac{\sin %sx}{%sx}=\dfrac{\sin %sx}{%sx}\cdot\dfrac{%s}{%s}"%(L(a),L(b),L(a),L(a),L(a),L(b)))),
-        ("極限",D(r"\lim_{x\to0}\dfrac{\sin %sx}{%sx}=1\cdot\dfrac{%s}{%s}=%s"%(L(a),L(a),L(a),L(b),L(ans))))]
+        ("極限",D(r"\lim_{x\to0}\dfrac{\sin %sx}{%sx}=\lim_{x\to0}\left(\dfrac{\sin %sx}{%sx}\cdot\dfrac{%s}{%s}\right)=1\times\dfrac{%s}{%s}=%s"%(L(a),L(b),L(a),L(a),L(a),L(b),L(a),L(b),L(ans))))]
     return r"次の極限値を求めよ。 $$\lim_{x\to0}\dfrac{\sin %sx}{%sx}$$"%(L(a),L(b)),st,L(ans)
 V=[(3,2),(5,4),(7,3),(2,5),(4,9)]
 o=[b4(*v) for v in V]

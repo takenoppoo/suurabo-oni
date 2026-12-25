@@ -15,7 +15,8 @@ def steps_sum(t,Rn,sumtex,eqtex):
 SUMS=[(2*k-1,n**2),(k*(k+1),n*(n+1)*(n+2)/3),(k*2**(k-1),(n-1)*2**n+1),(1/(k*(k+1)),n/(n+1)),(k**3,n**2*(n+1)**2/4)]
 def b1(i):
     t,Rn=SUMS[i]; tj=t.subs(k,j); sumtex=L(tj)
-    return r"次の等式が、すべての自然数 $n$ で成り立つことを数学的帰納法で証明せよ。 $$\sum_{k=1}^{n}%s=%s$$"%(L(t),L(sp.factor(Rn))),steps_sum(t,Rn,"\\left("+L(tj)+"\\right)",""),DONE
+    par=lambda e: r"\left(%s\right)"%L(e) if e.is_Add else L(e)
+    return r"次の等式が、すべての自然数 $n$ で成り立つことを数学的帰納法で証明せよ。 $$\sum_{k=1}^{n}%s=%s$$"%(par(t),L(sp.factor(Rn))),steps_sum(t,Rn,"\\left("+L(tj)+"\\right)",""),DONE
 o=[b1(i) for i in range(5)]
 build(Z,CH,"和の等式の証明",o,r"<p>数学的帰納法：[1] $n=1$ で成り立つ。[2] $n=k$ で成り立つと仮定して $n=k+1$ でも成り立つ。→ すべての自然数で成り立つ。和の等式では <b>(左辺の $n=k$ の和)＋(第 $k+1$ 項)</b> に仮定を代入して、右辺の $n=k+1$ の形になることを示す。</p>","ドミノ倒し。最初の1枚が倒れ（[1]）、$k$ 枚目が倒れれば次も倒れる（[2]）なら、全部倒れる。",1)
 # 例題2 倍数

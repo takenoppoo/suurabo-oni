@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 3つの対称な式の連立方程式（難関大型）（剰余定理・因数定理・高次方程式） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="剰余定理・因数定理・高次方程式の難問 例題12：3つの対称な式の連立方程式（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-2.html">数学II</a> ＞ <a href="u-2-1-5.html">剰余定理・因数定理・高次方程式</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">いろいろな式　3つの対称な式の連立方程式（難関大型）</span></h1><div class="qbox" data-v="q"><p>次の連立方程式をみたす \(x,y,z\) の組は、\(x\leqq y\leqq z\) のとき1組だけである。それを求めよ。\[x+y+z=2,\quad x^2+y^2+z^2=14,\quad x^3+y^3+z^3=20\]</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>文字を消していくと次数が高くなる。<b>3つの数を解にもつ3次方程式</b>をつくる。</p><div class="kotsu"><b>コツ</b>必要なのは \(x+y+z\)、\(xy+yz+zx\)、\(xyz\) の3つだけである。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 2つずつの積の和</div><div class="sb">\[\begin{aligned}&2(xy+yz+zx)=(x+y+z)^2-(x^2+y^2+z^2)\\[3pt]&=4-14=-10\end{aligned}\]<p>よって \(xy+yz+zx=-5\) である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 3つの積</div><div class="sb">\[\begin{aligned}&x^3+y^3+z^3-3xyz\\[3pt]&=(x+y+z)\{x^2+y^2+z^2-(xy+yz+zx)\}\end{aligned}\]\[\begin{aligned}&20-3xyz=2(14+5)=38\\[3pt]&\iff xyz=-6\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 3次方程式をつくる</div><div class="sb"><p>\(x,y,z\) は次の方程式の3つの解である。</p>\[\begin{aligned}&t^3-2t^2-5t+6=0\\[3pt]&\iff(t-1)(t+2)(t-3)=0\end{aligned}\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 大小の順に並べる</div><div class="sb"><p>\(t=-2,1,3\) となる。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[(x,y,z)=(-2,\ 1,\ 3)\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">\(x+y+z=2\)、\(x^2+y^2+z^2=6\)、\(x^3+y^3+z^3=8\)、\(x\leqq y\leqq z\) をみたす \(x,y,z\) を求めよ。</li></ol></div><div class="nav2"><a href="a-2-1-5-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-2-1-5-11.html">← 例題11</a><a class="g" href="c-2-1-5.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\n3つのタイショーなシキのレンリツホーテイシキ（ナンカンオオガタ）\nツギのレンリツホーテイシキをみたす、エックス、ワイ、ゼットのクミは、ワイが、エックスイジョー、ゼットイカのときヒトクミだけである。それをモトメヨ。\nエックスたすワイたすゼット、イコール、2、エックスの、にじょうたすワイの、にじょうたすゼットの、にじょう、イコール、14、エックスの、さんじょうたすワイの、さんじょうたすゼットの、さんじょう、イコール、20", "h": "486efdaf29"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nモジをケシていくとジスーがタカクなる。3つのカズをカイにもつ3ジホーテイシキをつくる。\nコツ。\nヒツヨーなのは、エックスたすワイたすゼット、エックスワイたすワイゼットたすゼットエックス、エックスワイゼットの3つだけである。", "h": "8aaa8f5fee"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\n2つずつのセキのワ。\n2かっこ、エックスワイたすワイゼットたすゼットエックス、イコール、かっこ、エックスたすワイたすゼット、の、にじょうひくかっこ、エックスの、にじょうたすワイの、にじょうたすゼットの、にじょう、イコール、4ひく14、イコール、マイナス10\nよって、エックスワイたすワイゼットたすゼットエックス、イコール、マイナス5である。", "h": "23f5100d8e"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\n3つのセキ。\nエックスの、さんじょうたすワイの、さんじょうたすゼットの、さんじょうひく3エックスワイゼット、イコール、かっこ、エックスたすワイたすゼット、かっこ、エックスの、にじょうたすワイの、にじょうたすゼットの、にじょうひくかっこ、エックスワイたすワイゼットたすゼットエックス\n20ひく3エックスワイゼット、イコール、2かっこ、14たす5、イコール、38、どうち、エックスワイゼット、イコール、マイナス6", "h": "4d2bb679a2"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\n3ジホーテイシキをつくる。\nエックス、ワイ、ゼットはツギのホーテイシキの3つのカイである。\nティーの、さんじょうひく2ティーの、にじょうひく5ティーたす6、イコール、ゼロ、どうち、かっこ、ティーひく1、かっこ、ティーたす2、かっこ、ティーひく3、イコール、ゼロ", "h": "b444b50700"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nダイショーのジュンにナラベル。\nティー、イコール、マイナス2、1、3となる。", "h": "91d924dcfe"}, {"id": "a", "label": "答案", "text": "トウアンは、かっこ、エックス、ワイ、ゼットは、かっこ、マイナス2、1、3になります", "h": "5ad106f48e"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nエックスたすワイたすゼット、イコール、2、エックスの、にじょうたすワイの、にじょうたすゼットの、にじょう、イコール、6、エックスの、さんじょうたすワイの、さんじょうたすゼットの、さんじょう、イコール、8、ワイが、エックスイジョー、ゼットイカをみたす、エックス、ワイ、ゼットをモトメヨ。", "h": "26ac5d72df"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 ななめの直線のまわりの回転体（難関大型）（定積分と面積・体積） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="定積分と面積・体積の難問 例題12：ななめの直線のまわりの回転体（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-3.html">数学III</a> ＞ <a href="u-3-3-2.html">定積分と面積・体積</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">積分法　ななめの直線のまわりの回転体（難関大型）</span></h1><div class="qbox" data-v="q"><p>放物線 \(y=x^2\) と直線 \(y=x\) で囲まれた部分を、直線 \(y=x\) のまわりに1回転してできる立体の体積を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>回転の軸が座標軸ではない。<b>軸に垂直に切った円の半径 \(h\) と、軸にそった長さ \(s\)</b> を、どちらも \(x\) で表す。</p><div class="kotsu"><b>コツ</b>\(V=\pi\int h^2ds\) の形をつくり、\(ds\) を \(dx\) に直す。\(dx\) のまま積分するとまちがいになる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 円の半径</div><div class="sb"><p>放物線上の点 \(P(x,x^2)\)（\(0\leqq x\leqq1\)）から直線 \(y=x\) にひいた垂線の足を \(H\) とする。</p>\[h=PH=\frac{x-x^2}{\sqrt2}\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 軸にそった長さ</div><div class="sb"><p>直線 \(PH\) の傾きは \(-1\) なので、\(H\) の \(x\) 座標は \(\frac{x+x^2}2\) である。原点を \(O\) とする。</p>\[s=OH=\sqrt2\cdot\frac{x+x^2}2=\frac{x+x^2}{\sqrt2}\]<p>\(x\) が \(0\) から \(1\) まで動くと、\(s\) は \(0\) から \(\sqrt2\) まで増加する。</p></div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 積分をつくる</div><div class="sb"><p>\(ds=\frac{1+2x}{\sqrt2}dx\) である。</p>\[\begin{aligned}&V=\pi\int_0^{\sqrt2}h^2ds\\[3pt]&=\frac\pi{2\sqrt2}\int_0^1(x-x^2)^2(1+2x)dx\end{aligned}\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 計算する</div><div class="sb">\[\int_0^1(x^2-3x^4+2x^5)dx=\frac13-\frac35+\frac13=\frac1{15}\]\[V=\frac\pi{2\sqrt2}\cdot\frac1{15}=\frac{\sqrt2}{60}\pi\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\frac{\sqrt2}{60}\pi\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">空間で、\(x^2+y^2\leqq1\) をみたす円柱と \(y^2+z^2\leqq1\) をみたす円柱の共通部分の体積を求めよ。</li></ol></div><div class="nav2"><a href="a-3-3-2-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-3-3-2-11.html">← 例題11</a><a class="g" href="c-3-3-2.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\nななめのチョクセンのまわりのカイテンタイ（ナンカンオオガタ）\nホーブツセン、ワイ、イコール、エックスの、にじょうとチョクセン、ワイ、イコール、エックスでカコマレたブブンを、チョクセン、ワイ、イコール、エックスのまわりに1カイテンしてできるリッタイのタイセキをモトメヨ。", "h": "9ae48abd36"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nカイテンのジクがザヒョージクではない。ジクにスイチョクにキッたエンのハンケイ、エイチと、ジクにそったナガサ、エスを、どちらも、エックスでアラワス。\nコツ。\nブイ、イコール、パイインテグラル、エイチの、にじょう、ディーエスのカタチをつくり、ディーエスを、ディーエックスにナオス。ディーエックスのままセキブンするとまちがいになる。", "h": "f1377d19e9"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nエンのハンケイ。\nホーブツセンジョーのテン、ピーかっこ、エックス、エックスの、にじょう、（エックスが、ゼロイジョー、1イカ）からチョクセン、ワイ、イコール、エックスにひいたスイセンのアシを、エイチとする。\nエイチ、イコール、ピーエイチ、イコール、ルート2、ブンの、エックスひくエックスの、にじょう", "h": "5fe6b268d8"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nジクにそったナガサ。\nチョクセン、ピーエイチのカタムキは、マイナス1、なので、エイチの、エックス、ザヒョーは、2ブンの、エックスたすエックスの、にじょうである。ゲンテンを、オーとする。\nエス、イコール、オーエイチ、イコール、ルート2かける2ブンの、エックスたすエックスの、にじょう、イコール、ルート2、ブンの、エックスたすエックスの、にじょう\nエックスが、ゼロ、から、1、までウゴクと、エスは、ゼロ、から、ルート2、までゾーカする。", "h": "6dde03dd98"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nセキブンをつくる。\nディーエス、イコール、ルート2、ブンの、1たす2エックス、ディーエックスである。\nブイ、イコール、パイインテグラル、ゼロからルート2まで、エイチの、にじょう、ディーエス、イコール、2ルート2、ブンの、パイ、インテグラル、ゼロから1まで、かっこ、エックスひくエックスの、にじょう、の、にじょうかっこ、1たす2エックス、ディーエックス", "h": "36edcd0cbc"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nケイサンする。\nインテグラル、ゼロから1まで、かっこ、エックスの、にじょうひく3エックスの、よんじょうたす2エックスの、ごじょう、ディーエックス、イコール、3ブンの1ひく5ブンの3たす3ブンの1、イコール、15ブンの1\nブイ、イコール、2ルート2、ブンの、パイ、かける15ブンの1、イコール、60ブンの、ルート2、パイ", "h": "91e264a2db"}, {"id": "a", "label": "答案", "text": "トウアンは、60ブンの、ルート2、パイになります", "h": "2f6e6d9a0a"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nクーカンで、エックスの、にじょうたすワイの、にじょうが、1イカをみたすエンチューと、ワイの、にじょうたすゼットの、にじょうが、1イカをみたすエンチューのキョーツーブブンのタイセキをモトメヨ。", "h": "eb48412984"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

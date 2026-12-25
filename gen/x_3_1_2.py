@@ -9,8 +9,8 @@ def b6(d):
     S=sp.summation(R(1,1)/(k*(k+d)),(k,1,sp.oo)); assert S==sp.harmonic(d)/d
     Hd="+".join(r"\dfrac1{%d}"%i for i in range(1,d+1)); Td="+".join(r"\dfrac1{n+%d}"%i for i in range(1,d+1)); cf=co(R(1,d))
     st=[("部分分数に分ける","<p>"+I(r"\dfrac1k-\dfrac1{k+%d}=\dfrac{(k+%d)-k}{k(k+%d)}=\dfrac{%d}{k(k+%d)}"%(d,d,d,d,d))+" だから、</p>"+D(r"\dfrac1{k(k+%d)}=%s\left(\dfrac1k-\dfrac1{k+%d}\right)"%(d,r"\dfrac1{%d}"%d if d>1 else "",d))),
-        ("部分和 $S_n$ を書き並べる","<p>"+D(r"S_n=%s\left\{\left(\dfrac11-\dfrac1{%d}\right)+\left(\dfrac12-\dfrac1{%d}\right)+\cdots+\left(\dfrac1n-\dfrac1{n+%d}\right)\right\}"%(r"\dfrac1{%d}"%d if d>1 else "",1+d,2+d,d))+"<p>"+I(r"-\dfrac1{k+%d}"%d)+" は "+I("%d"%d)+" 項あとの "+I(r"+\dfrac1{k+%d}"%d)+" と打ち消し合う。残るのは最初の "+I(str(d))+" 個の正の項と、最後の "+I(str(d))+" 個の負の項。</p>"+D(r"S_n=%s\left\{\left(%s\right)-\left(%s\right)\right\}"%(r"\dfrac1{%d}"%d if d>1 else "",Hd,Td))),
-        ("$n\\to\\infty$ とする","<p>"+I(r"n\to\infty")+" のとき "+I(r"\dfrac1{n+1},\ \dots,\ \dfrac1{n+%d}\to0"%d)+"。</p>"+D(r"\lim_{n\to\infty}S_n=%s\left(%s\right)=%s"%(r"\dfrac1{%d}"%d if d>1 else "",Hd,L(S))))]
+        ("部分和 $S_n$ を書き並べる","<p>"+D(r"S_n=%s\left\{\left(\dfrac11-\dfrac1{%d}\right)+\left(\dfrac12-\dfrac1{%d}\right)+\cdots+\left(\dfrac1n-\dfrac1{n+%d}\right)\right\}"%(r"\dfrac1{%d}"%d if d>1 else "",1+d,2+d,d) if d>1 else r"S_n=\left(\dfrac11-\dfrac12\right)+\left(\dfrac12-\dfrac13\right)+\cdots+\left(\dfrac1n-\dfrac1{n+1}\right)")+"<p>"+I(r"-\dfrac1{k+%d}"%d)+" は "+I("%d"%d)+" 項あとの "+I(r"+\dfrac1{k+%d}"%d)+" と打ち消し合う。残るのは最初の "+I(str(d))+" 個の正の項と、最後の "+I(str(d))+" 個の負の項。</p>"+D(r"S_n=\dfrac1{%d}\left\{\left(%s\right)-\left(%s\right)\right\}"%(d,Hd,Td) if d>1 else r"S_n=1-\dfrac1{n+1}")),
+        ("$n\\to\\infty$ とする","<p>"+I(r"n\to\infty")+" のとき "+I(r"\dfrac1{n+1},\ \dots,\ \dfrac1{n+%d}\to0"%d if d>2 else r"\dfrac1{n+1},\ \dfrac1{n+2}\to0" if d==2 else r"\dfrac1{n+1}\to0")+"。</p>"+D(r"\lim_{n\to\infty}S_n=%s"%(r"\dfrac1{%d}\left(%s\right)=%s"%(d,Hd,L(S)) if d>1 else L(S))))]
     return r"無限級数 $\displaystyle\sum_{k=1}^{\infty}\dfrac{1}{k(k+%d)}$ の和を求めよ。"%d,st,L(S)
 o=[b6(d) for d in [1,2,3,4,5]]
 build(Z,CH,"1/(k(k+d)) の無限級数",o,"<p>部分分数 $\\dfrac1d\\left(\\dfrac1k-\\dfrac1{k+d}\\right)$ で<b>部分和 $S_n$</b>を作り、$n\\to\\infty$ とする。打ち消されずに残るのは最初の $d$ 項。</p>","差の形に直せば、途中は全部消える。",6)
@@ -52,8 +52,8 @@ build(Z,CH,"無限等比級数が収束する x の範囲",o,"<p>公比 $r$ が 
 def b10(a):
     Sn="+".join(r"\sqrt{n+%d}"%j for j in range(1,a+1)); Sm="+".join(r"\sqrt{%d}"%j if j>1 else "1" for j in range(1,a+1))
     st=[("部分和を書き並べる","<p>"+D(r"S_n=\sum_{k=1}^{n}\left(\sqrt{k+%d}-\sqrt{k}\right)"%a)+"<p>"+I(r"\sqrt{k+%d}"%a)+" と "+I(r"\sqrt k")+" で打ち消し合う項を整理する。</p>"+D(r"S_n=\sum_{k=%d}^{n+%d}\sqrt k-\sum_{k=1}^{n}\sqrt k"%(a+1,a))),
-        ("打ち消して整理する","<p>共通の "+I(r"\sqrt{%d},\dots,\sqrt n"%(a+1))+" が消えて、</p>"+D(r"S_n=\left(%s\right)-\left(%s\right)"%(Sn,Sm))),
-        ("$n\\to\\infty$ の様子","<p>"+I(r"n\to\infty")+" のとき "+I(r"\sqrt{n+j}\to\infty")+"（"+I("j=1,\\dots,%d"%a)+"）で、引く部分は定数。</p>"+D(r"S_n\to\infty")+"<p>部分和が無限大になるので、この級数は<b>発散</b>する。（一般項 "+I(r"\sqrt{k+%d}-\sqrt k=\dfrac{%d}{\sqrt{k+%d}+\sqrt k}\to0"%(a,a,a))+" でも、和は有限にならない。）</p>")]
+        ("打ち消して整理する","<p>共通の "+I(r"\sqrt{%d},\dots,\sqrt n"%(a+1))+" が消えて、</p>"+D(r"S_n=\left(%s\right)-\left(%s\right)"%(Sn,Sm) if a>1 else r"S_n=\sqrt{n+1}-1")),
+        ("$n\\to\\infty$ の様子","<p>"+I(r"n\to\infty")+" のとき "+I(r"\sqrt{n+%s}\to\infty"%("j" if a>1 else "1"))+("（"+I("j=1,\\dots,%d"%a)+"）" if a>1 else "")+"で、引く部分は定数。</p>"+D(r"S_n\to\infty")+"<p>部分和が無限大になるので、この級数は<b>発散</b>する。（一般項 "+I(r"\sqrt{k+%d}-\sqrt k=\dfrac{%d}{\sqrt{k+%d}+\sqrt k}\to0"%(a,a,a))+" でも、和は有限にならない。）</p>")]
     return r"無限級数 $\displaystyle\sum_{k=1}^{\infty}\left(\sqrt{k+%d}-\sqrt{k}\right)$ は収束するか。収束するならその和を求めよ。"%a,st,r"\text{発散する}"
 o=[b10(a) for a in [1,2,3,4,5]]
 build(Z,CH,"一般項が 0 に近づいても発散する例",o,"<p>一般項 $\\to0$ は収束のための<b>必要条件</b>であって十分条件ではない。部分和が $n\\to\\infty$ で無限大になるなら発散。</p>","小さな足し算でも、いつまでも続ければ無限大。",10)

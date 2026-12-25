@@ -1,12 +1,13 @@
 # -*- coding: utf-8 -*-
 from bh import *
 Z=U_(); CH=[]; R=sp.Rational; x=sp.symbols("x"); i_=sp.I
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def b6(a,b,c):
     P=x**3+a*x**2+b*x+c; rts=sp.Poly(P,x).nroots(); s=-a; t=b; u=-c
     v=s*s-2*t
     st=[("解と係数の関係","<p>"+D(r"\alpha+\beta+\gamma=%d,\quad \alpha\beta+\beta\gamma+\gamma\alpha=%d,\quad \alpha\beta\gamma=%d"%(s,t,u))),
         ("変形","<p>"+D(r"\alpha^2+\beta^2+\gamma^2=(\alpha+\beta+\gamma)^2-2(\alpha\beta+\beta\gamma+\gamma\alpha)")),
-        ("値",D(r"%d^2-2\cdot%d=%d"%(s,t,v)))]
+        ("値",D(r"%s^2-2\cdot%s=%d"%(NP(s),NP(t),v)))]
     num=sum(complex(r)**2 for r in rts); assert abs(num-v)<1e-6
     return r"3次方程式 $%s=0$ の3つの解を $\alpha,\beta,\gamma$ とするとき、$\alpha^2+\beta^2+\gamma^2$ の値を求めよ。"%L(P),st,str(v)
 o=[b6(*v) for v in [(-2,3,5),(1,-4,2),(-3,1,-6),(2,2,-1),(-1,-5,3)]]

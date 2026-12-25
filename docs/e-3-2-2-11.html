@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 aのb乗とbのa乗の大小（難関大型）（微分法の応用） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="微分法の応用の難問 例題11：aのb乗とbのa乗の大小（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-3.html">数学III</a> ＞ <a href="u-3-2-2.html">微分法の応用</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">微分法　aのb乗とbのa乗の大小（難関大型）</span></h1><div class="qbox" data-v="q"><p>(1) \(e^\pi\) と \(\pi^e\) の大小を調べよ。<br>(2) \(a^b=b^a\)、\(a&lt;b\) をみたす自然数の組 \((a,b)\) をすべて求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>底と指数が入れかわっている。両辺の自然対数をとって変数を分けると、<b>\(\frac{\log x}x\) という1つの関数</b>の値の比較になる。</p><div class="kotsu"><b>コツ</b>\(a^b=b^a\) は \(\frac{\log a}a=\frac{\log b}b\) と同じである。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 関数の増減</div><div class="sb"><p>\(f(x)=\frac{\log x}x\)（\(x>0\)）とおく。</p>\[f'(x)=\frac{1-\log x}{x^2}\]<p>\(0&lt;x&lt;e\) で増加し、\(x>e\) で減少する。\(x=e\) で最大になる。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> (1) 比べる</div><div class="sb"><p>\(\pi\neq e\) なので \(f(e)>f(\pi)\) である。</p>\[\begin{aligned}&\frac{\log e}e>\frac{\log\pi}\pi\iff\pi\log e>e\log\pi\\[3pt]&\iff e^\pi>\pi^e\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> (2) 範囲をしぼる</div><div class="sb"><p>\(f(a)=f(b)\)、\(a&lt;b\) となるには、\(a&lt;e&lt;b\) が必要なので \(a=1,2\) である。</p><p>\(a=1\) のとき \(f(1)=0\) だが、\(b>1\) では \(f(b)>0\) なので解はない。</p></div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> (2) \(b\) を求める</div><div class="sb"><p>\(a=2\) のとき \(2^4=4^2\) なので \(b=4\) は解である。\(x>e\) で \(f\) は減少するので、ほかにはない。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\begin{aligned}&\text{(1) }e^\pi>\pi^e\\[3pt]&\text{(2) }(a,b)=(2,4)\end{aligned}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">\(2026^{2027}\) と \(2027^{2026}\) の大小を調べよ。</li></ol></div><div class="nav2"><a href="a-3-2-2-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-3-2-2-10.html">← 例題10</a><a class="g" href="e-3-2-2-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nエーのビージョーとビーのエージョーのダイショー（ナンカンオオガタ）\n1バン、イーの、パイじょうと、パイの、イーじょうのダイショーをシラベよ。\n2バン、エーの、ビーじょう、イコール、ビーの、エーじょう、エーが、ビーよりチイサイをみたすシゼンスーのクミ、かっこ、エー、ビーをすべてモトメヨ。", "h": "70adad2852"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nテイとシスーがイレカワッている。リョーヘンのシゼンタイスーをとってヘンスーをワケルと、エックスブンの、ログ、エックスという1つのカンスーのアタイのヒカクになる。\nコツ。\nエーの、ビーじょう、イコール、ビーの、エーじょうは、エーブンの、ログ、エー、イコール、ビーブンの、ログ、ビーとオナジである。", "h": "f983568912"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nカンスーのゾーゲン。\nエフかっこ、エックス、イコール、エックスブンの、ログ、エックス、（エックスが、ゼロよりオオキイ）とおく。\nエフダッシュかっこ、エックス、イコール、エックスの、にじょう、ブンの、1ひくログ、エックス\nエックスが、ゼロよりオオキク、イーよりチイサイでゾーカし、エックスが、イーよりオオキイでゲンショーする。エックス、イコール、イーでサイダイになる。", "h": "3a4b3e8948"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\n1バン、クラベル。\nパイノットイコールイー、なので、エフかっこ、イーが、エフかっこ、パイよりオオキイである。\nイーブンの、ログ、イーが、パイブンの、ログ、パイよりオオキイ、どうち、パイログ、イーが、イーログ、パイよりオオキイ、どうち、イーの、パイじょうが、パイの、イーじょうよりオオキイ", "h": "801618c399"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\n2バン、ハンイをしぼる。\nエフかっこ、エー、イコール、エフかっこ、ビー、エーが、ビーよりチイサイとなるには、イーが、エーよりオオキク、ビーよりチイサイがヒツヨーなので、エー、イコール、1、2である。\nエー、イコール、1のとき、エフかっこ、1、イコール、ゼロ、だが、ビーが、1よりオオキイでは、エフかっこ、ビーが、ゼロよりオオキイ、なのでカイはない。", "h": "b4192b6f2c"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\n2バン、ビーをモトメル。\nエー、イコール、2のとき、2の、よんじょう、イコール、4の、にじょう、なので、ビー、イコール、4はカイである。エックスが、イーよりオオキイで、エフはゲンショーするので、ほかにはない。", "h": "91f16b61b1"}, {"id": "a", "label": "答案", "text": "トウアンは、1バン、イーの、パイじょうが、パイの、イーじょうよりオオキイ\n2バン、かっこ、エー、ビーは、かっこ、2、4になります", "h": "234195f487"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\n2026の、2027じょうと、2027の、2026じょうのダイショーをシラベよ。", "h": "d60e3324b2"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

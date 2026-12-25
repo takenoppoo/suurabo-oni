@@ -15,7 +15,7 @@ def b1(i):
     assert sp.simplify(z1*z2-pr)==0 and sp.simplify(z1/z2-qu)==0
     st=[("極形式にする","<p>"+I(r"z=r(\cos\theta+i\sin\theta)")+"。</p>"+D(r"z_1=%s,\qquad z_2=%s"%(pj(r1,t1),pj(r2,t2)))),
         ("積","<p>"+I(r"z_1z_2=r_1r_2\{\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\}")+"。</p>"+D(r"z_1z_2=%s=%s"%(pj(sp.simplify(r1*r2),sp.simplify(t1+t2)),cz(pr)))),
-        ("商","<p>"+I(r"\dfrac{z_1}{z_2}=\dfrac{r_1}{r_2}\{\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\}")+"。</p>"+D(r"\dfrac{z_1}{z_2}=%s=%s"%(pj(sp.simplify(r1/r2),sp.simplify(t1-t2)),cz(qu))))]
+        ("商","<p>"+I(r"\dfrac{z_1}{z_2}=\dfrac{r_1}{r_2}\{\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\}")+"。</p>"+D(r"\dfrac{z_1}{z_2}=%s=%s"%(pj(sp.nsimplify(sp.simplify(r1/r2)),sp.simplify(t1-t2)),cz(qu))))]
     return r"$z_1=%s,\ z_2=%s$ のとき、$z_1z_2$ と $\dfrac{z_1}{z_2}$ を、極形式を用いて計算せよ。"%(cz(z1),cz(z2)),st,r"z_1z_2=%s,\ \dfrac{z_1}{z_2}=%s"%(cz(pr),cz(qu))
 o=[b1(i) for i in range(5)]
 build(Z,CH,"極形式での積と商",o,r"<p>$z=r(\cos\theta+i\sin\theta)$。積は<b>絶対値をかけ偏角をたす</b>、商は<b>絶対値をわり偏角をひく</b>。複素数のかけ算は「拡大と回転」。</p>","かけ算＝拡大＋回転。わり算＝縮小＋逆回転。",1)
@@ -44,8 +44,8 @@ def b3(i):
     M=float(rr)+1
     fig=plane("ic23_c%d"%_c[0],(-M,M),(-M,M),dr,size=(3.6,3.4),w=44,step=max(1,int(M)//4))
     st=[("右辺を極形式にする",D(r"%s=%s"%(cz(w),pj(r,th)))),
-        ("解を極形式で書く","<p>"+I(r"z=%s(\cos\phi+i\sin\phi)"%L(rr))+" とおくと、ド・モアブルより "+I(r"z^{%d}=%s(\cos%d\phi+i\sin%d\phi)"%(n,L(r),n,n))+"。</p>"+D(r"%d\phi=%s+2k\pi\ \Rightarrow\ \phi=\dfrac{%s+2k\pi}{%d}\quad(k=0,1,\cdots,%d)"%(n,L(th),L(th),n,n-1))),
-        ("$k$ に値を代入する",D(r"\\ ".join(r"k=%d:\ z=%s=%s"%(k,pj(rr,ang[k]),cz(rts[k])) for k in range(n)))+"<p>解は複素数平面上で、原点中心・半径 "+I(L(rr))+" の円に内接する正 "+I(str(n))+" 角形の頂点。</p>"+fig)]
+        ("解を極形式で書く","<p>"+I(r"z=%s(\cos\phi+i\sin\phi)"%L(rr))+" とおくと、ド・モアブルより "+I(r"z^{%d}=%s(\cos%d\phi+i\sin%d\phi)"%(n,L(r),n,n))+"。</p>"+D(r"%d\phi=%s+2k\pi\ \Rightarrow\ \phi=\dfrac{%s+2k\pi}{%d}\quad(k=%s)"%(n,L(th),L(th),n,",".join(map(str,range(n))) if n<=4 else "0,1,\\cdots,%d"%(n-1)))),
+        ("$k$ に値を代入する",D(r"\\[8pt] ".join(r"k=%d:\ z=%s=%s"%(k,pj(rr,ang[k]),cz(rts[k])) for k in range(n)))+"<p>解は複素数平面上で、原点中心・半径 "+I(L(rr))+" の円に内接する正 "+I(str(n))+" 角形の頂点。</p>"+fig)]
     return r"方程式 $z^{%d}=%s$ を解け。"%(n,cz(w)),st,r"z=%s"%r",\ ".join(cz(z) for z in rts)
 o=[b3(i) for i in range(5)]
 build(Z,CH,"複素数のn乗根（z^n=w）",o,r"<p>$w=r(\cos\theta+i\sin\theta)$ のとき $z^n=w$ の解は <b>$z=r^{1/n}\left\{\cos\dfrac{\theta+2k\pi}{n}+i\sin\dfrac{\theta+2k\pi}{n}\right\}$ $(k=0,\cdots,n-1)$</b>。解は円周上に等間隔（正 $n$ 角形）に並ぶ。</p>","$n$ 個の解は、円周を $n$ 等分した位置に並ぶ。",3)

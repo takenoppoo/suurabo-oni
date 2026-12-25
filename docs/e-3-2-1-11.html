@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 関数方程式と導関数の定義（難関大型）（導関数の計算） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="導関数の計算の難問 例題11：関数方程式と導関数の定義（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-3.html">数学III</a> ＞ <a href="u-3-2-1.html">導関数の計算</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">微分法　関数方程式と導関数の定義（難関大型）</span></h1><div class="qbox" data-v="q"><p>微分可能な関数 \(f(x)\) が、すべての実数 \(x,y\) に対して \(f(x+y)=f(x)+f(y)+xy\) をみたし、\(f'(0)=1\) である。\(f(x)\) を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>式の形がわからないので、微分の公式は使えない。<b>導関数の定義</b>にもどり、\(f(x+h)\) に与えられた式を使う。</p><div class="kotsu"><b>コツ</b>\(\frac{f(h)}h\) の極限は、\(f(0)=0\) がわかれば \(f'(0)\) である。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> \(f(0)\) を求める</div><div class="sb"><p>\(x=y=0\) とすると \(f(0)=2f(0)\) より \(f(0)=0\) である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 定義の式に入れる</div><div class="sb"><p>\(y=h\) とする。</p>\[\begin{aligned}&\frac{f(x+h)-f(x)}h=\frac{f(h)+xh}h\\[3pt]&=\frac{f(h)-f(0)}h+x\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 極限をとる</div><div class="sb">\[f'(x)=f'(0)+x=x+1\]</div></div><div class="step" data-v="s4"><div class="sh2"><span class="badge">STEP 4</span> 積分する</div><div class="sb"><p>\(f(x)=\frac{x^2}2+x+C\) で、\(f(0)=0\) より \(C=0\) である。</p><p>この関数は \(\frac{(x+y)^2}2=\frac{x^2}2+\frac{y^2}2+xy\) より、もとの式をみたす。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[f(x)=\frac{x^2}2+x\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">微分可能な関数 \(f(x)\) が \(f(x+y)=e^yf(x)+e^xf(y)\) をみたし、\(f'(0)=2\) であるとき、\(f(x)\) を求めよ。</li></ol></div><div class="nav2"><a href="a-3-2-1-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-3-2-1-10.html">← 例題10</a><a class="g" href="e-3-2-1-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nカンスーホーテイシキとドーカンスーのテイギ（ナンカンオオガタ）\nビブンカノーなカンスー、エフかっこ、エックスが、すべてのジッスー、エックス、ワイにタイシて、エフかっこ、エックスたすワイ、イコール、エフかっこ、エックス、たすエフかっこ、ワイ、たすエックスワイをみたし、エフダッシュかっこ、ゼロ、イコール、1である。エフかっこ、エックスをモトメヨ。", "h": "747d9d5062"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nシキのカタチがわからないので、ビブンのコーシキはツカエない。ドーカンスーのテイギにもどり、エフかっこ、エックスたすエイチにアタエラレたシキをツカウ。\nコツ。\nエイチブンの、エフかっこ、エイチのキョクゲンは、エフかっこ、ゼロ、イコール、ゼロがわかれば、エフダッシュかっこ、ゼロである。", "h": "17b696897d"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nエフかっこ、ゼロをモトメル。\nエックス、イコール、ワイ、イコール、ゼロとすると、エフかっこ、ゼロ、イコール、2エフかっこ、ゼロ、より、エフかっこ、ゼロ、イコール、ゼロである。", "h": "2760fc547a"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nテイギのシキにイレル。\nワイ、イコール、エイチとする。\nエイチブンの、エフかっこ、エックスたすエイチ、ひくエフかっこ、エックス、イコール、エイチブンの、エフかっこ、エイチ、たすエックスエイチ、イコール、エイチブンの、エフかっこ、エイチ、ひくエフかっこ、ゼロ、たすエックス", "h": "e4a7af8e84"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nキョクゲンをとる。\nエフダッシュかっこ、エックス、イコール、エフダッシュかっこ、ゼロ、たすエックス、イコール、エックスたす1", "h": "73c617d49f"}, {"id": "s4", "label": "STEP 4", "text": "ステップ4。\nセキブンする。\nエフかっこ、エックス、イコール、2ブンの、エックスの、にじょう、たすエックスたすシーで、エフかっこ、ゼロ、イコール、ゼロ、より、シー、イコール、ゼロである。\nこのカンスーは、2ブンの、かっこ、エックスたすワイ、の、にじょう、イコール、2ブンの、エックスの、にじょう、たす2ブンの、ワイの、にじょう、たすエックスワイ、より、もとのシキをみたす。", "h": "32b2d61571"}, {"id": "a", "label": "答案", "text": "トウアンは、エフかっこ、エックスは、2ブンの、エックスの、にじょう、たすエックスになります", "h": "9c7c8349a7"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nビブンカノーなカンスー、エフかっこ、エックスが、エフかっこ、エックスたすワイ、イコール、イーの、ワイじょうエフかっこ、エックス、たすイーの、エックスじょうエフかっこ、ワイをみたし、エフダッシュかっこ、ゼロ、イコール、2であるとき、エフかっこ、エックスをモトメヨ。", "h": "74cc08d4d5"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from bh import *
-import math
+import math,re
 Z=U_(); CH=[]
 R=sp.Rational
 X,Y,T=sp.symbols('x y t'); _c=[0]
@@ -30,13 +30,15 @@ def b2(h,k,r,a):
         t=np.linspace(0,2*np.pi,300); ax.plot(h+r*np.cos(t),k+r*np.sin(t),color="#b81f36",lw=2)
         xs=np.array([-8,8]); 
         for val,col in ((float(mx),"#1f6fb8"),(float(mn),"#1f6fb8")): ax.plot(xs,(val-xs)/a,color=col,ls="--",lw=1.2)
+    c0=h+a*k; vv=lambda s: (L(c0)+s+L(R_)) if c0!=0 else (L(R_) if s=="+" else "-"+L(R_))   # 3+2√2 のように「中心の値±半径」の順で書く
     M=r+max(abs(h),abs(k))+2
     fig=plane("ic22_b%d"%_c[0],(-M-1,M+1),(-M-1,M+1),dr,size=(3.6,3.4),w=44,step=max(1,int(M)//4))
     st=[("円を媒介変数で表す","<p>円 "+I(r"(x-%s)^2+(y-%s)^2=%d"%(P(h),P(k),r**2))+" 上の点は</p>"+D(r"x=%s+%d\cos\theta,\quad y=%s+%d\sin\theta"%(L(h),r,L(k),r))),
         ("1次式を $\\theta$ で表す",D(r"x%s%sy=%s+%d\cos\theta%s%s\left(%s+%d\sin\theta\right)"%("+" if a>0 else "",cf(a) if a!=1 else "",L(h),r,"+" if a>0 else "",cf(a),L(k),r)) if a!=1 else D(r"x+y=%s+%d\cos\theta+%s+%d\sin\theta"%(L(h),r,L(k),r))),
         ("三角関数の合成",D(r"x+%sy=%s+%d\left(\cos\theta+%s\sin\theta\right)=%s+%s\sin(\theta+\alpha)"%(cf(a),L(h+a*k),r,cf(a),L(h+a*k),L(R_)))+"<p>"+I(r"\sqrt{1+%d^2}=\sqrt{%d}"%(a,1+a**2))+" を使った。</p>"),
-        ("最大・最小","<p>"+I(r"-1\leqq\sin(\theta+\alpha)\leqq1")+" より</p>"+D(r"\text{最大値 }%s,\qquad \text{最小値 }%s"%(L(sp.simplify(mx)),L(sp.simplify(mn))))+fig)]
-    return r"点 $P(x,y)$ が円 $(x-%s)^2+(y-%s)^2=%d$ 上を動くとき、$x+%sy$ の最大値と最小値を求めよ。"%(P(h),P(k),r**2,cf(a)),st,r"\text{最大 }%s,\ \text{最小 }%s"%(L(sp.simplify(mx)),L(sp.simplify(mn)))
+        ("最大・最小","<p>"+I(r"-1\leqq\sin(\theta+\alpha)\leqq1")+" より</p>"+D(r"\text{最大値 }%s,\qquad \text{最小値 }%s"%(vv("+"),vv("-")))+fig)]
+    st=[(t_,re.sub(r"(?<==)0\+|(?<=\+)0\+|(?<=left\()0\+","",h_)) for t_,h_ in st]   # 0+5cosθ → 5cosθ
+    return r"点 $P(x,y)$ が円 $(x-%s)^2+(y-%s)^2=%d$ 上を動くとき、$x+%sy$ の最大値と最小値を求めよ。"%(P(h),P(k),r**2,cf(a)),st,r"\text{最大 }%s,\ \text{最小 }%s"%(vv("+"),vv("-"))
 V=[(1,2,2,1),(0,0,5,2),(-1,1,2,2),(2,0,3,1),(1,-1,1,3)]
 o=[b2(*x_) for x_ in V]
 build(Z,CH,"円上の点の1次式の最大・最小",o,r"<p>円 $(x-h)^2+(y-k)^2=r^2$ 上の点は $x=h+r\cos\theta,\ y=k+r\sin\theta$。1次式 $x+ay$ に代入して $\cos\theta+a\sin\theta$ を<b>合成</b>し、$-1\leqq\sin\leqq1$ で最大・最小。</p>","円周上の点を角 $\\theta$ 1つで表せば、あとは三角関数の最大・最小。",2)

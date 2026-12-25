@@ -83,6 +83,13 @@ ol.prac li[data-v],.srow [data-v]{padding-right:44px}
 @media print{.calw{display:none}
 }
 
+/* 解説動画 */
+.vidf{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;margin:6px auto;border-radius:10px;overflow:hidden;background:#2a1216}
+.vidf iframe,.vidf video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#2a1216}
+.vidb{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;color:#fff;font:inherit;font-size:1.1em;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.vidb span{font-size:1.5em;width:2.2em;height:1.6em;line-height:1.6em;border-radius:.4em;background:#b81f36}
+.vidb small{font-weight:400;font-size:.72em;opacity:.85;padding:0 12px}
+.vidb:focus-visible{outline:3px solid #ffb3c0;outline-offset:-6px}
 /* 🔊ボタンと文字が重ならないようにする */
 .qbox[data-v],.item[data-v]>.pq,ol.cl>li[data-v]{padding-right:52px}
 /* ヘッダーの「このサイトの使い方」 */

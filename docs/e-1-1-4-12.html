@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題12 1次関数の値の範囲（同時に動かせない落とし穴・難関大型）（1次不等式） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="1次不等式の難問 例題12：1次関数の値の範囲（同時に動かせない落とし穴・難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-1-4.html">1次不等式</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 12</span><span class="ls">数と式　1次関数の値の範囲（同時に動かせない落とし穴・難関大型）</span></h1><div class="qbox" data-v="q"><p>\(f(x)=ax+b\) が \(1\leqq f(1)\leqq3\)、\(2\leqq f(2)\leqq5\) をみたすとき、\(f(4)\) のとりうる値の範囲を求めよ。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>\(a\) と \(b\) の範囲を別々に求めてからたすと、範囲が広がりすぎてまちがえる。<b>\(f(4)\) を \(f(1)\) と \(f(2)\) だけで表す</b>。</p><div class="kotsu"><b>コツ</b>自由に動かせるのは \(f(1)\) と \(f(2)\) である。目的の式を、この2つで書き直す。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> \(f(4)\) を \(f(1),f(2)\) で表す</div><div class="sb"><p>\(f(4)=sf(1)+tf(2)\) とおく。</p>\[\begin{aligned}&4a+b=s(a+b)+t(2a+b)\\[3pt]&=(s+2t)a+(s+t)b\end{aligned}\]<p>\(s+2t=4\)、\(s+t=1\) より \(t=3\)、\(s=-2\) である。</p>\[f(4)=-2f(1)+3f(2)\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> それぞれの範囲</div><div class="sb">\[\begin{aligned}&-6\leqq-2f(1)\leqq-2,\\[3pt]&6\leqq3f(2)\leqq15\end{aligned}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> たし合わせる</div><div class="sb"><p>\(f(1)\) と \(f(2)\) は別々に自由に選べるので、両はしの値も実際にとる。</p>\[0\leqq f(4)\leqq13\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[0\leqq f(4)\leqq13\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 12</h2><ol class="prac"><li data-v="p1">\(f(x)=ax+b\) が \(-1\leqq f(1)\leqq2\)、\(1\leqq f(3)\leqq5\) をみたすとき、\(f(5)\) のとりうる値の範囲を求めよ。</li></ol></div><div class="nav2"><a href="a-1-1-4-12.html">練習問題12の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-1-4-11.html">← 例題11</a><a class="g" href="c-1-1-4.html">章末問題 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ12。\n1ジカンスーのアタイのハンイ（ドージにウゴカセないオトシアナ・ナンカンオオガタ）\nエフかっこ、エックス、イコール、エーエックスたすビーが、エフかっこ、1が、1イジョー、3イカ、エフかっこ、2が、2イジョー、5イカをみたすとき、エフかっこ、4のとりうるアタイのハンイをモトメヨ。", "h": "06c9d9f0b4"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nエーと、ビーのハンイをベツベツにモトメてからたすと、ハンイがヒロガリすぎてまちがえる。エフかっこ、4を、エフかっこ、1と、エフかっこ、2、だけでアラワス。\nコツ。\nジユーにウゴカセルのは、エフかっこ、1と、エフかっこ、2である。モクテキのシキを、この2つでカキナオス。", "h": "69950ae0c4"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nエフかっこ、4を、エフかっこ、1、エフかっこ、2でアラワス。\nエフかっこ、4、イコール、エスエフかっこ、1、たすティーエフかっこ、2とおく。\n4エーたすビー、イコール、エスかっこ、エーたすビー、たすティーかっこ、2エーたすビー、イコール、かっこ、エスたす2ティー、エーたすかっこ、エスたすティー、ビー\nエスたす2ティー、イコール、4、エスたすティー、イコール、1、より、ティー、イコール、3、エス、イコール、マイナス2である。\nエフかっこ、4、イコール、マイナス2エフかっこ、1、たす3エフかっこ、2", "h": "820b5b5e60"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nそれぞれのハンイ。\nマイナス2エフかっこ、1が、マイナス6イジョー、マイナス2イカ\n3エフかっこ、2が、6イジョー、15イカ", "h": "a5f892f641"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nタシアワセル。\nエフかっこ、1と、エフかっこ、2はベツベツにジユーにエラベルので、リョーハシのアタイもジッサイにとる。\nエフかっこ、4が、ゼロイジョー、13イカ", "h": "a2372f271a"}, {"id": "a", "label": "答案", "text": "トウアンは、エフかっこ、4が、ゼロイジョー、13イカ", "h": "2e04fcdc9e"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nエフかっこ、エックス、イコール、エーエックスたすビーが、エフかっこ、1が、マイナス1イジョー、2イカ、エフかっこ、3が、1イジョー、5イカをみたすとき、エフかっこ、5のとりうるアタイのハンイをモトメヨ。", "h": "c1dc013548"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 連続する整数を含まない部分集合（難関大型）（集合） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="集合の難問 例題11：連続する整数を含まない部分集合（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-1.html">数学I</a> ＞ <a href="u-1-2-1.html">集合</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">集合と命題　連続する整数を含まない部分集合（難関大型）</span></h1><div class="qbox" data-v="q"><p>集合 \(\{1,2,3,\cdots,10\}\) の部分集合のうち、連続する2つの整数を含まないものは何個あるか。空集合も数える。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>\(\{1,2,\cdots,n\}\) についての個数を \(a_n\) とおき、<b>最後の数 \(n\) を含むかどうか</b>で分ける。</p><div class="kotsu"><b>コツ</b>\(n\) を含むなら \(n-1\) は使えない。すると残りは \(n-2\) 個の場合と同じになる。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 小さい場合</div><div class="sb"><p>\(n=1\) のとき、空集合と \(\{1\}\) の2個なので \(a_1=2\) である。</p><p>\(n=2\) のとき、空集合、\(\{1\}\)、\(\{2\}\) の3個なので \(a_2=3\) である。</p></div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> 関係式をつくる</div><div class="sb"><p>\(n\) を含まないものは \(a_{n-1}\) 個である。</p><p>\(n\) を含むものは \(n-1\) を含めないので、\(\{1,\cdots,n-2\}\) から条件をみたすように選び、\(a_{n-2}\) 個である。</p>\[a_n=a_{n-1}+a_{n-2}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> 順に計算する</div><div class="sb">\[2,\ 3,\ 5,\ 8,\ 13,\ 21,\ 34,\ 55,\ 89,\ 144\]<p>10番目が \(a_{10}\) である。</p></div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[144\ \text{個}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">\(\{1,2,\cdots,7\}\) の部分集合のうち、連続する3つの整数を含まないものは何個あるか。空集合も数える。</li></ol></div><div class="nav2"><a href="a-1-2-1-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-1-2-1-10.html">← 例題10</a><a class="g" href="e-1-2-1-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nレンゾクするセイスーをフクマないブブンシューゴー（ナンカンオオガタ）\nシューゴー、かっこ、1、2、3、イカクリカエシ、10のブブンシューゴーのうち、レンゾクする2つのセイスーをフクマないものはナンコあるか。クーシューゴーもカゾエル。", "h": "42dc47ce5f"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nかっこ、1、2、イカクリカエシ、エヌについてのコスーを、エーエヌとおき、サイゴのカズ、エヌをフクムかどうかでワケル。\nコツ。\nエヌをフクムなら、エヌひく1はツカエない。するとノコリは、エヌひく2、コのバアイとオナジになる。", "h": "dcbe37ebd6"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nチイサイバアイ。\nエヌ、イコール、1のとき、クーシューゴーと、かっこ、1の2コなので、エー1、イコール、2である。\nエヌ、イコール、2のとき、クーシューゴー、かっこ、1、かっこ、2の3コなので、エー2、イコール、3である。", "h": "c235449eae"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nカンケイシキをつくる。\nエヌをフクマないものは、エー、ソエジ、エヌひく1、コである。\nエヌをフクムものは、エヌひく1をフクメないので、かっこ、1、イカクリカエシ、エヌひく2、からジョーケンをみたすようにエラビ、エー、ソエジ、エヌひく2、コである。\nエーエヌ、イコール、エー、ソエジ、エヌひく1、たすエー、ソエジ、エヌひく2", "h": "bfbaa302a9"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nジュンにケイサンする。\n2、3、5、8、13、21、34、55、89、144\n10バンメが、エー10である。", "h": "52bf196d93"}, {"id": "a", "label": "答案", "text": "トウアンは、144、コになります", "h": "c92788766c"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\nかっこ、1、2、イカクリカエシ、7のブブンシューゴーのうち、レンゾクする3つのセイスーをフクマないものはナンコあるか。クーシューゴーもカゾエル。", "h": "b58742526e"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

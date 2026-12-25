@@ -2,6 +2,7 @@
 from bh import *
 import numpy as np, math, cmath
 Z=U_(); CH=[]; R=sp.Rational; I_=sp.I; z=sp.symbols("z")
+NP=lambda v:L(v) if v>=0 else "(%s)"%L(v)  # 負の数はカッコつきで書く（累乗・かけ算の相手用）
 def cx(v): return L(sp.nsimplify(sp.simplify(v)))
 # 6 回転
 def b6(al,be,deg):
@@ -32,6 +33,9 @@ def b8(al,be):
     x,y=sp.symbols("x y",real=True); zz=x+I_*y
     w=sp.simplify((zz-al)/(zz-be)); num=sp.expand((zz-al)*sp.conjugate(zz-be))
     im=sp.simplify(sp.im(num)); re=sp.simplify(sp.re(num))
+    def nz(e):   # =0 の式なので、共通の約数でわって最初の係数を正にする
+        c,q=sp.expand(e).as_content_primitive(); q=sp.expand(q); return -q if sp.Poly(q,x,y).coeffs()[0]<0 else q
+    im=nz(im); re=nz(re)
     st=[("共役をかける","<p>"+I("z=x+yi")+"、"+I(r"w=\dfrac{z-\alpha}{z-\beta}=\dfrac{(z-\alpha)\overline{(z-\beta)}}{|z-\beta|^2}")+"。</p>"),
         ("実数になる条件","<p>分子の虚部 "+I("=0")+"：</p>"+D(r"%s=0"%L(im))+"<p>3点 "+I(r"\alpha,\beta,z")+" が一直線上。</p>"),
         ("純虚数になる条件","<p>分子の実部 "+I("=0")+"（"+I(r"z\neq\alpha,\beta")+"）：</p>"+D(r"%s=0"%L(sp.expand(re)))+"<p>"+I(r"\alpha\beta")+" を直径とする円。</p>")]
@@ -55,7 +59,7 @@ def b10(k):
     a2=k*k-2; a3=k**3-3*k
     zs=sp.solve(z**2-k*z+1,z); 
     for zz in zs: assert sp.simplify(zz**3+zz**-3-a3)==0 or abs(complex(zz**3+zz**-3-a3))<1e-9
-    st=[("2乗","<p>"+D(r"\left(z+\dfrac1z\right)^2=z^2+2+\dfrac1{z^2}\ \Rightarrow\ z^2+\dfrac1{z^2}=%s^2-2=%s"%(L(k),L(a2)))),
+    st=[("2乗","<p>"+D(r"\left(z+\dfrac1z\right)^2=z^2+2+\dfrac1{z^2}\ \Rightarrow\ z^2+\dfrac1{z^2}=%s^2-2=%s"%(NP(k),L(a2)))),
         ("3乗","<p>"+D(r"z^3+\dfrac1{z^3}=\left(z+\dfrac1z\right)^3-3\left(z+\dfrac1z\right)=%s-%s=%s"%(L(k**3),L(3*k),L(a3)))),
         ("確認","<p>"+I("z=%s"%(r",\ ".join(cx(v) for v in zs)))+" は "+I("z^2-%sz+1=0"%L(k))+" の解。</p>")]
     return r"$z+\dfrac1z=%s$ のとき、$z^2+\dfrac1{z^2},\ z^3+\dfrac1{z^3}$ の値を求めよ。"%L(k),st,r"%s,\ %s"%(L(a2),L(a3))

@@ -1,0 +1,208 @@
+@ C-1-1 | 外心からのベクトルの式と三角形の面積（難関大型）
+Q 半径 $1$ の円に内接する三角形 $ABC$ がある。円の中心を $O$ とすると、$3\overrightarrow{OA}+4\overrightarrow{OB}+5\overrightarrow{OC}=\vec0$ が成り立つ。三角形 $ABC$ の面積を求めよ。
+A 長さがすべて $1$ であることを使う。<b>1つのベクトルを右辺に移して2乗</b>すると、残りの2つの内積がわかる。
+K 係数がすべて正なので、$O$ は三角形の内部にある。だから面積は、3つの三角形の和になる。
+S 内積を求める | $5\overrightarrow{OC}$ を移して、両辺の大きさの2乗をとる。
+$$|3\overrightarrow{OA}+4\overrightarrow{OB}|^2=|-5\overrightarrow{OC}|^2\iff9+24\overrightarrow{OA}\cdot\overrightarrow{OB}+16=25$$
+よって $\overrightarrow{OA}\cdot\overrightarrow{OB}=0$ で、$\sin\angle AOB=1$ である。
+S 残りの2つ | 同じように計算する。
+$$16+40\overrightarrow{OB}\cdot\overrightarrow{OC}+25=9\iff\overrightarrow{OB}\cdot\overrightarrow{OC}=-\frac45$$
+$$9+30\overrightarrow{OC}\cdot\overrightarrow{OA}+25=16\iff\overrightarrow{OC}\cdot\overrightarrow{OA}=-\frac35$$
+$\sin\angle BOC=\frac35$、$\sin\angle COA=\frac45$ となる。
+S $O$ の位置 | $\overrightarrow{OC}=-\frac{3\overrightarrow{OA}+4\overrightarrow{OB}}5$ なので、$C$ は $O$ について、線分 $AB$ とは反対の側にある。よって $O$ は三角形の内部にある。
+S 面積をたす
+$$\frac12\cdot1\cdot1\cdot\left(1+\frac35+\frac45\right)=\frac65$$
+= \frac65
+P 上の条件の式が $5\overrightarrow{OA}+12\overrightarrow{OB}+13\overrightarrow{OC}=\vec0$ のとき、三角形 $ABC$ の面積を求めよ。
+S 内積を求める | $25+144=169$ より $\overrightarrow{OA}\cdot\overrightarrow{OB}=0$ である。同じように $\overrightarrow{OB}\cdot\overrightarrow{OC}=-\frac{12}{13}$、$\overrightarrow{OC}\cdot\overrightarrow{OA}=-\frac5{13}$ となる。
+S 面積をたす
+$$\frac12\left(1+\frac5{13}+\frac{12}{13}\right)=\frac{15}{13}$$
+= \frac{15}{13}
+C (lambda f:near(f(3,4,5),6/5) and near(f(5,12,13),15/13))(lambda p,q,r:abs(1*(-q/r)-0*(1)-( -p/r-1)*0+0 - (0-1)*0 + ( (0-1)*(-q/r) - (1)*(-p/r-1) ) - (-q/r))/2)
+
+@ C-1-1 | 2つのベクトルの式から大きさの範囲を求める（難関大型）
+Q ベクトル $\vec a,\vec b$ が $|2\vec a+\vec b|=2$、$|\vec a-\vec b|=1$ をみたすとき、$|\vec a+\vec b|$ のとりうる値の範囲を求めよ。
+A $\vec a,\vec b$ のままだと、大きさも内積もわからない。<b>大きさのわかっているベクトルを新しい文字</b>にし、求めるものをそれで表す。
+K $|\vec p|$ と $|\vec q|$ が決まっていれば、自由に動くのは2つのなす角だけになる。
+S 新しい文字でおく | $\vec p=2\vec a+\vec b$、$\vec q=\vec a-\vec b$ とおくと $|\vec p|=2$、$|\vec q|=1$ である。
+$$\vec a=\frac{\vec p+\vec q}3,\qquad\vec b=\frac{\vec p-2\vec q}3$$
+S 求めるものを表す
+$$\vec a+\vec b=\frac{2\vec p-\vec q}3$$
+S 2乗する | $\vec p$ と $\vec q$ のなす角を $\theta$ とすると $\vec p\cdot\vec q=2\cos\theta$ である。
+$$|2\vec p-\vec q|^2=4\cdot4-4\cdot2\cos\theta+1=17-8\cos\theta$$
+S 範囲を求める | $-1\leqq\cos\theta\leqq1$ より $9\leqq|2\vec p-\vec q|^2\leqq25$ なので、$3\leqq|2\vec p-\vec q|\leqq5$ である。$3$ でわる。
+= 1\leqq|\vec a+\vec b|\leqq\frac53
+P $|\vec a+2\vec b|=3$、$|2\vec a-\vec b|=1$ のとき、$|\vec a+\vec b|$ のとりうる値の範囲を求めよ。
+S 新しい文字でおく | $\vec p=\vec a+2\vec b$、$\vec q=2\vec a-\vec b$ とおくと $\vec a+\vec b=\frac{3\vec p+\vec q}5$ である。
+S 範囲を求める | $|3\vec p|=9$、$|\vec q|=1$ なので $8\leqq|3\vec p+\vec q|\leqq10$ となる。
+= \frac85\leqq|\vec a+\vec b|\leqq2
+C (lambda z:near(abs(4-z).min()/3,1,1e-6) and near(abs(4-z).max()/3,5/3,1e-6) and near(abs(9+z).min()/5,1.6,1e-6) and near(abs(9+z).max()/5,2,1e-6))(np.exp(1j*np.linspace(0,7,99999)))
+
+@ C-1-2 | ねじれの位置にある2直線の最短距離（難関大型）
+Q 空間で、原点 $O$ を通り $\vec u=(1,0,1)$ に平行な直線を $l$、点 $A(4,0,1)$ を通り $\vec v=(0,1,1)$ に平行な直線を $m$ とする。$l$ 上の点 $P$ と $m$ 上の点 $Q$ の距離の最小値と、そのときの $P,Q$ の座標を求めよ。
+A 2点を別々の文字で表す。距離が最小になるのは、<b>$\overrightarrow{PQ}$ が $l$ と $m$ の両方に垂直</b>なときである。
+K 2つの垂直条件から、2つの文字の連立方程式ができる。
+S 点を文字で表す | $P(s,0,s)$、$Q(4,t,1+t)$ とおく。
+$$\overrightarrow{PQ}=(4-s,\ t,\ 1+t-s)$$
+S 垂直の条件
+$$\overrightarrow{PQ}\cdot\vec u=(4-s)+(1+t-s)=5-2s+t=0$$
+$$\overrightarrow{PQ}\cdot\vec v=t+(1+t-s)=1-s+2t=0$$
+S 連立して解く | $t=2s-5$ を2つ目に代入すると $1-s+4s-10=0$ より $s=3$、$t=1$ である。
+$$\overrightarrow{PQ}=(1,1,-1),\qquad|\overrightarrow{PQ}|=\sqrt3$$
+S 最小である理由 | ほかの点 $P',Q'$ をとると $\overrightarrow{P'Q'}=\overrightarrow{PQ}+\vec w$（$\vec w$ は $\vec u$ と $\vec v$ でつくられるベクトル）と書ける。$\overrightarrow{PQ}\perp\vec w$ より、次の式が成り立つ。
+$$|\overrightarrow{P'Q'}|^2=|\overrightarrow{PQ}|^2+|\vec w|^2\geqq|\overrightarrow{PQ}|^2$$
+= \sqrt3,\quad P(3,0,3),\quad Q(4,1,2)
+P 原点を通り $(1,1,0)$ に平行な直線と、点 $(0,0,3)$ を通り $(1,-1,1)$ に平行な直線の最短距離を求めよ。
+S 点を文字で表す | $P(s,s,0)$、$Q(t,-t,3+t)$ とおくと $\overrightarrow{PQ}=(t-s,\ -t-s,\ 3+t)$ である。
+S 垂直の条件 | $-2s=0$、$3t+3=0$ より $s=0$、$t=-1$ となる。$\overrightarrow{PQ}=(-1,1,2)$ である。
+= \sqrt6
+C near(opt.minimize(lambda p:(4-p[0])**2+p[1]**2+(1+p[1]-p[0])**2,[0,0]).fun,3,1e-6) and near(opt.minimize(lambda p:(p[1]-p[0])**2+(p[1]+p[0])**2+(3+p[1])**2,[0,0]).fun,6,1e-6)
+
+@ C-1-2 | 点光源がつくる球の影（難関大型）
+Q 球面 $x^2+y^2+(z-1)^2=1$ がある。点 $A(0,-2,2)$ に光源を置くとき、この球が平面 $z=0$ の上につくる影の範囲を求めよ。
+A 影の点 $X$ は、<b>直線 $AX$ が球とぶつかる点</b>である。球の中心と直線の距離が、半径以下になる条件を式にする。
+K 点と直線の距離は、内積で求められる。なす角を使うと $\cos$ の不等式1つですむ。
+S ベクトルをおく | 球の中心を $C(0,0,1)$、影の点を $X(x,y,0)$ とする。
+$$\overrightarrow{AC}=(0,2,-1),\qquad\overrightarrow{AX}=(x,y+2,-2)$$
+S ぶつかる条件 | $AC=\sqrt5$、半径は $1$ なので、$A$ からの接線の長さは $\sqrt{5-1}=2$ である。$\angle CAX=\theta$ とおくと、条件は $\cos\theta\geqq\frac2{\sqrt5}$ となる。
+$$\frac{\overrightarrow{AC}\cdot\overrightarrow{AX}}{\sqrt5\,|\overrightarrow{AX}|}\geqq\frac2{\sqrt5}\iff\overrightarrow{AC}\cdot\overrightarrow{AX}\geqq2|\overrightarrow{AX}|$$
+S 座標を入れる | $\overrightarrow{AC}\cdot\overrightarrow{AX}=2(y+2)+2=2y+6$ である。
+$$y+3\geqq\sqrt{x^2+(y+2)^2+4}$$
+S 2乗して整理する | 右辺は正なので $y+3>0$ で、両辺を2乗できる。
+$$y^2+6y+9\geqq x^2+y^2+4y+8\iff y\geqq\frac{x^2-1}2$$
+このとき $y\geqq-\frac12$ なので、$y+3>0$ もみたされる。影のふちは放物線になる。
+= y\geqq\frac{x^2-1}2,\quad z=0
+P 光源を点 $(0,0,4)$ に置いたときの、上の球の影の範囲を求めよ。
+S ベクトルをおく | $\overrightarrow{AC}=(0,0,-3)$、$\overrightarrow{AX}=(x,y,-4)$ で、接線の長さは $\sqrt{9-1}=2\sqrt2$ である。
+S 条件を整理する
+$$12\geqq2\sqrt2\cdot\sqrt{x^2+y^2+16}\iff x^2+y^2\leqq2$$
+= x^2+y^2\leqq2,\quad z=0
+C (lambda hit:all(hit((0,-2,2),a,b)==(b>=(a*a-1)/2) and hit((0,0,4),a,b)==(a*a+b*b<=2) for a,b in np.random.default_rng(4).uniform(-2.5,2.5,(2000,2))))(lambda A,a,b:(lambda A,X,C2:(lambda w:np.dot(w-(np.dot(w,X-A)/np.dot(X-A,X-A))*(X-A),w)<=1)(C2-A))(np.array(A,float),np.array([a,b,0.]),np.array([0,0,1.])))
+
+@ C-2-1 | 直交する2本の接線の交点の軌跡（難関大型）
+Q 楕円 $\dfrac{x^2}4+y^2=1$ に2本の接線をひき、それらが垂直に交わるとき、その交点 $P$ の軌跡を求めよ。
+A 点 $P(X,Y)$ を通る直線が接する条件は、傾き $m$ の2次方程式になる。<b>2つの解の積が $-1$</b> であることを使う。
+K 接線の傾きは求めなくてよい。解と係数の関係だけで軌跡が出る。軸に平行な接線は別に調べる。
+S 接線の条件 | $y=mx+n$ を代入すると $(1+4m^2)x^2+8mnx+4n^2-4=0$ である。重解をもつ条件を求める。
+$$16m^2n^2-(1+4m^2)(4n^2-4)=0\iff n^2=4m^2+1$$
+S $P$ を通る条件 | $n=Y-mX$ を代入し、$m$ について整理する。
+$$(X^2-4)m^2-2XYm+Y^2-1=0$$
+S 垂直の条件 | $X\neq\pm2$ のとき、2つの解の積が $-1$ である。
+$$\frac{Y^2-1}{X^2-4}=-1\iff X^2+Y^2=5$$
+このとき $X^2-4$ と $Y^2-1$ は符号がちがうので、異なる2つの実数解がある。
+S 軸に平行な接線 | $X=\pm2$ のとき、接線 $x=\pm2$ と垂直な接線は $y=\pm1$ である。交点 $(\pm2,\pm1)$ も $X^2+Y^2=5$ をみたす。
+= \text{円}\ x^2+y^2=5
+P 放物線 $y^2=4x$ に2本の接線をひき、それらが垂直に交わるとき、交点の軌跡を求めよ。
+S 接線の式 | 傾き $m$ の接線は $y=mx+\frac1m$ である。$(X,Y)$ を通る条件は $Xm^2-Ym+1=0$ となる。
+S 垂直の条件 | 解の積より $\frac1X=-1$ なので $X=-1$ である。このとき判別式は $Y^2+4>0$ で、$Y$ はすべての実数をとる。
+= \text{直線}\ x=-1
+C all((lambda X,Y:(lambda r:near(r[0]*r[1],-1))(np.roots([X*X-4,-2*X*Y,Y*Y-1])))(5**.5*math.cos(a),5**.5*math.sin(a)) for a in(.3,1,2,4))
+
+@ C-2-1 | 楕円の焦点から出た光の反射（教員採用試験型）
+Q 楕円 $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1$（$a>b>0$）の焦点を $F(c,0)$、$F'(-c,0)$ とする。楕円上の点 $P(x_1,y_1)$ での接線は、$PF$、$PF'$ と等しい角をなすことを証明せよ。
+A 角を直接求めるのは大変である。焦点から接線にひいた垂線の長さを使い、<b>角のサインが等しい</b>ことを示す。
+K $PF$ と $PF'$ は、$x_1$ の1次式で表せる。これが垂線の長さの式とぴったり合う。
+S 焦点までの距離 | $c^2=a^2-b^2$ と $y_1^2=b^2-\frac{b^2}{a^2}x_1^2$ を使う。
+$$PF^2=(x_1-c)^2+y_1^2=\left(a-\frac cax_1\right)^2$$
+$|x_1|\leqq a$、$c<a$ なので $PF=a-\frac cax_1$、同じように $PF'=a+\frac cax_1$ である。
+S 垂線の長さ | 接線は $\frac{x_1x}{a^2}+\frac{y_1y}{b^2}=1$ である。$N=\sqrt{\frac{x_1^2}{a^4}+\frac{y_1^2}{b^4}}$ とし、$F,F'$ から接線にひいた垂線の長さを $d,d'$ とする。
+$$d=\frac1N\left(1-\frac{cx_1}{a^2}\right),\qquad d'=\frac1N\left(1+\frac{cx_1}{a^2}\right)$$
+S 比をとる | $PF=a\left(1-\frac{cx_1}{a^2}\right)$ なので、次のようになる。
+$$\frac d{PF}=\frac1{aN}=\frac{d'}{PF'}$$
+S 結論 | $\frac d{PF}$ と $\frac{d'}{PF'}$ は、接線と $PF$、$PF'$ がなす角（$90^\circ$ 以下）のサインである。サインが等しいので、2つの角は等しい。
+よって、1つの焦点から出た光は、楕円で反射してもう1つの焦点を通る。
+= \frac d{PF}=\frac{d'}{PF'}\ \text{より、2つの角は等しい}
+P 楕円 $\dfrac{x^2}{25}+\dfrac{y^2}9=1$ の任意の接線に、2つの焦点からひいた垂線の長さの積を求めよ。
+S 積をつくる | $a=5$、$b=3$、$c=4$ とする。上の式から $dd'=\frac1{N^2}\left(1-\frac{c^2x_1^2}{a^4}\right)$ である。
+S $N^2$ を直す | $\frac{y_1^2}{b^4}=\frac1{b^2}-\frac{x_1^2}{a^2b^2}$ を使う。
+$$N^2=\frac1{b^2}\left(1-\frac{(a^2-b^2)x_1^2}{a^4}\right)=\frac1{b^2}\left(1-\frac{c^2x_1^2}{a^4}\right)$$
+よって $dd'=b^2$ となる。
+= 9
+C all((lambda X,Y:near((1-4*X/25)*(1+4*X/25)/(X*X/625+Y*Y/81),9) and near(math.hypot(X-4,Y),5-4*X/5))(5*math.cos(a),3*math.sin(a)) for a in(.3,1,2,4))
+
+@ C-2-2 | 焦点を極とする極方程式と弦（難関大型）
+Q 楕円 $\dfrac{x^2}{25}+\dfrac{y^2}{16}=1$ の焦点 $F(3,0)$ を極、$x$ 軸の正の向きを始線とする極座標を考える。
+(1) 楕円の極方程式を求めよ。
+(2) $F$ を通る直線が楕円と交わる2点を $P,Q$ とするとき、$\dfrac1{FP}+\dfrac1{FQ}$ は一定であることを示し、その値を求めよ。
+A 焦点からの長さが主役なので、直交座標ではなく<b>焦点を極にした極座標</b>を使う。もう1つの焦点からの距離の和が $10$ であることを使う。
+K $F$ を通る直線の両側の2点は、角が $\theta$ と $\theta+\pi$ になる。$\cos$ の符号だけが変わる。
+S (1) 図形の式にする | もう1つの焦点は $F'(-3,0)$ で、$FF'=6$、$PF+PF'=10$ である。$FP=r$、偏角を $\theta$ とすると $PF'=10-r$ となる。
+S (1) 余弦定理 | $\angle PFF'=\pi-\theta$ である。
+$$(10-r)^2=r^2+36-2\cdot r\cdot6\cos(\pi-\theta)=r^2+36+12r\cos\theta$$
+$$64=r(20+12\cos\theta)\iff r=\frac{16}{5+3\cos\theta}$$
+S (2) 2点の長さ | $P$ の偏角を $\theta$ とすると、$Q$ の偏角は $\theta+\pi$ である。
+$$\frac1{FP}=\frac{5+3\cos\theta}{16},\qquad\frac1{FQ}=\frac{5-3\cos\theta}{16}$$
+S (2) たす | $\cos\theta$ が消えて、$\theta$ によらない値になる。
+$$\frac1{FP}+\frac1{FQ}=\frac{10}{16}=\frac58$$
+= \text{(1) }r=\frac{16}{5+3\cos\theta}\qquad\text{(2) }\frac58
+P 放物線 $y^2=4x$ の焦点 $F(1,0)$ を通る直線が、放物線と2点 $P,Q$ で交わるとき、$\dfrac1{FP}+\dfrac1{FQ}$ の値を求めよ。
+S 極方程式 | $FP=r$、偏角を $\theta$ とする。$P$ から準線 $x=-1$ までの距離は $r\cos\theta+2$ で、これが $r$ に等しい。
+$$r=\frac2{1-\cos\theta}$$
+S たす | $\frac{1-\cos\theta}2+\frac{1+\cos\theta}2=1$ となる。
+= 1
+C all((lambda r:near((3+r*math.cos(a))**2/25+(r*math.sin(a))**2/16,1))(16/(5+3*math.cos(a))) for a in(0,1,2,3,5)) and (lambda r:near((r*math.sin(2))**2,4*(1+r*math.cos(2))))(2/(1-math.cos(2)))
+
+@ C-2-2 | 接線が軸に切り取られる長さが一定の曲線（難関大型）
+Q 曲線 $x=\cos^3\theta$、$y=\sin^3\theta$（$0<\theta<\dfrac\pi2$）上の点 $P$ での接線が、$x$ 軸、$y$ 軸と交わる点をそれぞれ $A,B$ とする。線分 $AB$ の長さは、$P$ の位置によらず一定であることを証明せよ。
+A 媒介変数のまま微分して接線をつくる。<b>$A,B$ の座標を $\theta$ で表す</b>と、とても簡単な形になる。
+K $\sin^2\theta+\cos^2\theta=1$ が使える形に、くくり出して整理する。
+S 接線の傾き
+$$\frac{dy}{dx}=\frac{3\sin^2\theta\cos\theta}{-3\cos^2\theta\sin\theta}=-\frac{\sin\theta}{\cos\theta}$$
+S 接線の方程式
+$$y-\sin^3\theta=-\frac{\sin\theta}{\cos\theta}(x-\cos^3\theta)$$
+S $A,B$ を求める | $y=0$ とすると $x=\cos^3\theta+\sin^2\theta\cos\theta=\cos\theta$ である。
+$x=0$ とすると $y=\sin^3\theta+\sin\theta\cos^2\theta=\sin\theta$ である。
+$$A(\cos\theta,0),\qquad B(0,\sin\theta)$$
+S 長さを求める
+$$AB=\sqrt{\cos^2\theta+\sin^2\theta}=1$$
+よって、$\theta$ によらず一定である。
+= AB=1\ \text{（一定）}
+P 曲線 $x=\theta-\sin\theta$、$y=1-\cos\theta$（$0<\theta<\pi$）上の点 $P$ での接線は、点 $(\theta,2)$ を通ることを証明せよ。
+S 接線の傾き
+$$\frac{dy}{dx}=\frac{\sin\theta}{1-\cos\theta}$$
+S 2点を結ぶ直線の傾き | $P$ と $(\theta,2)$ を結ぶ直線の傾きを変形する。
+$$\frac{2-(1-\cos\theta)}{\theta-(\theta-\sin\theta)}=\frac{1+\cos\theta}{\sin\theta}=\frac{\sin\theta}{1-\cos\theta}$$
+接線の傾きと等しいので、接線は点 $(\theta,2)$ を通る。
+= \frac{1+\cos\theta}{\sin\theta}=\frac{\sin\theta}{1-\cos\theta}\ \text{より、点}\ (\theta,2)\ \text{を通る}
+C near((1+math.cos(1))/math.sin(1),math.sin(1)/(1-math.cos(1)))
+
+@ C-2-3 | 分数の式で移った点がえがく図形（難関大型）
+Q 複素数 $z$ が $|z|=1$、$z\neq1$ をみたしながら動くとき、$w=\dfrac{2z+1}{z-1}$ で表される点 $w$ はどのような図形をえがくか。
+A $w$ の動きを直接は追えない。<b>$z$ を $w$ で表し</b>、わかっている条件 $|z|=1$ に代入する。
+K $|w-\alpha|=|w-\beta|$ は、2点 $\alpha,\beta$ を結ぶ線分の垂直二等分線である。
+S $z$ について解く | $w(z-1)=2z+1$ より $(w-2)z=w+1$ である。$w=2$ とすると $0=3$ となり矛盾するので、$w\neq2$ である。
+$$z=\frac{w+1}{w-2}$$
+S 条件に代入する
+$$|z|=1\iff|w+1|=|w-2|$$
+S 図形を読む | $w$ は2点 $-1$ と $2$ から等しい距離にある。2点を結ぶ線分の垂直二等分線で、実部が $\frac12$ の直線である。
+S 除く点を調べる | $z=1$ になるのは $w+1=w-2$ のときだが、これをみたす $w$ はない。よって、この直線の全体をえがく。
+= \text{2点}\ -1,\ 2\ \text{を結ぶ線分の垂直二等分線}\qquad\text{（実部が}\ \tfrac12\ \text{の直線）}
+P $|z|=2$ のとき、$w=\dfrac{z+1}{z-1}$ で表される点 $w$ がえがく図形を求めよ。
+S $z$ について解く | $z=\frac{w+1}{w-1}$ より $|w+1|=2|w-1|$ である。
+S 2乗して整理する | $(w+1)(\overline w+1)=4(w-1)(\overline w-1)$ より、次のようになる。
+$$w\overline w-\frac53w-\frac53\overline w+1=0\iff\left|w-\frac53\right|^2=\frac{25}9-1=\frac{16}9$$
+= \text{点}\ \frac53\ \text{を中心とする半径}\ \frac43\ \text{の円}
+C (lambda z:abs(((2*z+1)/(z-1)).real-.5).max()<1e-6)(np.exp(1j*np.linspace(.1,6.2,999))) and (lambda z:abs(abs((2*z+1)/(2*z-1)-5/3)-4/3).max()<1e-9)(np.exp(1j*np.linspace(.1,6.2,999)))
+
+@ C-2-3 | 正n角形の頂点を結ぶ線分の長さの積（難関大型）
+Q 半径 $1$ の円に内接する正 $n$ 角形（$n\geqq3$）の頂点を $A_0,A_1,\cdots,A_{n-1}$ とする。$A_0A_1\cdot A_0A_2\cdots A_0A_{n-1}=n$ を証明せよ。
+A 長さを三角関数で表すと、積が計算できない。頂点を<b>$z^n=1$ の解</b>とみて、因数分解の式に $z=1$ を代入する。
+K 2点の距離は、複素数の差の絶対値である。絶対値の積は、積の絶対値になる。
+S 複素数で表す | $\alpha=\cos\frac{2\pi}n+i\sin\frac{2\pi}n$ とし、$A_k$ を表す複素数を $\alpha^k$ とする。$A_0$ は $1$ である。
+$$A_0A_k=|1-\alpha^k|$$
+S 因数分解する | $1,\alpha,\alpha^2,\cdots,\alpha^{n-1}$ は $z^n=1$ の異なる $n$ 個の解である。
+$$z^n-1=(z-1)(z-\alpha)(z-\alpha^2)\cdots(z-\alpha^{n-1})$$
+S $z-1$ でわる | 左辺は $(z-1)(z^{n-1}+z^{n-2}+\cdots+z+1)$ とも因数分解できる。
+$$z^{n-1}+\cdots+z+1=(z-\alpha)(z-\alpha^2)\cdots(z-\alpha^{n-1})$$
+S $z=1$ を代入する | 左辺は $1$ が $n$ 個なので $n$ である。
+$$n=(1-\alpha)(1-\alpha^2)\cdots(1-\alpha^{n-1})$$
+両辺の絶対値をとると、証明する式になる。
+= A_0A_1\cdot A_0A_2\cdots A_0A_{n-1}=n
+P $\alpha=\cos\dfrac{2\pi}7+i\sin\dfrac{2\pi}7$ のとき、$\alpha+\alpha^2+\alpha^4$ の値を求めよ。
+S 共役な数をつくる | $s=\alpha+\alpha^2+\alpha^4$、$t=\alpha^3+\alpha^5+\alpha^6$ とおく。$\overline\alpha=\alpha^6$ なので $t=\overline s$ である。$1+\alpha+\cdots+\alpha^6=0$ より $s+t=-1$ となる。
+S 積を求める | 展開すると、$\alpha^7=1$ が3回、ほかの6つの累乗が1回ずつ出る。
+$$st=3+(\alpha+\alpha^2+\cdots+\alpha^6)=3-1=2$$
+$s,t$ は $x^2+x+2=0$ の2つの解である。
+S 虚部の符号 | $s$ の虚部は $\sin\frac{2\pi}7+\sin\frac{4\pi}7+\sin\frac{8\pi}7$ である。$\sin\frac{8\pi}7=-\sin\frac\pi7$ で、$\sin\frac{2\pi}7>\sin\frac\pi7$ なので正になる。
+= \frac{-1+\sqrt7\,i}2
+C (lambda e:abs(e+e**2+e**4-(-1+7**.5*1j)/2)<1e-9)(np.exp(2j*math.pi/7)) and all(near(abs(np.prod([1-np.exp(2j*math.pi*k/m) for k in range(1,m)])),m) for m in range(3,12))

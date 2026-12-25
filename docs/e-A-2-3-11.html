@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>例題11 全部の目が出るまでの回数の期待値（難関大型）（条件付き確率・期待値） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="条件付き確率・期待値の難問 例題11：全部の目が出るまでの回数の期待値（難関大型）">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="subject-A.html">数学A</a> ＞ <a href="u-A-2-3.html">条件付き確率・期待値</a></p><!-- 広告枠（上）：AdSense承認後、ここに広告コードを貼る --><div class="lesson"><h1 class="lh"><span class="lb">例題 11</span><span class="ls">場合の数と確率　全部の目が出るまでの回数の期待値（難関大型）</span></h1><div class="qbox" data-v="q"><p>1個のさいころを、\(1\) から \(6\) までの目が全部少なくとも1回ずつ出るまで投げ続ける。投げる回数の期待値を求めよ。ただし、1回の試行で確率 \(p\) で起こることが初めて起こるまでの回数の期待値が \(\frac1p\) であることは使ってよい。</p></div><div class="bar" data-v="h"><h2>解き方（まず考え方）</h2><p>一度に全部を考えない。<b>「新しい目が1つ増えるまで」</b>の回数に区切り、期待値をたす。</p><div class="kotsu"><b>コツ</b>和の期待値は、期待値の和になる。むずかしい回数は、小さい待ち時間に分ける。</div></div><div class="bar sol"><h2>解答</h2><div class="step" data-v="s1"><div class="sh2"><span class="badge">STEP 1</span> 区切る</div><div class="sb"><p>すでに \(k\) 種類の目が出ているとき、次に新しい目が出るまでの回数を \(X_k\) とする（\(k=0,1,\cdots,5\)）。投げる回数は次のように表せる。</p>\[X_0+X_1+X_2+X_3+X_4+X_5\]</div></div><div class="step" data-v="s2"><div class="sh2"><span class="badge">STEP 2</span> それぞれの期待値</div><div class="sb"><p>\(k\) 種類出ているとき、1回で新しい目が出る確率は \(\frac{6-k}6\) である。</p>\[E(X_k)=\frac6{6-k}\]</div></div><div class="step" data-v="s3"><div class="sh2"><span class="badge">STEP 3</span> たし合わせる</div><div class="sb">\[\begin{aligned}&\frac66+\frac65+\frac64+\frac63+\frac62+\frac61\\[3pt]&=6\left(1+\frac12+\frac13+\frac14+\frac15+\frac16\right)\end{aligned}\]\[=6\cdot\frac{49}{20}=\frac{147}{10}\]</div></div></div><div class="abox" data-v="a"><p class="ah">【答案（テストに書く形）】</p>\[\frac{147}{10}\ \text{回}\]<p class="mark">答</p></div><div class="bar"><h2>練習問題 11</h2><ol class="prac"><li data-v="p1">4種類の景品が同じ確率で1つずつ出るくじを、4種類が全部そろうまで引く。引く回数の期待値を求めよ。</li></ol></div><div class="nav2"><a href="a-A-2-3-11.html">練習問題11の解答を見る</a></div><div class="nav2"><a class="g" href="e-A-2-3-10.html">← 例題10</a><a class="g" href="e-A-2-3-12.html">例題12 →</a></div></div><!-- 広告枠（下）：AdSense承認後、ここに広告コードを貼る -->
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:ずんだもん ／ VOICEVOX:もち子(cv 明日葉よもぎ)</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script type="application/json" id="voice-data">{"parts": [{"id": "q", "label": "問題", "text": "レイダイ11。\nゼンブのメがデルまでのカイスーのキタイチ（ナンカンオオガタ）\nイッコのさいころを、1、から、6、までのメがゼンブスクナクともイッカイずつデルまでナゲツヅケル。ナゲルカイスーのキタイチをモトメヨ。ただし、イッカイのシコーでカクリツ、ピーでオコルことがハジメテオコルまでのカイスーのキタイチが、ピーブンの1であることはツカッてよい。", "h": "9bbe7858ce"}, {"id": "h", "label": "考え方", "text": "トキカタとコツです。\nイチドにゼンブをカンガエない。「アタラシイメが1つフエルまで」のカイスーにクギリ、キタイチをたす。\nコツ。\nワのキタイチは、キタイチのワになる。むずかしいカイスーは、チイサイマチジカンにワケル。", "h": "3f18b2cf04"}, {"id": "s1", "label": "STEP 1", "text": "ステップ1。\nクギル。\nすでに、ケー、シュルイのメがデているとき、ツギにアタラシイメがデルまでのカイスーを、エックスケーとする（ケー、イコール、ゼロ、1、イカクリカエシ、5）。ナゲルカイスーはツギのようにアラワセル。\nエックスゼロたすエックス1たすエックス2たすエックス3たすエックス4たすエックス5", "h": "494fa015a9"}, {"id": "s2", "label": "STEP 2", "text": "ステップ2。\nそれぞれのキタイチ。\nケー、シュルイデているとき、イッカイでアタラシイメがデルカクリツは、6ブンの、6ひくケーである。\nイーかっこ、エックスケー、イコール、6ひくケー、ブンの、6", "h": "18c7c5c50f"}, {"id": "s3", "label": "STEP 3", "text": "ステップ3。\nタシアワセル。\n6ブンの6たす5ブンの6たす4ブンの6たす3ブンの6たす2ブンの6たす1ブンの6、イコール、6かっこ、1たす2ブンの1たす3ブンの1たす4ブンの1たす5ブンの1たす6ブンの1\nイコール、6かける20ブンの49、イコール、10ブンの147", "h": "3817b46047"}, {"id": "a", "label": "答案", "text": "トウアンは、10ブンの147、カイになります", "h": "b41ad073cc"}, {"id": "p1", "label": "練習1", "text": "レンシュウモンダイ、1。\n4シュルイのケイヒンがオナジカクリツで1つずつデルくじを、4シュルイがゼンブそろうまでヒク。ヒクカイスーのキタイチをモトメヨ。", "h": "040cbe6228"}], "side": 1}</script><script src="voice.js?v=1" defer></script><script src="video.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="stars.js?v=1"></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

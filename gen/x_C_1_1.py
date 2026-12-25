@@ -39,7 +39,7 @@ def b8(a,b):
     f=sp.expand((Av+tt*Bv).dot(Av+tt*Bv)); t0=sp.solve(sp.diff(f,tt),tt)[0]; mn=f.subs(tt,t0)
     for t_ in np.linspace(-5,5,1001): assert float(f.subs(tt,t_))>=float(mn)-1e-9
     st=[("2乗する","<p>"+D(r"|\vec a+t\vec b|^2=|\vec a|^2+2t\,\vec a\cdot\vec b+t^2|\vec b|^2=%s"%L(f))),
-        ("平方完成","<p>"+D(r"%s\left(t%s\right)^2+%s"%(L(Bv.dot(Bv)),L(-t0) if t0!=0 else "",L(mn)))+"</p>"),
+        ("平方完成","<p>"+D(r"%s\left(t%s\right)^2+%s"%(L(Bv.dot(Bv)),("+" if t0<0 else "")+L(-t0) if t0!=0 else "",L(mn)))+"</p>"),
         ("最小","<p>"+I("t=%s"%L(t0))+" のとき "+I("|\\vec a+t\\vec b|^2=%s"%L(mn))+"、最小値は "+I(L(sp.sqrt(mn)))+"。</p>")]
     return r"$\vec a=(%d,%d),\ \vec b=(%d,%d)$ とする。実数 $t$ が変化するとき、$|\vec a+t\vec b|$ の最小値と、そのときの $t$ の値を求めよ。"%(a[0],a[1],b[0],b[1]),st,r"t=%s,\ \text{最小値 }%s"%(L(t0),L(sp.sqrt(mn)))
 o=[b8(*v) for v in [((3,1),(1,2)),((2,4),(1,1)),((5,0),(1,2)),((1,3),(2,-1)),((4,2),(1,3))]]
