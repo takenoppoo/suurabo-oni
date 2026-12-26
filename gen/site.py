@@ -101,12 +101,24 @@ def top():
     b=f"""
 <section class="hero"><span class="hm">HARD MODE</span><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI">
 <p>高校数学の難問に挑む問題集。「目次 → 単元 → 例題」の順にたどれます。難問も、例題の手順を1つずつ追えば解けるように、途中の計算を省かずに解説します。単元は順に追加していきます。</p></section>
+<!-- 数ラボへ飛ぶ枠 -->
+<style>
+.lab-link{{display:flex;align-items:center;gap:20px;margin:14px 0;padding:14px 20px;border:2px solid #1F4E9A;border-radius:12px;background:#EEF3FC;color:#222;text-decoration:none}}
+.lab-link:hover{{background:#dfe9fa}}
+.lab-link:focus-visible{{outline:3px solid #1F4E9A;outline-offset:3px}}
+.lab-link img{{flex:none;width:210px;height:auto;display:block}}
+.lab-link .ot{{flex:1;min-width:0;line-height:1.6}}
+.lab-link .ot strong{{display:block;font-size:1.15rem;color:#1F4E9A}}
+.lab-link .ot span{{display:block;font-size:.92rem;color:#444}}
+.lab-link .og{{flex:none;background:#1F4E9A;color:#fff;font-weight:700;padding:8px 18px;border-radius:6px;white-space:nowrap}}
+@media(max-width:680px){{.lab-link{{flex-direction:column;gap:10px;padding:14px 16px 16px;text-align:center}}.lab-link .ot{{flex:none}}.lab-link .og{{align-self:stretch}}}}
+@media print{{.lab-link{{display:none}}}}
+</style>
+<a class="lab-link" href="/index.html"><img src="/logo-hero.png" alt="数ラボ" width="700" height="308"><span class="ot"><strong>基礎から学ぶなら、数ラボ</strong><span>難問の前に、基礎の例題を手順を追って練習できます。</span></span><span class="og">数ラボへ</span></a>
 {AD_TOP}
 <h2 class="sh">目次</h2>
 <div class="cards">{cards}</div>
 <p class="small">※「準備中」の単元は、できあがり次第公開します。</p>
-<h2 class="sh">関連サイト</h2>
-<div class="cards"><a class="card" href="https://takenoppoo.github.io/index.html" style="grid-column:1/-1"><span class="lbadge">基礎</span><strong>基礎から学ぶ（数ラボ）</strong><span class="small">数ラボ鬼の前に、まず基礎を固めたい人向け。</span></a></div>
 {AD_BTM}
 """
     return page(SITE_NAME,"高校数学（数学I・A・II・B・III・C）の難問を、例題の手順を追って練習できる問題集。",b)
