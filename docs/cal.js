@@ -80,11 +80,13 @@ function back(){if(!document.body.contains(grid)){document.removeEventListener('
 document.addEventListener('visibilitychange',back);window.addEventListener('focus',back);
 })();
 // ===== アプリとして入れる =====
-(function(){var box=document.getElementById('inst');if(!box)return;var dp=null,btn=document.getElementById('instBtn'),hint=document.getElementById('instHint');
+(function(){var box=document.getElementById('inst');if(!box)return;var dp=null,done=false,btn=document.getElementById('instBtn'),hint=document.getElementById('instHint');
  var st=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(st)return;
- window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;box.classList.add('show');btn.hidden=false});
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;hint.hidden=true;box.classList.add('show');btn.hidden=false});
  btn.onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;box.classList.remove('show')})};
  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);if(ios){box.classList.add('show');hint.hidden=false}
- window.addEventListener('appinstalled',function(){box.classList.remove('show')});
+ /* 数ラボ本編のアプリが先に入っていると、ブラウザは鬼の「入れる」ボタンを出さないので、手で入れる方法を見せる */
+ else setTimeout(function(){if(dp||done)return;hint.textContent='アプリとして入れるには：Chrome の右上の「⋮」→「ホーム画面に追加」（パソコンは「キャスト、保存、共有」→「ページをアプリとしてインストール」）。もう入れてあれば、そのまま使えます。';box.classList.add('show');hint.hidden=false},4000);
+ window.addEventListener('appinstalled',function(){done=true;box.classList.remove('show')});
  if('serviceWorker'in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 })();

@@ -172,7 +172,7 @@ def run():
             h=re.sub(r'(<h2 class="sh">目次</h2>)',lambda m:'<!--lab-->'+top+'<!--/lab-->\n'+m.group(1),h,count=1)
             h=re.sub(r'(<p class="small">※「準備中」の単元は[^\n]*\n)',r'\1'+'<!--lab--><div id="progBox"></div><!--/lab-->\n',h,count=1)
             ex=f'<script src="range.js?v={V}" defer></script><script src="cal.js?v={V}" defer></script><script src="reco.js?v={V}" defer></script>'
-            h=h.replace('<meta charset="utf-8">\n','<meta charset="utf-8">\n<!--lab-head--><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#b81f36"><!--/lab-head-->\n',1)
+            h=h.replace('<meta charset="utf-8">\n','<meta charset="utf-8">\n<!--lab-head--><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#b81f36"><!--/lab-head-->\n',1)
         elif f.startswith('subject-'): ex=f'<script src="reco.js?v={V}" defer></script>'
         elif f=='privacy.html':
             h=h.replace('<section class="bar navy"><h2>個人情報の取り扱い</h2>','<!--lab-->'+open(os.path.join(HERE,'lab_privacy.html'),encoding='utf-8').read()+'<!--/lab-->\n<section class="bar navy"><h2>個人情報の取り扱い</h2>',1)
