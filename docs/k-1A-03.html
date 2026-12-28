@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動く2点と三角形の面積（共通テスト 数学I・A） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：動く2点と三角形の面積。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k1A">数学I・A</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学I・A　3</span><span class="ls">動く2点と三角形の面積</span></h1><p class="ks">令和6年度 数学I・A 第2問〔1〕の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>座標平面上に、4点 \(\mathrm A(0,0)\)、\(\mathrm B(8,0)\)、\(\mathrm C(8,6)\)、\(\mathrm D(0,6)\) を頂点とする長方形がある。2点P、Qは同時に出発し、次のように動く。</p><p>・Pは、Aを出発し、毎秒1の速さで辺AB上をBに向かって動く。</p><p>・Qは、Bを出発し、毎秒2の速さで辺BC、CD上を、B→C→Dの順に動く。</p><p>QがDに着いたとき、2点は止まる。出発してから \(t\) 秒後の △DPQ の面積を \(S\) とする（QがDにあるときは \(S=0\) とする）。</p><div class="figbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 238" width="300" height="238" role="img" aria-label="長方形ABCDの辺の上を動く2点P、Q"><polygon points="34.0,203.8 260.4,203.8 260.4,34.0 34.0,34.0" fill="none" stroke="#222" stroke-width="2.2" stroke-linejoin="round"/><polygon points="34.0,34.0 90.6,203.8 260.4,90.6" fill="rgba(31,95,191,.13)" stroke="#c0283c" stroke-width="2.4" stroke-linejoin="round"/><text x="23.0" y="218.7" text-anchor="middle" font-size="17" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">A</text><text x="272.4" y="218.7" text-anchor="middle" font-size="17" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">B</text><text x="272.4" y="31.9" text-anchor="middle" font-size="17" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">C</text><text x="23.0" y="31.9" text-anchor="middle" font-size="17" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">D</text><circle cx="90.6" cy="203.8" r="4" fill="#c0283c"/><text x="90.6" y="225.7" text-anchor="middle" font-size="17" font-weight="700" fill="#c0283c" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">P</text><circle cx="260.4" cy="90.6" r="4" fill="#c0283c"/><text x="275.4" y="96.5" text-anchor="middle" font-size="17" font-weight="700" fill="#c0283c" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">Q</text><text x="185.2" y="224.3" text-anchor="middle" font-size="13" font-weight="700" fill="#8a8f9c" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">→ 毎秒1</text><text x="147.2" y="27.2" text-anchor="middle" font-size="15" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">8</text><text x="22.0" y="124.1" text-anchor="middle" font-size="15" font-weight="700" fill="#222" stroke="#fff" stroke-width="3" paint-order="stroke" font-family="KaTeX_Main,'Times New Roman','Noto Sans CJK JP','Hiragino Sans',sans-serif">6</text></svg></div><p>(1) Qが止まるのは、出発してから <span class="kb">ア</span> 秒後である。</p><p>(2) \(0\leqq t\leqq3\) のとき、\(S=t^2-\boxed{\,\text{イ}\,}t+\boxed{\,\text{ウエ}\,}\) であり、この範囲での \(S\) の最小値は \(\dfrac{\boxed{\,\text{オカ}\,}}{\boxed{\,\text{キ}\,}}\) である。</p><p>(3) \(3\leqq t\leqq\boxed{\,\text{ア}\,}\) のとき、\(S=\boxed{\,\text{クケ}\,}-\boxed{\,\text{コ}\,}t\) である。</p><p>(4) 出発してから止まるまでに、\(S\) が22以下である時間は、合わせて \(\dfrac{\boxed{\,\text{サシ}\,}}{\boxed{\,\text{ス}\,}}\) 秒間である。</p></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/1A-03.mp4?v=d9d33b5d" data-t="動く2点と三角形の面積"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>Qがどの辺の上にいるかで場合を分ける。面積は「長方形 − まわりの直角三角形」で出す。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> (1) 止まる時こく</div><div class="sb"><p>Qの道のりは、6と8で14。毎秒2なので、7秒で着きます。</p>\[(6+8)\div2=\textcolor{#c0283c}{7}\ \text{秒}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (2) Qが辺BCの上にいるとき</div><div class="sb"><p>3秒後までは、QはBCの上です。</p>\[\mathrm P(t,0),\quad \mathrm Q(8,2t)\]<p>長方形の48から、まわりの直角三角形を3つ引きます。</p>\[S\]\[=48-3t-t(8-t)-4(6-2t)\]<p>整理すると、2次関数になります。</p>\[S=\textcolor{#c0283c}{t^2-3t+24}\]<p>平方完成すると、2分の3秒のとき最小で、4分の87です。</p>\[S=\left(t-\frac32\right)^2+\frac{87}4\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (3) Qが辺CDの上にいるとき</div><div class="sb"><p>今度は、底辺がDQ、高さがいつも6の三角形です。</p>\[\mathrm{DQ}=14-2t,\quad \text{高さ}\ 6\]<p>だから、まっすぐ減っていきます。</p>\[S=\frac12(14-2t)\times6\]\[=\textcolor{#c0283c}{42-6t}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (4) 22以下の時間</div><div class="sb"><p>前半は、2次不等式を解くと、1秒から2秒までの1秒間です。</p>\[t^2-3t+24\leqq22\ \]\[\Rightarrow\ \textcolor{#c0283c}{1\leqq t\leqq2}\]<p>後半は、3分の10秒から7秒までで、3分の11秒間です。</p>\[42-6t\leqq22\ \]\[\Rightarrow\ \textcolor{#c0283c}{\tfrac{10}3\leqq t\leqq7}\]<p>合わせて、3分の14秒間です。</p>\[1+\frac{11}3=\textcolor{#c0283c}{\frac{14}3}\]</div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>ア</b><span>7</span></div><div><b>イ</b><span>3</span></div><div><b>ウエ</b><span>24</span></div><div><b>オカ</b><span>87</span></div><div><b>キ</b><span>4</span></div><div><b>クケ</b><span>42</span></div><div><b>コ</b><span>6</span></div><div><b>サシ</b><span>14</span></div><div><b>ス</b><span>3</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>動く点は「どの辺にいるか」で場合分け。面積は、全体から引く。</div></div><div class="nav2"><a class="g" href="k-1A-02.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-1A-04.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

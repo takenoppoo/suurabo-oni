@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>くじの期待値と参加料（共通テスト 数学I・A） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：くじの期待値と参加料。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k1A">数学I・A</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学I・A　13</span><span class="ls">くじの期待値と参加料</span></h1><p class="ks">令和7年度 数学I・A 第4問の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>当たり3本、はずれ7本の合わせて10本のくじがある。次の2つのゲームを考える。どちらも、引いたくじはもどさない。</p><p>A：くじを同時に2本引く。2本とも当たりなら600円、1本だけ当たりなら150円もらえる。</p><p>B：くじを1本ずつ、当たりが出るまで引く。ただし、引けるのは3本までとする。1本目が当たりなら300円、2本目で当たりなら120円、3本目で当たりなら40円もらえる。</p><p>(1) Aで、2本とも当たる確率は \(\dfrac{\boxed{\,\text{ア}\,}}{\boxed{\,\text{イウ}\,}}\)、1本だけ当たる確率は \(\dfrac{\boxed{\,\text{エ}\,}}{\boxed{\,\text{オカ}\,}}\) である。よって、Aでもらえる金額の期待値は <span class="kb">キクケ</span> 円である。</p><p>(2) Bで、2本目で当たる確率は \(\dfrac{\boxed{\,\text{コ}\,}}{\boxed{\,\text{サシ}\,}}\)、3本目で当たる確率は \(\dfrac{\boxed{\,\text{ス}\,}}{\boxed{\,\text{セソ}\,}}\) である。よって、Bでもらえる金額の期待値は <span class="kb">タチツ</span> 円である。</p><p>(3) 参加料がどちらも120円のとき、もらえる金額の期待値が参加料より大きいゲームは <span class="kb kd">テ</span>。</p><div class="kc"><b>テ の解答群</b><ol><li><span class="m">⓪</span> Aだけである</li><li><span class="m">①</span> Bだけである</li><li><span class="m">②</span> AとBの両方である</li><li><span class="m">③</span> どちらでもない</li></ol></div><p>(4) Aの「1本だけ当たり」の賞金だけを変えて、Aの期待値をBの期待値以上にしたい。賞金を10円きざみで決めるとき、最も安い賞金は <span class="kb">トナニ</span> 円である。</p></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/1A-13.mp4?v=2861b77c" data-t="くじの期待値と参加料"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>期待値は「金額×確率」の合計。参加料とくらべれば、得か損かがわかる。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> (1) Aの確率</div><div class="sb"><p>2本とも当たりは、45通りのうち3通りです。</p>\[\frac{{}_3\mathrm C_2}{{}_{10}\mathrm C_2}=\frac3{45}=\textcolor{#c0283c}{\frac1{15}}\]<p>1本だけ当たりは、当たり3本とはずれ7本から1本ずつなので、21通りです。</p>\[\frac{3\times7}{45}=\textcolor{#c0283c}{\frac7{15}}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (1) Aの期待値</div><div class="sb"><p>金額と確率をかけて足すと、110円です。</p>\[600\times\frac1{15}+150\times\frac7{15}\]\[=40+70=\textcolor{#c0283c}{110}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (2) Bの確率</div><div class="sb"><p>2本目で当たるのは、1本目がはずれて、残り9本から当たりを引くときです。</p>\[\frac7{10}\times\frac39=\textcolor{#c0283c}{\frac7{30}}\]<p>3本目は、はずれ、はずれ、当たりの順です。</p>\[\frac7{10}\times\frac69\times\frac38=\textcolor{#c0283c}{\frac7{40}}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (2) Bの期待値</div><div class="sb"><p>1本目で当たる確率は、10分の3です。</p>\[300\times\frac3{10}+120\times\frac7{30}+40\times\frac7{40}\]\[=90+28+7=\textcolor{#c0283c}{125}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 5</span> (3) 参加料とくらべる</div><div class="sb"><p>参加料が120円なら、期待値で得なのはBだけです。</p>\[110&lt;120&lt;125\ \Rightarrow\ \textcolor{#c0283c}{B\text{だけ}}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 6</span> (4) 賞金を変える</div><div class="sb"><p>賞金をx円として、125円以上になるようにします。</p>\[40+\frac7{15}x\geqq125\]<p>解くと、約182円以上です。</p>\[x\geqq\frac{1275}7=182.1\cdots\]\[\textcolor{#c0283c}{190\ \text{円}}\]</div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>ア</b><span>1</span></div><div><b>イウ</b><span>15</span></div><div><b>エ</b><span>7</span></div><div><b>オカ</b><span>15</span></div><div><b>キクケ</b><span>110</span></div><div><b>コ</b><span>7</span></div><div><b>サシ</b><span>30</span></div><div><b>ス</b><span>7</span></div><div><b>セソ</b><span>40</span></div><div><b>タチツ</b><span>125</span></div><div><b>テ</b><span>①</span></div><div><b>トナニ</b><span>190</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>期待値＝金額×確率の合計。「以上」できざみがあるときは、切り上げる。</div></div><div class="nav2"><a class="g" href="k-1A-12.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-1A-14.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

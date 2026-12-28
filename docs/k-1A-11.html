@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外れ値・和の分散・仮説検定（共通テスト 数学I・A） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：外れ値・和の分散・仮説検定。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k1A">数学I・A</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学I・A　11</span><span class="ls">外れ値・和の分散・仮説検定</span></h1><p class="ks">令和7年度 数学I・A 第2問〔2〕の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>(1) 11人の通学時間（分）を小さい順に並べると</p>\[8,\ 10,\ 12,\ 14,\ 15,\ 16,\ 18,\ 20,\ 22,\ 24,\ 40\]<p>であった。四分位範囲は <span class="kb">アイ</span> 分である。「第1四分位数 − 1.5×四分位範囲」以下の値と、「第3四分位数 + 1.5×四分位範囲」以上の値を外れ値とすると、外れ値は <span class="kb">ウ</span> 個ある。</p><p>(2) 2つのテストの得点 \(x\)、\(y\) について、\(x\) の分散は9、\(y\) の分散は16、\(x\) と \(y\) の共分散は6であった。相関係数は <span class="kb">エ</span>.<span class="kb">オ</span> であり、合計点 \(x+y\) の分散は <span class="kb">カキ</span>、得点の差 \(x-y\) の分散は <span class="kb">クケ</span> である。</p><p>(3) ある店が、20人に新しい商品と今の商品を比べてもらったところ、15人が「新しいほうがよい」と答えた。このことから、新しいほうがよいと思う人のほうが多いと判断できるかを、「どちらを選ぶかは半々である」という仮説を立てて考える。コイン20枚を投げる実験を1000回行うと、表の枚数は次のようになった（12枚以下は省いてある）。</p><div class="ktw"><table class="tbl"><tr><th>表の枚数</th><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18以上</td></tr><tr><th>回数</th><td>74</td><td>37</td><td>15</td><td>5</td><td>1</td><td>0</td></tr></table></div><p>15枚以上になった割合は <span class="kb">コ</span>.<span class="kb">サ</span> % である。起こる割合が5%未満なら「ほとんど起こらない」とみなすとき、新しいほうがよいと思う人のほうが多いと <span class="kb kd">シ</span>。また、もし「新しいほうがよい」と答えたのが14人だったとすると、同じように考えて、多いと <span class="kb kd">ス</span>。</p><div class="kc"><b>シ・ス の解答群</b><ol><li><span class="m">⓪</span> 判断できる</li><li><span class="m">①</span> 判断できない</li></ol></div></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/1A-11.mp4?v=0ad4f993" data-t="外れ値・和の分散・仮説検定"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>和の分散には「共分散の2倍」がつく。検定は「半々だとしたら、どれくらいめずらしいか」を見る。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> (1) 四分位範囲と外れ値</div><div class="sb"><p>11人の真ん中は6番目。下の5人と上の5人の真ん中が、四分位数です。</p>\[Q_1=12,\quad Q_3=22\]<p>四分位範囲は10分です。</p>\[22-12=\textcolor{#c0283c}{10}\]<p>37以上か、−3以下なら外れ値です。</p>\[22+1.5\times10=37\]\[ 12-1.5\times10=-3\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (2) 相関係数</div><div class="sb"><p>共分散を、2つの標準偏差で割ります。分散は9と16なので、標準偏差は3と4です。</p>\[\frac{6}{3\times4}=\textcolor{#c0283c}{0.5}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (2) 和と差の分散</div><div class="sb"><p>平均との差を2乗すると、2abの部分が出ます。これが共分散の2倍です。</p>\[(a+b)^2=a^2+2ab+b^2\]\[x+y:\ 9+16+2\times6=\textcolor{#c0283c}{37}\]<p>差のときは、共分散の2倍を引きます。</p>\[x-y:\ 9+16-2\times6=\textcolor{#c0283c}{13}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (3) 半々だとしたら？</div><div class="sb"><p>コイン20枚で、表が15枚以上になったのは、1000回のうち21回です。</p>\[\frac{15+5+1}{1000}=\textcolor{#c0283c}{2.1\%}\]<p>半々なら、ほとんど起こらないことが起きた。だから、半々という仮説がおかしいと考えます。</p>\[2.1\%&lt;5\%\ \Rightarrow\ \textcolor{#c0283c}{\text{判断できる}}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 5</span> (3) 14人だったら</div><div class="sb"><p>14枚以上は58回で、5.8%です。これなら、たまたまでも起こりえます。</p>\[\frac{37+21}{1000}=5.8\%\geqq5\%\]\[\textcolor{#c0283c}{\text{判断できない}}\]</div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>アイ</b><span>10</span></div><div><b>ウ</b><span>1</span></div><div><b>エ</b><span>0</span></div><div><b>オ</b><span>5</span></div><div><b>カキ</b><span>37</span></div><div><b>クケ</b><span>13</span></div><div><b>コ</b><span>2</span></div><div><b>サ</b><span>1</span></div><div><b>シ</b><span>⓪</span></div><div><b>ス</b><span>①</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>検定は「たまたまで起こる割合」が5%より小さいかどうか。「15枚」ではなく「15枚以上」で数える。</div></div><div class="nav2"><a class="g" href="k-1A-10.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-1A-12.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>
