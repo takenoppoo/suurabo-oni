@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和積の公式と三角形（共通テスト 数学II・B・C） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：和積の公式と三角形。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k2B">数学II・B・C</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学II・B・C　15</span><span class="ls">和積の公式と三角形</span></h1><p class="ks">令和8年度 数学II・B・C 第2問の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>\(\angle\mathrm C=\dfrac{\pi}3\) である△ABCについて、\(\angle\mathrm A=A\)、\(\angle\mathrm B=B\) とする。\(A+B=\dfrac{2\pi}3\) である。</p><p>(1) 加法定理を用いると、\(\sin(\alpha+\beta)+\sin(\alpha-\beta)=2\sin\alpha\,\boxed{\boxed{\,\text{ア}\,}}\) である。</p><div class="kc"><b>ア の解答群</b><ol><li><span class="m">⓪</span> \(\sin\beta\)</li><li><span class="m">①</span> \(\cos\beta\)</li><li><span class="m">②</span> \(\tan\beta\)</li><li><span class="m">③</span> \(\cos\alpha\)</li></ol></div><p>\(\alpha+\beta=A\)、\(\alpha-\beta=B\) とおくと</p>\[\sin A+\sin B\]\[=\sqrt{\boxed{\,\text{イ}\,}}\,\cos\frac{A-B}{\boxed{\,\text{ウ}\,}}\]<p>となる。よって、\(\sin A+\sin B\) は \(A=B=\dfrac{\pi}{\boxed{\,\text{エ}\,}}\) のとき最大値 \(\sqrt{\boxed{\,\text{イ}\,}}\) をとる。</p><p>(2) \(B=\dfrac{2\pi}3-A\) を代入して、三角関数の合成を用いても</p>\[\sin A+\sin B\]\[=\sqrt{\boxed{\,\text{イ}\,}}\,\sin\left(A+\frac{\pi}{\boxed{\,\text{オ}\,}}\right)\]<p>と表せる。\(\sin A+\sin B=\dfrac32\)、\(A&gt;B\) を満たすのは、\(A=\dfrac{\pi}{\boxed{\,\text{カ}\,}}\)、\(B=\dfrac{\pi}{\boxed{\,\text{キ}\,}}\) のときである。</p><p>(3) \(\sin A\sin B=\dfrac12\cos(A-B)+\dfrac{\boxed{\,\text{ク}\,}}{\boxed{\,\text{ケ}\,}}\) であるから、\(\sin A\sin B\) の最大値は \(\dfrac{\boxed{\,\text{コ}\,}}{\boxed{\,\text{サ}\,}}\) である。</p></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/2B-15.mp4?v=205b99aa" data-t="和積の公式と三角形"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>和が決まっている2つの角は「和の半分」と「差の半分」で表すと、動く部分が1か所だけになる。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> (1) 加法定理を足す</div><div class="sb"><p>2つを足すと、うしろの部分が消えます。</p>\[\sin(\alpha+\beta)\]\[=\sin\alpha\cos\beta+\cos\alpha\sin\beta\]\[\sin(\alpha-\beta)\]\[=\sin\alpha\cos\beta-\cos\alpha\sin\beta\]\[\textcolor{#c0283c}{2\sin\alpha\cos\beta}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (1) AとBにもどす</div><div class="sb"><p>αは和の半分、βは差の半分です。</p>\[\alpha=\frac{A+B}2=\frac{\pi}3\]\[ \beta=\frac{A-B}2\]<p>和の半分は60度で決まっているので、√3が出てきます。</p>\[2\sin\frac{\pi}3\cos\frac{A-B}2\]\[=\textcolor{#c0283c}{\sqrt3\cos\frac{A-B}2}\]<p>cosは、中身が0のとき最大の1です。つまり、正三角形のときです。</p>\[A=B=\textcolor{#c0283c}{\frac{\pi}3}\ \Rightarrow\ \text{最大}\ \sqrt3\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (2) 合成でもできる</div><div class="sb"><p>Bを消して、加法定理で開きます。</p>\[\sin\left(\frac{2\pi}3-A\right)\]\[=\frac{\sqrt3}2\cos A+\frac12\sin A\]<p>sinと合わせて合成すると、同じく√3倍になります。</p>\[\frac32\sin A+\frac{\sqrt3}2\cos A\]\[=\textcolor{#c0283c}{\sqrt3\sin\left(A+\frac{\pi}6\right)}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (2) 和が2分の3のとき</div><div class="sb"><p>差の半分が30度なので、差は60度です。</p>\[\cos\frac{A-B}2=\frac{\sqrt3}2\ \]\[\Rightarrow\ A-B=\frac{\pi}3\]\[A+B=\frac{2\pi}3\ \]\[\Rightarrow\ \textcolor{#c0283c}{A=\frac{\pi}2,\ B=\frac{\pi}6}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 5</span> (3) かけ算の最大</div><div class="sb"><p>積も、和と差で表せます。</p>\[\sin A\sin B\]\[=\frac12\{\cos(A-B)-\cos(A+B)\}\]<p>A＋Bのcosは、−2分の1です。</p>\[=\frac12\cos(A-B)+\textcolor{#c0283c}{\frac14}\]\[\text{最大値}\ \frac12+\frac14=\textcolor{#c0283c}{\frac34}\]</div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>ア</b><span>①</span></div><div><b>イ</b><span>3</span></div><div><b>ウ</b><span>2</span></div><div><b>エ</b><span>3</span></div><div><b>オ</b><span>6</span></div><div><b>カ</b><span>2</span></div><div><b>キ</b><span>6</span></div><div><b>ク</b><span>1</span></div><div><b>ケ</b><span>4</span></div><div><b>コ</b><span>3</span></div><div><b>サ</b><span>4</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>和が決まった2角は「和の半分・差の半分」で表す。差が0のとき最大。</div></div><div class="nav2"><a class="g" href="k-2B-14.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-2B-16.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

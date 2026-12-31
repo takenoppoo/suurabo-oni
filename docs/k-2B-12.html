@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>球面上の正三角形（共通テスト 数学II・B・C） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：球面上の正三角形。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k2B">数学II・B・C</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学II・B・C　12</span><span class="ls">球面上の正三角形</span></h1><p class="ks">令和7年度 数学II・B・C 第6問の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>Oを原点とする座標空間で、Oを中心とする半径3の球面上に3点A、B、Cがあり、△ABCは正三角形である。\(\overrightarrow{\mathrm{OA}}=\vec a\)、\(\overrightarrow{\mathrm{OB}}=\vec b\)、\(\overrightarrow{\mathrm{OC}}=\vec c\) とする。</p><p>(1) \(\mathrm{AB}=3\) のとき、\(\vec a\cdot\vec b=\dfrac{\boxed{\,\text{ア}\,}}{\boxed{\,\text{イ}\,}}\) である。</p><p>(2) \(\mathrm{AB}=3\) とし、△ABCの重心をGとする。\(\left|\overrightarrow{\mathrm{OG}}\right|=\sqrt{\boxed{\,\text{ウ}\,}}\) であり、OGは平面ABCに垂直であるから、四面体OABCの体積は \(\dfrac{\boxed{\,\text{エ}\,}\sqrt{\boxed{\,\text{オ}\,}}}{\boxed{\,\text{カ}\,}}\) である。</p><p>(3) \(\mathrm{AB}=3\)、\(\mathrm A(3,0,0)\) とし、Bは \(xy\) 平面上で \(y\) 座標が正の点、Cは \(z\) 座標が正の点とする。このとき、Cの \(x\) 座標は \(\dfrac{\boxed{\,\text{キ}\,}}{\boxed{\,\text{ク}\,}}\)、\(z\) 座標は \(\sqrt{\boxed{\,\text{ケ}\,}}\) である。</p><p>(4) △ABCの1辺の長さを変えるとき、\(\vec a\)、\(\vec b\)、\(\vec c\) がどの2つも垂直になるのは、1辺が \(\boxed{\,\text{コ}\,}\sqrt{\boxed{\,\text{サ}\,}}\) のときである。また、1辺の長さの最大値は \(\boxed{\,\text{シ}\,}\sqrt{\boxed{\,\text{ス}\,}}\) である。</p></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/2B-12.mp4?v=1b54616e" data-t="球面上の正三角形"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>球面上の点は「長さが半径」。辺の長さの2乗を展開すると、内積が出る。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> (1) 内積を出す</div><div class="sb"><p>ABの2乗を、内積で表します。</p>\[|\vec b-\vec a|^2=9-2\,\vec a\cdot\vec b+9=9\]<p>正三角形なので、ほかの2組の内積も同じです。</p>\[\vec a\cdot\vec b=\textcolor{#c0283c}{\frac92}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (2) 重心までの長さ</div><div class="sb"><p>重心は、3つ足して3で割ります。</p>\[\overrightarrow{\mathrm{OG}}=\frac{\vec a+\vec b+\vec c}3\]<p>2乗すると、内積の2倍が3組出てきます。</p>\[|\vec a+\vec b+\vec c|^2\]\[=9\times3+2\times\frac92\times3=54\]\[|\overrightarrow{\mathrm{OG}}|=\sqrt{\frac{54}9}=\textcolor{#c0283c}{\sqrt6}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (2) 四面体の体積</div><div class="sb"><p>底面は、1辺3の正三角形です。</p>\[\frac{\sqrt3}4\times3^2=\frac{9\sqrt3}4\]\[\frac13\times\frac{9\sqrt3}4\times\sqrt6=\textcolor{#c0283c}{\frac{9\sqrt2}4}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (3) Cの座標</div><div class="sb"><p>Aが横軸の上にあるので、内積からxがすぐに出ます。</p>\[\vec a\cdot\vec c=3x=\frac92\ \Rightarrow\ \textcolor{#c0283c}{x=\frac32}\]<p>Bも、同じようにxは2分の3。長さが3になるように、yが決まります。</p>\[\mathrm B\left(\frac32,\frac{3\sqrt3}2,0\right)\]<p>BとCの内積から、Cのy座標が出ます。</p>\[\vec b\cdot\vec c=\frac92\ \Rightarrow\ y=\frac{\sqrt3}2\]<p>長さが3なので、残りがz座標です。</p>\[z=\sqrt{9-\frac94-\frac34}=\textcolor{#c0283c}{\sqrt6}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 5</span> (4) 1辺を変える</div><div class="sb"><p>垂直なら、直角二等辺三角形なので、3√2です。</p>\[\vec a\cdot\vec b=0:\ \mathrm{AB}=\sqrt{9+9}\]\[=\textcolor{#c0283c}{3\sqrt2}\]<p class="kq">Q. いちばん大きいのは？</p><p>正三角形の外側の円がいちばん大きいのは、球の中心を通るとき。半径3の円に入る正三角形です。</p>\[\text{中心Oを通る平面}:\ 2\times3\sin60^\circ\]\[=\textcolor{#c0283c}{3\sqrt3}\]</div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>ア</b><span>9</span></div><div><b>イ</b><span>2</span></div><div><b>ウ</b><span>6</span></div><div><b>エ</b><span>9</span></div><div><b>オ</b><span>2</span></div><div><b>カ</b><span>4</span></div><div><b>キ</b><span>3</span></div><div><b>ク</b><span>2</span></div><div><b>ケ</b><span>6</span></div><div><b>コ</b><span>3</span></div><div><b>サ</b><span>2</span></div><div><b>シ</b><span>3</span></div><div><b>ス</b><span>3</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>長さは2乗して内積に直す。球面上の点は、長さがいつも半径。</div></div><div class="nav2"><a class="g" href="k-2B-11.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-2B-13.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

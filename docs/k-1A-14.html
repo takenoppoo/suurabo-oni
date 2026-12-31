@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>約数の集合と最大公約数（共通テスト 数学I・A） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：約数の集合と最大公約数。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k1A">数学I・A</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学I・A　14</span><span class="ls">約数の集合と最大公約数</span></h1><p class="ks">令和8年度 数学I・A 第1問〔1〕の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>自然数 \(n\) に対して、\(n\) の正の約数全体の集合を \(D(n)\) と表す。例えば、\(D(6)=\{1,2,3,6\}\) である。</p><p>(1) \(D(72)\) の要素の個数は <span class="kb">アイ</span> 個、\(D(108)\) の要素の個数は <span class="kb">ウエ</span> 個である。</p><p>(2) \(D(72)\cap D(108)=D(\boxed{\,\text{オカ}\,})\) であり、\(D(72)\cup D(108)\) の要素の個数は <span class="kb">キク</span> 個である。</p><p>(3) \(m\)、\(n\) を自然数とする。\(m\) が \(n\) の約数であることは、\(D(m)\subset D(n)\) であるための <span class="kb kd">ケ</span>。</p><div class="kc"><b>ケ の解答群</b><ol><li><span class="m">⓪</span> 必要条件であるが、十分条件ではない</li><li><span class="m">①</span> 十分条件であるが、必要条件ではない</li><li><span class="m">②</span> 必要十分条件である</li><li><span class="m">③</span> 必要条件でも十分条件でもない</li></ol></div><p>(4) \(D(m)\cap D(60)=D(12)\) を満たす100以下の自然数 \(m\) は、全部で <span class="kb">コ</span> 個ある。</p></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/1A-14.mp4?v=0efb41c4" data-t="約数の集合と最大公約数"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>両方の約数になっている数（公約数）は、最大公約数の約数。集合の共通部分を「最大公約数」に言いかえる。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> (1) 約数の個数</div><div class="sb"><p>2を何個使うかで4通り、3を何個使うかで3通りです。</p>\[72\]\[=2^3\times3^2:\ (3+1)(2+1)=\textcolor{#c0283c}{12}\]<p>108も、同じように12個です。</p>\[108=2^2\times3^3:\ 3\times4=\textcolor{#c0283c}{12}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (2) 共通部分は公約数</div><div class="sb"><p>両方に入る数は公約数です。公約数は、最大公約数36の約数と同じです。</p>\[\text{最大公約数}\ 2^2\times3^2=\textcolor{#c0283c}{36}\]\[D(72)\cap D(108)=D(36)\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (2) 合わせた個数</div><div class="sb"><p>共通部分は9個です。</p>\[D(36):\ 3\times3=9\ \text{個}\]<p>2回数えた分を1回引いて、15個です。</p>\[12+12-9=\textcolor{#c0283c}{15}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (3) 必要？ 十分？</div><div class="sb"><p>mがnの約数なら、mの約数は、全部nの約数にもなります。</p>\[m\ \text{が}\ n\ \text{の約数}\ \]\[\Rightarrow\ D(m)\subset D(n)\]<p>逆も、m自身がDのmに入っているので、mはnの約数になります。</p>\[D(m)\subset D(n)\ \Rightarrow\ m\in D(n)\]\[\textcolor{#c0283c}{\text{必要十分条件}}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 5</span> (4) 条件を最大公約数で読む</div><div class="sb"><p>共通部分がDの12なので、mと60の最大公約数が12です。</p>\[\gcd(m,60)=12\]<p>mは12の倍数で、kが5の倍数でなければいいです。</p>\[m=12k,\quad 60=12\times5\]\[k=1,2,3,4,6,7,8\ \Rightarrow\ \textcolor{#c0283c}{7}\]</div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>アイ</b><span>12</span></div><div><b>ウエ</b><span>12</span></div><div><b>オカ</b><span>36</span></div><div><b>キク</b><span>15</span></div><div><b>ケ</b><span>②</span></div><div><b>コ</b><span>7</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>約数の集合の共通部分は、最大公約数の約数の集合。</div></div><div class="nav2"><a class="g" href="k-1A-13.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-1A-15.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

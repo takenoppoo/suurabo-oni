@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>りんごの重さの推定と検定（共通テスト 数学II・B・C） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：りんごの重さの推定と検定。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k2B">数学II・B・C</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学II・B・C　11</span><span class="ls">りんごの重さの推定と検定</span></h1><p class="ks">令和7年度 数学II・B・C 第5問の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>ある農園のりんごの重さ（g）は、母標準偏差が10の正規分布に従うとする。必要なら、確率変数 \(Z\) が標準正規分布に従うとき、\(P(0\leqq Z\leqq1.5)=0.4332\)、\(P(0\leqq Z\leqq1.96)=0.4750\) であることを用いよ。</p><p>(1) 母平均が300であるとする。りんごを1個とり出すとき、その重さが315g以上である確率は 0.<span class="kb">アイウエ</span> である。よって、1000個のりんごのうち315g以上のものは、およそ <span class="kb">オカ</span> 個あると考えられる。</p><p>(2) 母平均 \(m\) がわからないとする。100個を無作為にとり出したところ、重さの平均は302gであった。標本平均の標準偏差は <span class="kb">キ</span> であるから、\(m\) に対する信頼度95%の信頼区間は</p>\[\boxed{\,\text{クケコ}\,}.04\leqq m\leqq\boxed{\,\text{サシス}\,}.96\]<p>である。信頼区間の幅を、この半分にするには、とり出す個数を <span class="kb">セソタ</span> 個にすればよい。</p><p>(3) 「母平均は300である」という仮説を、(2)の標本を使って有意水準5%で両側検定する。検定に用いる値は \(z=\boxed{\,\text{チ}\,}.\boxed{\,\text{ツ}\,}\) であり、\(1.96\) とくらべると、母平均は300と <span class="kb kd">テ</span>。</p><div class="kc"><b>テ の解答群</b><ol><li><span class="m">⓪</span> 異なるといえる</li><li><span class="m">①</span> 異なるとはいえない</li></ol></div></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/2B-11.mp4?v=97806090" data-t="りんごの重さの推定と検定"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>1個の重さは標準偏差10、100個の平均は標準偏差 \(10\div\sqrt{100}\)。どちらの話かを区別する。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> (1) 1個の重さ</div><div class="sb"><p>まず、1個の話です。標準偏差は10のまま使います。</p>\[z=\frac{315-300}{10}=1.5\]<p>1.5より大きい確率は、半分から引きます。</p>\[0.5-0.4332=\textcolor{#c0283c}{0.0668}\]\[1000\times0.0668=66.8\ \]\[\Rightarrow\ \textcolor{#c0283c}{67}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (2) 標本平均の標準偏差</div><div class="sb"><p>100個の平均になると、バラつきは√100、つまり10で割られます。</p>\[\frac{10}{\sqrt{100}}=\textcolor{#c0283c}{1}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (2) 信頼区間</div><div class="sb"><p>平均から、1.96個分の幅をとります。</p>\[302-1.96\times1=\textcolor{#c0283c}{300.04}\]\[302+1.96\times1=\textcolor{#c0283c}{303.96}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (2) 幅を半分に</div><div class="sb"><p>幅を半分にするには、√nを2倍、つまり個数を4倍にします。</p>\[\sqrt n=2\times\sqrt{100}\ \]\[\Rightarrow\ n=\textcolor{#c0283c}{400}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 5</span> (3) 両側検定</div><div class="sb"><p>300が正しいとしたら、標準偏差2つ分はなれています。</p>\[z=\frac{302-300}{1}=\textcolor{#c0283c}{2.0}\]<p>5%しか起こらない所に入ったので、300という仮説は、すてます。</p>\[2.0&gt;1.96\ \]\[\Rightarrow\ \textcolor{#c0283c}{\text{異なるといえる}}\]<p>信頼区間でも同じことがわかります。300.04からなので、300は入っていません。同じことを、別の言い方で見ているんです。</p></div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>アイウエ</b><span>0668</span></div><div><b>オカ</b><span>67</span></div><div><b>キ</b><span>1</span></div><div><b>クケコ</b><span>300</span></div><div><b>サシス</b><span>303</span></div><div><b>セソタ</b><span>400</span></div><div><b>チ</b><span>2</span></div><div><b>ツ</b><span>0</span></div><div><b>テ</b><span>⓪</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>平均の標準偏差は、もとの値÷ルート個数。両側5%は1.96とくらべる。</div></div><div class="nav2"><a class="g" href="k-2B-10.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-2B-12.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>サインとコサインをそろえる三角方程式（共通テスト 数学II・B・C） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：サインとコサインをそろえる三角方程式。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k2B">数学II・B・C</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学II・B・C　7</span><span class="ls">サインとコサインをそろえる三角方程式</span></h1><p class="ks">令和7年度 数学II・B・C 第1問の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>(1) \(0\leqq x&lt;2\pi\) のとき、方程式 \(\cos2x=\sin x\) を解こう。</p><p>\(\cos2x=1-\boxed{\,\text{ア}\,}\sin^2x\) を用いると、\(\sin x=\dfrac{\boxed{\,\text{イ}\,}}{\boxed{\,\text{ウ}\,}},\ \boxed{\,\text{エオ}\,}\) となるから、解は \(x=\dfrac{\pi}{\boxed{\,\text{カ}\,}},\ \dfrac{\boxed{\,\text{キ}\,}\pi}{6},\ \dfrac{3\pi}{2}\) である。</p><p>(2) \(\cos3x=\sin x\) では、(1)の方法は使いにくい。そこで \(\sin x=\cos\left(\boxed{\boxed{\,\text{ク}\,}}\right)\) と直し、「\(\cos\alpha=\cos\beta\) となるのは、\(\alpha=\beta+2n\pi\) または \(\alpha=-\beta+2n\pi\)（\(n\) は整数）のとき」であることを利用する。</p><div class="kc"><b>ク の解答群</b><ol><li><span class="m">⓪</span> \(x+\dfrac{\pi}{2}\)</li><li><span class="m">①</span> \(\pi-x\)</li><li><span class="m">②</span> \(\dfrac{\pi}{2}-x\)</li><li><span class="m">③</span> \(x+\pi\)</li></ol></div><p>\(0\leqq x\leqq\pi\) における \(\cos3x=\sin x\) の解は、小さい順に</p>\[x=\frac{\pi}{\boxed{\,\text{ケ}\,}},\quad  \frac{\boxed{\,\text{コ}\,}\pi}{8}\]\[ \frac{\boxed{\,\text{サ}\,}\pi}{4}\]<p>である。</p></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/2B-07.mp4?v=cfd9a92a" data-t="サインとコサインをそろえる三角方程式"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>種類がちがうときは、まず同じ種類にそろえる。\(\sin x=\cos(\frac{\pi}2-x)\) はいつでも使える。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> (1) 倍角の公式</div><div class="sb"><p>sinだけの式にそろえます。</p>\[\cos2x=1-\textcolor{#c0283c}{2}\sin^2x\]<p>sinの2次方程式になります。</p>\[2\sin^2x+\sin x-1=0\ \]\[\Rightarrow\ (2\sin x-1)(\sin x+1)=0\]<p>sinが2分の1の所が2つ、−1の所が1つです。</p>\[\sin x=\textcolor{#c0283c}{\frac12,\ -1}\]\[x=\textcolor{#c0283c}{\frac{\pi}6,\ \frac{5\pi}6,\ \frac{3\pi}2}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (2) cosにそろえる</div><div class="sb"><p>次は3x。sinを、cosに直します。</p>\[\sin x=\cos\left(\textcolor{#c0283c}{\frac{\pi}2-x}\right)\]\[\cos3x=\cos\left(\frac{\pi}2-x\right)\]<p>中身が同じ場合だけでは、足りません。</p><p>cosは、単位円の横の座標です。上と下に、同じ値の角があります。</p>\[\cos\alpha=\cos\beta\ \]\[\Leftrightarrow\ \alpha=\pm\beta+2n\pi\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (2) 中身が同じとき</div><div class="sb"><p>4xが、2分のπ＋2nπになります。</p>\[3x=\frac{\pi}2-x+2n\pi\ \]\[\Rightarrow\ x=\frac{\pi}8+\frac{n\pi}2\]<p>0からπまでに、2つあります。</p>\[x=\textcolor{#c0283c}{\frac{\pi}8,\ \frac{5\pi}8}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (2) 符号が逆のとき</div><div class="sb"><p>今度は、2xが残ります。</p>\[3x=-\frac{\pi}2+x+2n\pi\ \]\[\Rightarrow\ x=-\frac{\pi}4+n\pi\]\[x=\textcolor{#c0283c}{\frac{3\pi}4}\]</div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>ア</b><span>2</span></div><div><b>イ</b><span>1</span></div><div><b>ウ</b><span>2</span></div><div><b>エオ</b><span>−1</span></div><div><b>カ</b><span>6</span></div><div><b>キ</b><span>5</span></div><div><b>ク</b><span>②</span></div><div><b>ケ</b><span>8</span></div><div><b>コ</b><span>5</span></div><div><b>サ</b><span>3</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>種類をそろえて、中身をくらべる。コサインは「同じ」と「符号が逆」の2通り。</div></div><div class="nav2"><a class="g" href="k-2B-06.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-2B-08.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

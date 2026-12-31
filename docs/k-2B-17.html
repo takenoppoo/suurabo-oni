@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<!--lab-head--><script src="auth.js?v=1"></script><script src="/guide.js"></script><link rel="stylesheet" href="lab.css?v=1"><!--/lab-head-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>階差を利用する和の計算（共通テスト 数学II・B・C） | 数ラボ鬼</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="共通テストの形のオリジナル問題：階差を利用する和の計算。解説動画つき。">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css?v=ee9cd41e">
+<!-- AdSense承認後：ここに <script async src="https://pagead2.googlesyndication.com/..."></script> を貼る -->
+
+<link rel="stylesheet" href="kyotsu.css?v=1">
+</head>
+<body>
+<header class="site-h"><div class="wrap">
+<a class="logo" href="index.html"><img src="logo.png" alt="数ラボ鬼 SUU LAB ONI"></a>
+<nav><a href="index.html">ホーム</a><a href="about.html">このサイトについて</a><a href="contact.html">お問い合わせ</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="index.html">ホーム</a> ＞ <a href="kyotsu.html">共通テスト</a> ＞ <a href="kyotsu.html#k2B">数学II・B・C</a></p><div class="lesson"><h1 class="lh"><span class="lb">共通テスト 数学II・B・C　17</span><span class="ls">階差を利用する和の計算</span></h1><p class="ks">令和8年度 数学II・B・C 第4問の形をもとにしたオリジナル問題です。□には数字または符号が1つずつ、二重の□には解答群の番号が入ります。</p><div class="qbox"><p>\(n\) を自然数とする。数列 \(\{b_k\}\) の和は、\(b_k=a_{k+1}-a_k\) となる数列 \(\{a_k\}\) が見つかれば</p>\[\sum_{k=1}^nb_k=\boxed{\boxed{\,\text{ア}\,}}\]<p>として求められる。</p><div class="kc"><b>ア の解答群</b><ol><li><span class="m">⓪</span> \(a_n-a_1\)</li><li><span class="m">①</span> \(a_{n+1}-a_1\)</li><li><span class="m">②</span> \(a_{n+1}-a_n\)</li><li><span class="m">③</span> \(a_{n+1}+a_1\)</li></ol></div><p>(1) \(b_k=k\cdot2^k\) とする。\(a_k=(pk+q)\cdot2^k\) とおくと、\(a_{k+1}-a_k=(pk+2p+q)\cdot2^k\) であるから、\(p=\boxed{\,\text{イ}\,}\)、\(q=\boxed{\,\text{ウエ}\,}\) である。したがって</p>\[\sum_{k=1}^nk\cdot2^k\]\[=(n-\boxed{\,\text{オ}\,})\cdot2^{n+1}+\boxed{\,\text{カ}\,}\]<p>であり、\(n=10\) のときの和は <span class="kb">キクケコサ</span> である。</p><p>(2) \(\dfrac1{k(k+1)(k+2)}=\dfrac1{\boxed{\,\text{シ}\,}}\left\{\dfrac1{k(k+1)}-\dfrac1{(k+1)(k+2)}\right\}\) であるから</p>\[\sum_{k=1}^n\frac1{k(k+1)(k+2)}\]\[=\frac1{\boxed{\,\text{ス}\,}}-\frac1{2(n+1)(n+2)}\]<p>である。</p><p>(3) \(k(k+1)(k+2)(k+3)-(k-1)k(k+1)(k+2)=\boxed{\,\text{セ}\,}k(k+1)(k+2)\) を利用すると、\(\displaystyle\sum_{k=1}^{8}k(k+1)(k+2)=\boxed{\,\text{ソタチツ}\,}\) である。</p></div><section class="bar navy vid"><h2>解説動画</h2><div class="vidf" data-v="kyotsu/2B-17.mp4?v=8fa0b9a1" data-t="階差を利用する和の計算"></div></section><div class="bar"><h2>解き方（まず考え方）</h2><p>「となりどうしの差」の形にできれば、間が全部消えて、最初と最後だけが残る。</p></div><div class="bar sol"><h2>解答</h2><div class="step"><div class="sh2"><span class="badge">STEP 1</span> 間が消えるしくみ</div><div class="sb"><p>差を順番に足すと、となりどうしが打ち消し合います。</p>\[(a_2-a_1)+(a_3-a_2)+\dots+(a_{n+1}-a_n)\]\[=\textcolor{#c0283c}{a_{n+1}-a_1}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 2</span> (1) もとの数列をさがす</div><div class="sb"><p>似た形を文字でおいて、差をとります。</p>\[a_k=(pk+q)\cdot2^k\]<p>これが、k×2のk乗になればいいです。</p>\[a_{k+1}-a_k\]\[=(pk+2p+q)\cdot2^k\]\[p=\textcolor{#c0283c}{1}\]\[ 2p+q=0\ \Rightarrow\ q=\textcolor{#c0283c}{-2}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 3</span> (1) 和を出す</div><div class="sb"><p>n＋1と、1を代入します。</p>\[a_{n+1}-a_1\]\[=(n-1)\cdot2^{n+1}-(-1)\cdot2\]\[=\textcolor{#c0283c}{(n-1)\cdot2^{n+1}+2}\]\[n=10:\ 9\times2048+2\]\[=\textcolor{#c0283c}{18434}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 4</span> (2) 分数の和</div><div class="sb"><p>通分すると、分子に2が出るので、2分の1をかけておきます。</p>\[\frac1{k(k+1)}-\frac1{(k+1)(k+2)}\]\[=\frac{2}{k(k+1)(k+2)}\]<p>ここでも、間が全部消えます。</p>\[\frac12\left\{\frac1{1\cdot2}-\frac1{(n+1)(n+2)}\right\}\]\[=\textcolor{#c0283c}{\frac14}-\frac1{2(n+1)(n+2)}\]</div></div><div class="step"><div class="sh2"><span class="badge">STEP 5</span> (3) 連続した数の積</div><div class="sb"><p>1つずらした4つの積の差をとると、3つの積の4倍になります。</p>\[k(k+1)(k+2)\{(k+3)-(k-1)\}\]\[=\textcolor{#c0283c}{4}k(k+1)(k+2)\]\[\frac14\times8\times9\times10\times11\]\[=\textcolor{#c0283c}{1980}\]</div></div></div><div class="abox"><p class="ah">【正解】</p><div class="ka"><div><b>ア</b><span>①</span></div><div><b>イ</b><span>1</span></div><div><b>ウエ</b><span>−2</span></div><div><b>オ</b><span>1</span></div><div><b>カ</b><span>2</span></div><div><b>キクケコサ</b><span>18434</span></div><div><b>シ</b><span>2</span></div><div><b>ス</b><span>4</span></div><div><b>セ</b><span>4</span></div><div><b>ソタチツ</b><span>1980</span></div></div></div><div class="bar"><div class="kotsu"><b>覚え方</b>和は「差の形」に直すと、最初と最後だけが残る。</div></div><div class="nav2"><a class="g" href="k-2B-16.html">← 前の問題</a><a class="g" href="kyotsu.html">問題一覧</a><a class="g" href="k-2B-18.html">次の問題 →</a></div></div>
+</main>
+<footer class="site-f"><div class="wrap">
+<p class="small vv-credit" style="margin:6px 0">音声：VOICEVOX:春日部つむぎ ／ VOICEVOX:ずんだもん</p>
+<p><a href="about.html">このサイトについて</a>｜<a href="contact.html">お問い合わせ</a>｜<a href="privacy.html">プライバシーポリシー</a></p>
+<p>© 数ラボ鬼　掲載の問題・解説はすべてオリジナルです。</p>
+</div></footer>
+<script src="katex/katex.min.js"></script>
+<script src="katex/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+function fitMath(){document.querySelectorAll('.katex-display').forEach(function(d){var k=d.querySelector('.katex');if(!k)return;k.style.fontSize='';var w=d.clientWidth;var h=k.querySelector('.katex-html'),kw=h?h.scrollWidth:0;if(kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,13)+'px';}});}
+function fitInline(){document.querySelectorAll('.katex').forEach(function(k){if(k.closest('.katex-display'))return;k.style.fontSize='';var c=k.closest('p,li,div');var w=c?c.clientWidth:0;var kw=k.getBoundingClientRect().width;if(w>0&&kw>w){var f=parseFloat(getComputedStyle(k).fontSize);k.style.fontSize=Math.max(f*w/kw*0.97,11)+'px';}});}
+function fitAll(){fitMath();fitInline();}
+fitAll();window.addEventListener('resize',fitAll);window.addEventListener('load',fitAll);
+</script>
+<script src="oni-bg.js"></script>
+<!--lab--><script src="kyotsu.js?v=1" defer></script><script src="oni-sound.js?v=1" defer></script><script src="ask-ai.js?v=1" defer></script><!--/lab-->
+</body>
+</html>

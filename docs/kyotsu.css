@@ -1,0 +1,7 @@
+.kb{display:inline-block;border:1.6px solid #222;padding:0 .5em;margin:0 .15em;line-height:1.45;font-weight:700;background:#fff}.kb.kd{border:4px double #222}
+.kc{border:1px dashed #b98;border-radius:8px;background:#fff;padding:4px 12px;margin:6px 0}.kc ol{list-style:none;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:4px 14px}.kc .m{font-weight:700;color:#b81f36}
+.ktw{overflow-x:auto}.ktw .tbl{font-size:.92em}.ktw .tbl th,.ktw .tbl td{white-space:nowrap;padding:5px 7px}.ka{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.ka div{display:flex;border:1.5px solid #b81f36;border-radius:6px;overflow:hidden;background:#fff}.ka b{background:#b81f36;color:#fff;padding:3px 9px}.ka span{padding:3px 12px;font-weight:700;font-size:1.15em}
+.lesson .qbox p{margin:7px 0;line-height:1.95}.kq{font-weight:700;color:#1F5FBF}.lesson .sb .katex-display{font-size:1.25em!important;margin:.45em 0!important}.ks{font-size:.85em;color:#666;margin:4px 0}
+.vidf video{object-fit:contain}.lesson .vid .vidf{max-width:760px}.klist li{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.klist small{color:#666;font-size:.8rem}@media print{.vid{display:none}}
+.lesson .sol .sb{border:0;background:none;padding:0;color:#222;font-weight:400;border-radius:0}.lesson .sol .sb p{color:inherit;font-weight:inherit}.lesson .sol .sb p.kq{font-weight:700;color:#1F5FBF}
+.lesson .vidn{color:#666;font-size:.92em;margin:4px 0}

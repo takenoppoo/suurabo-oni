@@ -159,3 +159,5 @@ open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="U
 print(len(pages),"pages;",len(UNITS),"units")
 # 数ラボと同じ仕組み（ログイン・星・カレンダー・テスト表・AI質問・音声）を全ページに組み込む
 import integrate; integrate.run()
+# 共通テスト欄（kyotsu.html、k-*.html、トップの枠）
+import kyotsu_page; kyotsu_page.run()
